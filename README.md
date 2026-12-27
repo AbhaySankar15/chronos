@@ -2,25 +2,31 @@
 
 **Walk down San Francisco's Market Street as it stood just before the earthquake of 18 April 1906.**
 
-[![A labelled view of the walk-through: Market Street with cable cars and the Call Building](results/walk_street.jpg)](https://github.com/AbhaySankar15/chronos/releases/latest/download/market_street_1906.mp4)
+![A labelled view of the walk-through: Market Street with cable cars and the Call Building](results/walk_street.jpg)
 
-*Click the picture for a ten-second film. Colours show how each part is known; the people and traffic are invented.*
+*Colours show how each part is known. The people and traffic are invented.*
 
 The street is rebuilt from a film shot from a cable car in April 1906, a fire-insurance map corrected to 1905, photographs and city directories. Every part records where it came from and how sure it is.
 
 ## Walk it yourself
 
-You need a computer with a keyboard and mouse, Chrome and Python 3. It has only been tested in Chrome on a Mac with an M3 chip, where it runs at about 30 frames a second in the slowest spot.
+You need a computer with a keyboard and mouse, Chrome, git, Python 3.12 and [uv](https://docs.astral.sh/uv/). In a terminal:
 
-1. Download `market-street-1906.zip` from the [latest release](https://github.com/AbhaySankar15/chronos/releases/latest) and unzip it.
-2. In a terminal, go to that folder and run `python3 start.py` (on Windows, `py start.py`).
+    git clone https://github.com/AbhaySankar15/chronos.git
+    cd chronos
+    uv venv --python 3.12
+    uv pip install -e ".[dev]"
+    .venv/bin/chronos scene      # downloads about 50 MB of textures and models, then builds: about two minutes
+    .venv/bin/chronos walk       # opens in your browser
+
+It has only been tested in Chrome on a Mac with an M3 chip, where it runs at about 30 frames a second in the slowest spot.
 
 | Key | What it does |
 |---|---|
 | W A S D and mouse | Walk and look. Hold Shift to go faster |
 | E | Colour everything by how it is known. Point at something to read why |
 | P | Take the people and traffic away, or bring them back |
-| C | Stand where the old camera stood and fade between 1906 and the model |
+| C | Stand where the old camera stood and fade between 1906 and the model. Needs the film; see [below](#repeat-the-measuring) |
 
 ## What is real and what is guessed
 
@@ -48,16 +54,9 @@ Thirty-six fronts are modelled from Grant Avenue to the Crocker Building. There 
 
 *Outlines come from the map, cameras from the film. Green: film and map agree on position and height. Blue: height known from one source. Orange: height estimated from the number of floors.*
 
-## Build it from the sources
+## Repeat the measuring
 
-Needs Python 3.12 and [uv](https://docs.astral.sh/uv/).
-
-    uv venv --python 3.12
-    uv pip install -e ".[dev]"
-    .venv/bin/chronos scene      # downloads about 50 MB of textures and models, then builds: about two minutes
-    .venv/bin/chronos walk       # opens in your browser
-
-That uses the measurements stored here. To repeat the measuring as well, starting from the film:
+The steps above use the measurements stored here. To start again from the film, photographs and maps:
 
     .venv/bin/chronos acquire --all              # about 3.4 GB of films, photographs and maps, checked against checksums
     .venv/bin/chronos frames && .venv/bin/chronos frames --scan prelinger
