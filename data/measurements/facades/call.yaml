@@ -5,8 +5,10 @@ id: call
 name: Call (Claus Spreckels) Building
 width_ft: 75        # along Market: sanborn1905-v2_p133-134, drawn at the printed scale
 depth_ft: 70        # along Third: same sheet
-west_end_station_m: -59.0
+west_end_station_m: -60.5
+set_back_m: 0.4      # front wall behind the general building line
 height_scale: 0.985
+position_note: "Moved 1.5 m west and 0.4 m back from the first version. The map prints Third Street 82.5 ft wide, which puts the corner 1.5 m further west; the film and the 1902 photograph also ask for a shift that way (1 m and 2.5 to 4 m)."
 corrects: "buildings.yaml has 24.3 m along Market. That is the modern building, re-clad in 1938; the 1905 map and the photographs give 75 ft (22.9 m)."
 
 photos:
@@ -56,7 +58,8 @@ levels:             # feet above the pavement, before height_scale
   round_windows: [[256.8, 2.7], [271.8, 2.2], [282.6, 1.6]]     # centre height, radius; 12 round the dome in each row
   lantern: {base: 288.6, columns: [294, 302], cornice: [302, 306.4], cap: 320.5, ball: 322.0}
   flagpole_top: 372
-window_offsets_ft: [-25.7, -12.85, 0, 12.85, 25.7]
+window_offsets_ft: [-25.7, -12.85, 0, 12.85, 25.7]          # along the 70 ft sides
+front_offsets_ft: [-27.2, -13.6, 0, 13.6, 27.2]             # along the 75 ft Market and rear fronts, from the 1902 photograph
 corner_turrets: {inset: 9.5, foot: 225.3, top: 253}
 entrance: {half_spacing: 14.7, projection: 5.0, column_foot: 8.0, carved_to: 16.8, capital: [30, 33.6], cornice: [33.6, 40.3]}
 stone_course_ft: 2.13
@@ -68,7 +71,7 @@ evidence:           # part -> confidence, sources and what is assumed
   base: {level: observed, sources: [loc-2018645151], note: "Third Street arches and floors 1-4 from one photograph; the ground floor is partly hidden by a crowd."}
   entrance: {level: corroborated, sources: [loc-2018645151, loc-39502, film-prelinger-4k, "sanborn1905-v2_p133-134"], note: "Columns, carved lower drums, blocks and lamps are visible. The doorway behind is in shadow."}
   doorway: {level: hypothetical, sources: [], note: "Doors are in deep shadow in every view. A later description mentions three bronze doors."}
-  signs: {level: observed, sources: [loc-39502], note: "The word CALL is legible in the corner windows of floor 15 in 1900. Letter shapes are simplified."}
+  signs: {level: observed, sources: [loc-96510162, loc-39502], note: "The corner windows of floor 15 read CAFÉ in a sharp 1902 photograph. It was first misread as CALL from a softer one. Letter shapes are simplified."}
   shopfronts: {level: hypothetical, sources: [], note: "Shops are marked on the 1905 map but no view shows their windows clearly."}
   ornament: {level: inferred, sources: [loc-39502, cph-3b04298], note: "Position and size observed; carving simplified to plain forms."}
   west_side: {level: corroborated, sources: [loc-39502, film-prelinger-4k], note: "Measured window by window. The lowest floors were hidden by the 1905 annex."}

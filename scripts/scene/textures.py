@@ -147,6 +147,41 @@ def setts(name, n=2048, tile=2.4, seed=5) -> None:
     write(name, rock * (1 - mix) + sand * mix, normal_map(height, d, d), .74 + .16 * mix[..., 0])
 
 
+def brick(name, base, mortar, n=1024, cols=12, rows=36, seed=31, spread=.10) -> None:
+    """Running-bond brickwork at real brick size (8 1/4 by 2 1/4 inches with a narrow joint)."""
+    rng = np.random.default_rng(seed)
+    H, W = rows * .0667, cols * .2145
+    dy, dx = H / n, W / n
+    y, x = np.mgrid[0:n, 0:n].astype(float)
+    y, x = (n - 1 - y) * dy, x * dx
+    r = np.minimum((y / .0667).astype(int), rows - 1)
+    xx = (x + .5 * .2145 * (r % 2)) % W
+    c = np.minimum((xx / .2145).astype(int), cols - 1)
+    u, v = xx - c * .2145, y - r * .0667
+    d = np.minimum(np.minimum(u, .2145 - u), np.minimum(v, .0667 - v))
+    j = np.clip(1 - (d - .0025) / .0025, 0, 1)
+    fine, mid = noise(n, .5, seed + 1), noise(n, 1.4, seed + 2)
+    tone = (rng.normal(1, spread, (rows, cols))[r, c] * (1 + .06 * fine + .06 * mid)).clip(.4, 1.7)[..., None]
+    hue = rng.normal(0, .05, (rows, cols))[r, c]
+    alb = np.array(base) * tone * np.dstack([1 + hue, np.ones_like(hue), 1 - hue]) * (1 - j[..., None]) + np.array(mortar) * (1 + .1 * mid[..., None]) * j[..., None]
+    h = -.0022 * j + rng.normal(0, .0006, (rows, cols))[r, c] * (1 - j) + .00025 * fine
+    write(name, alb, normal_map(h, dy, dx), .84 + .04 * fine)
+
+
+def clay_tiles(name, n=1024, seed=41) -> None:
+    """Half-round mission tiles running down the slope: 8 rows across 2 m, 6 courses in 2.4 m."""
+    rng = np.random.default_rng(seed)
+    W, H = 2.0, 2.4
+    y, x = np.mgrid[0:n, 0:n].astype(float)
+    y, x = (n - 1 - y) * H / n, x * W / n
+    c, r = (x / .25).astype(int) % 8, np.minimum((y / .4).astype(int), 5)
+    u, v = (x % .25) / .25 - .5, (y % .4) / .4
+    cover = np.abs(u) < .32
+    h = np.where(cover, .055 * np.sqrt(np.clip(1 - (u / .32) ** 2, 0, 1)), .012 * np.clip(1 - (np.abs(np.abs(u) - .5) / .18) ** 2, 0, 1) * -1) + .014 * (1 - v)
+    tone = rng.normal(1, .16, (6, 8))[r, c] * (1 + .08 * noise(n, .8, seed + 1)) * np.where(cover, 1, .5) * (1 - .4 * (v < .05))
+    write(name, np.array([.33, .125, .062]) * tone.clip(.2, 1.8)[..., None], normal_map(h, H / n, W / n), .8 + 0 * h)
+
+
 def adapt(src, name, base, gain=1.0, contrast=1.0, rough=None) -> None:
     """Keep a scan's fine detail but set its average colour."""
     im = cv2.imread(str(RAW / f"{src}_diff.jpg"))[..., ::-1].astype(float) / 255
@@ -172,10 +207,13 @@ if __name__ == "__main__":
     jobs = [lambda: stone("ashlar", buff, blocks=(6, 4), tile=(6 * course, 4.2), phase=(sill + .12) % (6 * course)),
             lambda: stone("stone", (.51, .465, .39), tile=(3.0, 3.0), seed=11), lambda: stone("terracotta", (.50, .455, .385), tile=(3.0, 3.0), seed=21),
             lambda: setts("setts"), lambda: adapt("asphalt_01", "asphalt", (.150, .136, .116), 1.3, 1.3, .92),
-            lambda: adapt("concrete_floor_worn_001", "pavement", (.25, .235, .21), .9, .9, .88), lambda: adapt("granite_tile", "granite", (.43, .42, .40), .25, .5, .7)]
+            lambda: adapt("concrete_floor_worn_001", "pavement", (.25, .235, .21), .9, .9, .88), lambda: adapt("granite_tile", "granite", (.43, .42, .40), .25, .5, .7),
+            lambda: brick("brick", (.205, .092, .064), (.20, .17, .14)), lambda: brick("brick_pale", (.47, .40, .295), (.36, .32, .265), seed=51, spread=.07),
+            lambda: stone("plaster", (.72, .70, .645), n=1024, tile=(4.0, 4.0), seed=61), lambda: clay_tiles("claytile")]
     with ThreadPoolExecutor(4) as ex:
         for j in [ex.submit(j) for j in jobs]:
             j.result()
     (OUT / "tiles.json").write_text(json.dumps({"ashlar": [4.2, 6 * course], "stone": [3, 3], "terracotta": [3, 3], "setts": [2.4, 2.4],
-                                                "asphalt": [3.0, 3.0], "pavement": [2.5, 2.5], "granite": [2.0, 2.0]}))
+                                                "asphalt": [3.0, 3.0], "pavement": [2.5, 2.5], "granite": [2.0, 2.0],
+                                                "brick": [12 * .2145, 36 * .0667], "brick_pale": [12 * .2145, 36 * .0667], "plaster": [4.0, 4.0], "claytile": [2.0, 2.4]}))
     print("textures:", sorted(p.name for p in OUT.glob("*_diff.jpg")))

@@ -27,25 +27,32 @@ G = {}
 
 def load() -> dict:
     sys.path.insert(0, str(Path(__file__).parent))
-    from materials import PLAIN
+    from materials import PLAIN, texture
     tiles = json.loads((TEX / "tiles.json").read_text())
+    average = {}
     parts, V, N, U, T, A = [], [], [], [], [], []
     nv = nt = 0
-    for f in ("call", "street"):
+    still = None
+    for f in sorted((p.stem for p in SRC.glob("*.npz")), key=lambda n: (n.startswith("go-"), n)):     # things that move come last
+        if f.startswith("go-") and still is None:
+            still = nt
         d = np.load(SRC / f"{f}.npz")
         for key in sorted({k.rsplit("|", 1)[0] for k in d.files}, key=lambda k: int(k.split("|")[0])):
             _, mat, part = key.split("|")
             v, n, uv, t = (d[f"{key}|{q}"] for q in ("v", "n", "uv", "t"))
-            if mat in tiles:
-                uv = uv / np.array(tiles[mat], np.float32)
-                c = cv2.resize(cv2.imread(str(TEX / f"{mat}_diff.jpg")), (1, 1), interpolation=cv2.INTER_AREA)[0, 0, ::-1] / 255
-                col = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+            tex, tint = texture(mat)
+            if tex in tiles:
+                uv = uv / np.array(tiles[tex], np.float32)
+                if tex not in average:
+                    c = cv2.resize(cv2.imread(str(TEX / f"{tex}_diff.jpg")), (1, 1), interpolation=cv2.INTER_AREA)[0, 0, ::-1] / 255
+                    average[tex] = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+                col = average[tex] * tint
             else:
                 col = np.array(PLAIN[mat][0])
             parts.append({"name": f"{f}|{mat}|{part}", "mat": mat, "v": (nv, nv + len(v)), "t": (nt, nt + len(t))})
             V.append(v), N.append(n), U.append(uv), T.append(t + nv), A.append(np.tile(col, (len(t), 1)))
             nv, nt = nv + len(v), nt + len(t)
-    return {"parts": parts, "V": np.vstack(V).astype(np.float32), "N": np.vstack(N).astype(np.float32), "U": np.vstack(U).astype(np.float32), "T": np.vstack(T).astype(np.int32), "A": np.vstack(A).astype(np.float32)}
+    return {"still": nt if still is None else still, "parts": parts, "V": np.vstack(V).astype(np.float32), "N": np.vstack(N).astype(np.float32), "U": np.vstack(U).astype(np.float32), "T": np.vstack(T).astype(np.int32), "A": np.vstack(A).astype(np.float32)}
 
 
 def start_points(V, N, T) -> np.ndarray:
@@ -65,7 +72,20 @@ def init(shared) -> None:
     from embreex.mesh_construction import TriangleMesh
     G.update(shared)
     G["scene"] = rtcore_scene.EmbreeScene()
-    TriangleMesh(G["scene"], G["V"][G["T"]])
+    TriangleMesh(G["scene"], G["V"][G["T"][:G["still"]]])
+    if G["still"] < len(G["T"]):
+        G["movers"] = rtcore_scene.EmbreeScene()
+        TriangleMesh(G["movers"], G["V"][G["T"][G["still"]:]])
+
+
+def trace(P, d, moving) -> dict:
+    """What each ray meets first. Only the moving things themselves see each other, so they leave no mark on the street."""
+    q = G["scene"].run(P, d, query="INTERSECT", output=1)
+    if moving:
+        m = G["movers"].run(P, d, query="INTERSECT", output=1)
+        near = (m["primID"] >= 0) & ((q["primID"] < 0) | (m["tfar"] < q["tfar"]))
+        q = {k: np.where(near, m[k] + (G["still"] if k == "primID" else 0), q[k]) for k in ("primID", "tfar", "u", "v")}
+    return q
 
 
 def sky(d) -> np.ndarray:
@@ -95,7 +115,7 @@ def gather(job) -> tuple:
     r, ph = np.sqrt(i / k), 2 * np.pi * ((i * .6180339887) % 1)
     for x, y, z in zip(r * np.cos(ph), r * np.sin(ph), np.sqrt(1 - i / k), strict=True):
         d = (x * t + y * b + z * n).astype(np.float32)
-        q = G["scene"].run(P, d, query="INTERSECT", output=1)
+        q = trace(P, d, lo >= G["fixed"])
         hit = q["primID"] >= 0
         c = np.empty((hi - lo, 3))
         c[~hit] = sky(d[~hit])
@@ -113,11 +133,10 @@ def gather(job) -> tuple:
 def sunny(job) -> tuple:
     lo, hi = job
     d = np.tile(G["sun"].astype(np.float32), (hi - lo, 1))
-    q = G["scene"].run(G["P"][lo:hi], d, query="OCCLUDED")
-    return lo, (q < 0).astype(np.float64)
+    return lo, (trace(G["P"][lo:hi], d, lo >= G["fixed"])["primID"] < 0).astype(np.float64)
 
 
-def unbury(bad, tri, *fields) -> tuple:
+def unbury(bad, tri, *fields, at=None) -> tuple:
     """Corners hidden inside other stonework see only darkness. Give them the light of their visible neighbours instead."""
     ok, out = ~bad, [f.astype(float).copy() for f in fields]
     a = np.concatenate([tri[:, i] for i in (0, 1, 2, 0, 1, 2)])
@@ -133,12 +152,20 @@ def unbury(bad, tri, *fields) -> tuple:
                 g = f[:, c] if f.ndim > 1 else f
                 g[got] = np.bincount(a[use], g[b[use]], minlength=len(ok))[got] / w[got]
         ok |= got
+    if at is not None and not ok.all():                                      # pieces with every corner hidden: nearest visible surface facing the same way
+        from scipy.spatial import cKDTree
+        seen = np.flatnonzero(~bad)
+        _, j = cKDTree(at[seen]).query(at[~ok], workers=6)
+        for f in out:
+            f[~ok] = f[seen[j]]
     return tuple(out)
 
 
 def bake(m: dict, rays: int) -> tuple:
     # corners that share place and direction get the same light, so work each out once
-    key = np.c_[np.round(m["V"] * 500), np.round(m["N"] * 40)].astype(np.int32)
+    moves = np.zeros(len(m["V"]), bool)
+    moves[m["T"][m["still"]:]] = True
+    key = np.c_[moves, np.round(m["V"] * 500), np.round(m["N"] * 40)].astype(np.int32)
     _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
     P = start_points(m["V"], m["N"], m["T"])
     s = json.loads((TEX / "sky.json").read_text())
@@ -149,10 +176,10 @@ def bake(m: dict, rays: int) -> tuple:
     ng = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
     ng /= np.maximum(np.linalg.norm(ng, axis=1, keepdims=True), 1e-12)
     far = .2 / np.pi * (esun * sun[2] * .6 + s["sky_irradiance"])
-    shared = {"V": m["V"], "T": m["T"], "A": m["A"], "Ng": ng, "N": m["N"][first] / np.linalg.norm(m["N"][first], axis=1, keepdims=True), "P": P[first], "sky": img, "sun": sun, "far": far}
+    shared = {"V": m["V"], "T": m["T"], "A": m["A"], "Ng": ng, "N": m["N"][first] / np.linalg.norm(m["N"][first], axis=1, keepdims=True), "P": P[first], "sky": img, "sun": sun, "far": far, "still": m["still"], "fixed": int((~moves[first]).sum())}
     n = len(first)
     back = back.ravel()
-    cuts = np.linspace(0, n, 57).astype(int)
+    cuts = np.unique(np.r_[np.linspace(0, shared["fixed"], 57), np.linspace(shared["fixed"], n, 6)].astype(int))
     jobs = list(itertools.pairwise(cuts))
     lit, E, near, buried = np.zeros(n), np.zeros((n, 3)), np.zeros(n), np.zeros(n)
     tri = back[m["T"]]
@@ -166,14 +193,14 @@ def bake(m: dict, rays: int) -> tuple:
             out = np.empty_like(E)
             for lo, e, a, c in pool.imap_unordered(gather, [(a, b, k, glow) for a, b in jobs]):
                 out[lo:lo + len(e)], near[lo:lo + len(e)], buried[lo:lo + len(e)] = e, a, c
-            E, near, lit = unbury(buried > .3, tri, out, near, lit)
+            E, near, lit = unbury(buried > .3, tri, out, near, lit, at=np.c_[shared["P"], shared["N"] * 1.5] if k == rays else None)
             print(f"  {n:,} points x {k} rays: {time.time() - t0:.0f} s, {(buried > .3).mean():.1%} hidden inside other pieces", flush=True)
     return E[back], lit[back], near[back], esun
 
 
 def write_glb(m: dict, E, lit, near, path: Path) -> None:
     sys.path.insert(0, str(Path(__file__).parent))
-    from materials import PLAIN
+    from materials import PLAIN, texture
     tiles = json.loads((TEX / "tiles.json").read_text())
     q = lambda x: np.round(np.clip(x, 0, 1) * 255).astype(np.uint8)
     light = np.c_[q(np.sqrt(E / E_SCALE)), q(lit)]
@@ -184,18 +211,21 @@ def write_glb(m: dict, E, lit, near, path: Path) -> None:
     nor = np.c_[np.round(np.clip(nor, -1, 1) * 127).astype(np.int8), np.zeros(len(nor), np.int8)]
     uv = np.c_[m["U"][:, 0], 1 - m["U"][:, 1]].astype(np.float32)
     blob, views, acc, meshes, nodes = bytearray(), [], [], [], []
-    mats, tex, imgs, index = [], [], [], {}
+    mats, tex, imgs, index, loaded = [], [], [], {}, {}
 
     def material(name: str) -> int:
         if name in index:
             return index[name]
-        if name in tiles:
-            ids = []
-            for tag in ("diff", "rough", "nor"):
-                imgs.append({"uri": f"textures/{name}_{tag}.jpg"})
-                tex.append({"source": len(imgs) - 1, "sampler": 0})
-                ids.append(len(tex) - 1)
-            g = {"name": name, "normalTexture": {"index": ids[2]}, "pbrMetallicRoughness": {"baseColorTexture": {"index": ids[0]}, "metallicRoughnessTexture": {"index": ids[1]}, "metallicFactor": 0}}
+        base, tint = texture(name)
+        if base in tiles:
+            if base not in loaded:
+                loaded[base] = []
+                for tag in ("diff", "rough", "nor"):
+                    imgs.append({"uri": f"textures/{base}_{tag}.jpg"})
+                    tex.append({"source": len(imgs) - 1, "sampler": 0})
+                    loaded[base].append(len(tex) - 1)
+            ids = loaded[base]
+            g = {"name": name, "normalTexture": {"index": ids[2]}, "pbrMetallicRoughness": {"baseColorFactor": [*tint, 1], "baseColorTexture": {"index": ids[0]}, "metallicRoughnessTexture": {"index": ids[1]}, "metallicFactor": 0}}
         else:
             c, r, k = PLAIN[name]
             g = {"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*c, 1], "roughnessFactor": r, "metallicFactor": k}}

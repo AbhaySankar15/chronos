@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         return serve(ROOT, x.port, not x.no_browser)
     # steps in one group do not depend on each other and run together
     if x.cmd == "scene":
-        groups = ([["scene/textures.py"], ["scene/build_scene.py"]], [["scene/sky.py"]],
+        groups = ([["scene/textures.py"], ["scene/people.py"], ["scene/build_scene.py"]], [["scene/sky.py"]],
                   [["scene/bake.py"]], [["scene/package.py"]])
     else:
         groups = ([["metric_model.py", f"runs/sfm/{x.run}"]], [["skyline_heights.py"]],

@@ -41,7 +41,7 @@ def main() -> None:
         W, H = c["size"]
         lo, hi = np.maximum(P.min(0), 4).astype(int), np.minimum(P.max(0), [W - (150 if "pre" in n else 6), H - 4]).astype(int)
         film = cv2.imread(str(ROOT / c["image"]), 0)
-        ren = cv2.resize(cv2.imread(str(ROOT / f"build/renders/web_{n}.png"), 0), (W, H), interpolation=cv2.INTER_AREA)
+        ren = cv2.resize(cv2.imread(str(ROOT / f"build/renders/web_{n}_bare.png"), 0), (W, H), interpolation=cv2.INTER_AREA)
         m = c["focal"] / d                              # pixels per metre at the entrance
         r = int(SEARCH * m)
         s = max(1.2, m * .035)
@@ -68,6 +68,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["names"]:
-        print(*CHECK)
+        print(*(f"{c}+bare" for c in CHECK))
     else:
         main()

@@ -44,8 +44,18 @@ Station and lot measurements were read by hand from the Sanborn sheets. The numb
 `chronos scene` builds it and `chronos walk` opens it. The steps:
 
 1. **Measure from photographs** (`photo.py`). Click the building's corners at several ledges in two photographs. Knowing only its width from the map, solve for both cameras, the building's depth and the ledge heights together. Flattening each wall through its solved camera then lets windows and mouldings be read off like a drawing. Measurements live in `data/measurements/facades/`.
-2. **Generate the building** (`solid.py`, `scripts/scene/call_building.py`). Walls are cut, mouldings swept and columns turned from those numbers. Every piece carries a part name, and every part has an evidence entry.
-3. **Work out soft light** (`bake.py`). For each mesh corner, 192 rays ask how much sky and sunlit surroundings it sees. Direct sun is left to the browser, so shadows stay sharp up close. Large walls are split into 0.6 m tiles so light can vary across them.
-4. **Walk** (`web/`). Collisions use the plan outlines, not the detailed mesh. `E` colours each part by how it is known; `C` stands at a recovered 1906 camera and fades between the model and the film.
+2. **Measure the other fronts from the film.** Frames are flattened onto each building line, and rows, bands and signs are read off like a drawing. A 1902 photograph helps where its camera could be solved (`photo_1902.py`). Frames used this way are listed in `frames_used.json` and never used for checking.
+3. **Generate the buildings.** The Call Building has its own generator (`call_building.py`). The rest come from one kit (`fronts.py`, `specials.py`) that reads `fronts.yaml`: windows, bands, shops, signs and awnings per face. Every piece carries a part name, and the build stops if a part has no evidence note.
+4. **Fill the view** (`extras.py`): plain neighbours, the Emporium and the distant street, cable cars and wagons, all marked as observed, inferred or guessed.
+5. **Work out soft light** (`bake.py`). For each mesh corner, 192 rays ask how much sky and sunlit surroundings it sees. Direct sun is left to the browser, so shadows stay sharp up close. Large walls are split into 0.6 m tiles so light can vary across them.
+6. **Walk** (`web/`). Collisions use the plan outlines, not the detailed mesh. `E` colours each part by how it is known; `C` stands at a recovered 1906 camera and fades between the model and the film.
+
+**People and horses** (`people.py`, `horses.py`, `web/crowd.js`). Each kind of figure is worked out beforehand in sixteen steps of a walk plus a few standing and sitting poses, and stored as a picture of moving points. The graphics chip blends between them, so hundreds of figures cost little. Each has three versions, from about 420 triangles far off to a fine one close up. Feet are planned first and the legs bent to reach them, so nobody skates. Walkers keep to the pavement, steer round each other and the visitor, and stay clear of columns.
+
+**Fronts from one photograph** (`photo_lots.py`). When the map gives the width of every lot, the lot lines in a photograph are enough to solve its camera. The control is to slide the lots along by one place: a wrong match then needs an impossible lens.
+
+**Checking against the film.** `film_fronts.py` compares each front with unused frames, at the right place and at deliberately wrong ones. The control matters: an earlier test without one looked fine and turned out to be barely better than luck.
+
+**Seeing depth errors.** From a moving camera, a wall drawn too near looks like a wall shifted along the street, and the shift grows with distance. That pattern is how the north wall's error was found.
 
 Blender's engine (`bpy`, in `.venv-blender`) was used to preview renders from the historical cameras. It is optional: nothing in the final build needs it.

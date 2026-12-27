@@ -26,11 +26,11 @@ def build(spec: dict, line_y: float, z0: float = 0.0) -> Solid:
         "west": (frame([x0, y1, z0], [0, -1, 0], [-1, 0, 0]), D), "south": (frame([x0, y0, z0], [1, 0, 0], [0, -1, 0]), W),
     }
     plan = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-    offs = [o * FT for o in spec["window_offsets_ft"]]
-    ctx = {"s": s, "L": L, "h": h, "offs": offs, "spec": spec}
+    ctx = {"s": s, "L": L, "h": h, "spec": spec}
 
     for side, (f, w) in faces.items():
         c = w / 2
+        ctx["offs"] = offs = [o * FT for o in spec["front_offsets_ft" if side in ("north", "south") else "window_offsets_ft"]]
         main = side in ("north", "east")
         shaft = {"west": "west_side", "south": "south_side"}.get(side, "shaft")
         crown = "south_side" if side == "south" else "crown"
@@ -118,11 +118,11 @@ CORNICE = [(0, 0), (0.10, 0.02), (0.14, 0.12), (0.20, 0.22), (0.20, 0.40), (0.46
 ATTIC_CORNICE = [(0, 0), (0.10, 0.05), (0.10, 0.28), (0.22, 0.36), (0.30, 0.46), (0.66, 0.58), (0.72, 0.62), (0.72, 0.82), (0.62, 0.90), (0, 1)]
 
 
-def lettering(text: str, u: float, z: float, height: float, width: float | None = None):
+def lettering(text: str, u: float, z: float, height: float, width: float | None = None, family: str = "DejaVu Sans"):
     """Plain bold capitals as flat shapes, centred on u and sitting on z."""
     from matplotlib.font_manager import FontProperties
     from matplotlib.textpath import TextPath
-    path = TextPath((0, 0), text, size=100, prop=FontProperties(family="DejaVu Sans", weight="bold"))
+    path = TextPath((0, 0), text, size=100, prop=FontProperties(family=family, weight="bold"))
     g = Polygon()
     for q in path.to_polygons():
         if len(q) > 3:
@@ -352,7 +352,7 @@ def crown_floors(ctx, f, c, w, part) -> None:
         window(ctx, f, p, part, blind=0)
         s.part = "signs"
         u = (p.bounds[0] + p.bounds[2]) / 2
-        s.extrude("paint_white", f, lettering("CALL", u, (p.bounds[1] + p.bounds[3]) / 2 + .22, .62, 1.3), -.40, -.385)
+        s.extrude("paint_white", f, lettering("CAFÉ", u, (p.bounds[1] + p.bounds[3]) / 2 + .22, .62, 1.3), -.40, -.385)
         s.part = part
     st = 2 * hw / 7
     small = [rect(c - hw + (i + .5) * st, st - .55, h(207.4), h(215.6)) for i in range(7)]

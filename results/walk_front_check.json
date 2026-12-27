@@ -1,0 +1,1324 @@
+{
+ "what": "Shift in metres that best lays each modelled front over the film; along is towards the Ferry Building. 'clear' means the best position beats any other by 25%. 'wall_moved_back' lists [match, along, up] with the film flattened onto a wall that many metres further from the street's centre.",
+ "frames": [
+  "prelinger_005960",
+  "prelinger_006042",
+  "prelinger_006125",
+  "prelinger_006207",
+  "prelinger_006252",
+  "prelinger_006282",
+  "prelinger_006485",
+  "prelinger_006545",
+  "prelinger_006635",
+  "prelinger_006725",
+  "prelinger_006800",
+  "prelinger_006905",
+  "prelinger_007010",
+  "prelinger_007100",
+  "prelinger_007212",
+  "prelinger_007340"
+ ],
+ "summary": {
+  "clear": 3,
+  "of": 36,
+  "median_size_along_m": 4.0,
+  "median_size_up_m": 0.6
+ },
+ "wrong_place_on_purpose": {
+  "tries": 101,
+  "called_clear": 16
+ },
+ "north_line": {
+  "wall_back_m": 0.68,
+  "used_m": 0.7,
+  "before_m": [
+   3.8,
+   3.7,
+   2.0,
+   3.5,
+   4.6,
+   7.9
+  ],
+  "after_m": [
+   -0.1,
+   -0.2,
+   -1.3,
+   0.2,
+   0.3,
+   0.5
+  ]
+ },
+ "fronts": [
+  {
+   "name": "Call Building",
+   "building": "call",
+   "frames": 6,
+   "film_points_per_m": 3.4,
+   "along_m": -6.1,
+   "up_m": -0.5,
+   "match": 0.12,
+   "next_best": 0.114,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.143,
+     -3.2,
+     -0.3
+    ],
+    "-0.4": [
+     0.147,
+     0.3,
+     0.0
+    ],
+    "0.0": [
+     0.12,
+     -6.1,
+     -0.5
+    ],
+    "0.4": [
+     0.111,
+     -1.5,
+     -0.2
+    ],
+    "0.8": [
+     0.103,
+     -1.3,
+     -0.1
+    ]
+   }
+  },
+  {
+   "name": "Hearst (Examiner) Building",
+   "building": "hearst",
+   "frames": 6,
+   "film_points_per_m": 3.8,
+   "along_m": 1.4,
+   "up_m": 0.0,
+   "match": 0.187,
+   "next_best": 0.149,
+   "clear": true,
+   "wall_moved_back": {
+    "-0.8": [
+     0.162,
+     -5.3,
+     -0.8
+    ],
+    "-0.4": [
+     0.206,
+     -1.9,
+     -0.4
+    ],
+    "0.0": [
+     0.187,
+     1.4,
+     0.0
+    ],
+    "0.4": [
+     0.145,
+     5.3,
+     0.5
+    ],
+    "0.8": [
+     0.123,
+     5.4,
+     0.7
+    ]
+   }
+  },
+  {
+   "name": "653-655 Market St.",
+   "building": "s-653",
+   "frames": 7,
+   "film_points_per_m": 4.0,
+   "along_m": 7.9,
+   "up_m": -0.6,
+   "match": 0.174,
+   "next_best": 0.147,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.134,
+     4.7,
+     -1.3
+    ],
+    "-0.4": [
+     0.156,
+     4.5,
+     -0.9
+    ],
+    "0.0": [
+     0.174,
+     7.9,
+     -0.6
+    ],
+    "0.4": [
+     0.143,
+     1.6,
+     -0.4
+    ],
+    "0.8": [
+     0.161,
+     4.6,
+     -0.1
+    ]
+   }
+  },
+  {
+   "name": "Monadnock Building",
+   "building": "monadnock",
+   "frames": 5,
+   "film_points_per_m": 3.5,
+   "along_m": -1.5,
+   "up_m": -0.5,
+   "match": 0.172,
+   "next_best": 0.159,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.097,
+     -7.9,
+     -1.4
+    ],
+    "-0.4": [
+     0.128,
+     -4.8,
+     -1.0
+    ],
+    "0.0": [
+     0.172,
+     -1.5,
+     -0.5
+    ],
+    "0.4": [
+     0.195,
+     0.8,
+     -0.1
+    ],
+    "0.8": [
+     0.176,
+     3.8,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Palace Hotel",
+   "building": "palace",
+   "frames": 2,
+   "film_points_per_m": 2.4,
+   "along_m": -2.6,
+   "up_m": -0.3,
+   "match": 0.119,
+   "next_best": 0.109,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.103,
+     -7.9,
+     -1.5
+    ],
+    "-0.4": [
+     0.108,
+     0.9,
+     -0.4
+    ],
+    "0.0": [
+     0.119,
+     -2.6,
+     -0.3
+    ],
+    "0.4": [
+     0.139,
+     2.1,
+     0.0
+    ],
+    "0.8": [
+     0.136,
+     5.0,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "Spreckels Annex, 707-713 Market St.",
+   "building": "s-707",
+   "frames": 6,
+   "film_points_per_m": 3.8,
+   "along_m": -0.1,
+   "up_m": -0.6,
+   "match": 0.237,
+   "next_best": 0.199,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.192,
+     -5.3,
+     -1.0
+    ],
+    "-0.4": [
+     0.219,
+     -3.0,
+     -0.8
+    ],
+    "0.0": [
+     0.237,
+     -0.1,
+     -0.6
+    ],
+    "0.4": [
+     0.255,
+     2.8,
+     -0.3
+    ],
+    "0.8": [
+     0.238,
+     6.1,
+     -0.1
+    ]
+   }
+  },
+  {
+   "name": "Kamm Building, 715-717 Market St.",
+   "building": "s-715",
+   "frames": 6,
+   "film_points_per_m": 4.9,
+   "along_m": 0.8,
+   "up_m": 0.0,
+   "match": 0.216,
+   "next_best": 0.18,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.22,
+     -4.0,
+     -0.4
+    ],
+    "-0.4": [
+     0.23,
+     -1.8,
+     -0.2
+    ],
+    "0.0": [
+     0.216,
+     0.8,
+     0.0
+    ],
+    "0.4": [
+     0.177,
+     4.0,
+     0.1
+    ],
+    "0.8": [
+     0.151,
+     6.6,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "742-754 Market St.",
+   "building": "n-734",
+   "frames": 6,
+   "film_points_per_m": 5.2,
+   "along_m": 2.0,
+   "up_m": 0.3,
+   "match": 0.119,
+   "next_best": 0.114,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.142,
+     -1.9,
+     -0.1
+    ],
+    "-0.4": [
+     0.124,
+     0.1,
+     0.1
+    ],
+    "0.0": [
+     0.119,
+     2.0,
+     0.3
+    ],
+    "0.4": [
+     0.104,
+     2.0,
+     0.5
+    ],
+    "0.8": [
+     0.11,
+     -6.8,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "S. N. Wood & Co., 730-740 Market St.",
+   "building": "wood",
+   "frames": 8,
+   "film_points_per_m": 4.4,
+   "along_m": 6.2,
+   "up_m": 0.1,
+   "match": 0.094,
+   "next_best": 0.09,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.089,
+     1.0,
+     -0.3
+    ],
+    "-0.4": [
+     0.101,
+     3.7,
+     -0.1
+    ],
+    "0.0": [
+     0.094,
+     6.2,
+     0.1
+    ],
+    "0.4": [
+     0.091,
+     2.5,
+     0.2
+    ],
+    "0.8": [
+     0.089,
+     5.8,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "714-726 Market St.",
+   "building": "n-714",
+   "frames": 8,
+   "film_points_per_m": 3.7,
+   "along_m": 3.9,
+   "up_m": -0.6,
+   "match": 0.212,
+   "next_best": 0.208,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.19,
+     -1.4,
+     -0.8
+    ],
+    "-0.4": [
+     0.201,
+     0.8,
+     -0.7
+    ],
+    "0.0": [
+     0.212,
+     3.9,
+     -0.6
+    ],
+    "0.4": [
+     0.236,
+     7.0,
+     -0.4
+    ],
+    "0.8": [
+     0.197,
+     8.0,
+     -0.3
+    ]
+   }
+  },
+  {
+   "name": "Mutual Savings Bank",
+   "building": "mutual",
+   "frames": 5,
+   "film_points_per_m": 3.0,
+   "along_m": -0.9,
+   "up_m": -0.3,
+   "match": 0.138,
+   "next_best": 0.124,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.131,
+     -6.9,
+     -0.8
+    ],
+    "-0.4": [
+     0.141,
+     -3.5,
+     -0.5
+    ],
+    "0.0": [
+     0.138,
+     -0.9,
+     -0.3
+    ],
+    "0.4": [
+     0.13,
+     -3.7,
+     -0.4
+    ],
+    "0.8": [
+     0.13,
+     -0.7,
+     -0.2
+    ]
+   }
+  },
+  {
+   "name": "700-702 Market St.",
+   "building": "n-700",
+   "frames": 9,
+   "film_points_per_m": 4.3,
+   "along_m": 4.6,
+   "up_m": 1.4,
+   "match": 0.126,
+   "next_best": 0.102,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.108,
+     -2.3,
+     0.9
+    ],
+    "-0.4": [
+     0.119,
+     1.4,
+     1.3
+    ],
+    "0.0": [
+     0.126,
+     4.6,
+     1.4
+    ],
+    "0.4": [
+     0.094,
+     6.5,
+     1.5
+    ],
+    "0.8": [
+     0.065,
+     -7.8,
+     -0.1
+    ]
+   }
+  },
+  {
+   "name": "Chronicle Building",
+   "building": "chronicle",
+   "frames": 7,
+   "film_points_per_m": 3.6,
+   "along_m": 0.2,
+   "up_m": 0.5,
+   "match": 0.07,
+   "next_best": 0.066,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.063,
+     -5.8,
+     0.2
+    ],
+    "-0.4": [
+     0.069,
+     -2.8,
+     0.4
+    ],
+    "0.0": [
+     0.07,
+     0.2,
+     0.5
+    ],
+    "0.4": [
+     0.073,
+     -5.8,
+     0.6
+    ],
+    "0.8": [
+     0.065,
+     7.3,
+     1.2
+    ]
+   }
+  },
+  {
+   "name": "634-640 Market St.",
+   "building": "n-634",
+   "frames": 6,
+   "film_points_per_m": 3.6,
+   "along_m": -6.7,
+   "up_m": -0.6,
+   "match": 0.095,
+   "next_best": 0.088,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.086,
+     -4.4,
+     0.6
+    ],
+    "-0.4": [
+     0.088,
+     -8.0,
+     -0.7
+    ],
+    "0.0": [
+     0.095,
+     -6.7,
+     -0.6
+    ],
+    "0.4": [
+     0.091,
+     -3.0,
+     -0.3
+    ],
+    "0.8": [
+     0.084,
+     -8.0,
+     -0.3
+    ]
+   }
+  },
+  {
+   "name": "628-634 Market St.",
+   "building": "n-628",
+   "frames": 5,
+   "film_points_per_m": 3.1,
+   "along_m": 8.0,
+   "up_m": 0.8,
+   "match": 0.1,
+   "next_best": 0.098,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.126,
+     7.1,
+     0.7
+    ],
+    "-0.4": [
+     0.126,
+     6.5,
+     0.7
+    ],
+    "0.0": [
+     0.1,
+     8.0,
+     0.8
+    ],
+    "0.4": [
+     0.088,
+     -5.2,
+     1.2
+    ],
+    "0.8": [
+     0.078,
+     -1.9,
+     1.4
+    ]
+   }
+  },
+  {
+   "name": "Humboldt Savings Bank, 626 Market St.",
+   "building": "n-626",
+   "frames": 4,
+   "film_points_per_m": 2.8,
+   "along_m": 7.4,
+   "up_m": -1.2,
+   "match": 0.298,
+   "next_best": 0.172,
+   "clear": true,
+   "wall_moved_back": {
+    "-0.8": [
+     0.221,
+     0.9,
+     -1.5
+    ],
+    "-0.4": [
+     0.286,
+     4.2,
+     -1.3
+    ],
+    "0.0": [
+     0.298,
+     7.4,
+     -1.2
+    ],
+    "0.4": [
+     0.179,
+     6.0,
+     -1.5
+    ],
+    "0.8": [
+     0.163,
+     7.3,
+     1.2
+    ]
+   }
+  },
+  {
+   "name": "624 Market St.",
+   "building": "n-624",
+   "frames": 3,
+   "film_points_per_m": 2.8,
+   "along_m": 7.5,
+   "up_m": 1.5,
+   "match": 0.276,
+   "next_best": 0.263,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.159,
+     7.4,
+     -0.6
+    ],
+    "-0.4": [
+     0.209,
+     4.2,
+     1.5
+    ],
+    "0.0": [
+     0.276,
+     7.5,
+     1.5
+    ],
+    "0.4": [
+     0.179,
+     -3.6,
+     -0.4
+    ],
+    "0.8": [
+     0.192,
+     -0.5,
+     -0.3
+    ]
+   }
+  },
+  {
+   "name": "622 Market St.",
+   "building": "n-622",
+   "frames": 3,
+   "film_points_per_m": 2.6,
+   "along_m": -0.1,
+   "up_m": -1.5,
+   "match": 0.238,
+   "next_best": 0.194,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.181,
+     -6.2,
+     -1.5
+    ],
+    "-0.4": [
+     0.197,
+     -3.1,
+     -1.5
+    ],
+    "0.0": [
+     0.238,
+     -0.1,
+     -1.5
+    ],
+    "0.4": [
+     0.252,
+     3.1,
+     -1.5
+    ],
+    "0.8": [
+     0.24,
+     6.3,
+     -1.4
+    ]
+   }
+  },
+  {
+   "name": "620 Market St.",
+   "building": "n-620",
+   "frames": 2,
+   "film_points_per_m": 2.6,
+   "along_m": -5.5,
+   "up_m": 0.4,
+   "match": 0.237,
+   "next_best": 0.204,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.189,
+     -7.5,
+     1.5
+    ],
+    "-0.4": [
+     0.221,
+     -7.5,
+     0.2
+    ],
+    "0.0": [
+     0.237,
+     -5.5,
+     0.4
+    ],
+    "0.4": [
+     0.204,
+     -2.2,
+     0.5
+    ],
+    "0.8": [
+     0.214,
+     1.9,
+     0.8
+    ]
+   }
+  },
+  {
+   "name": "Crocker Building",
+   "building": "crocker",
+   "frames": 0
+  },
+  {
+   "name": "719 Market St.",
+   "building": "s-719",
+   "frames": 6,
+   "film_points_per_m": 6.2,
+   "along_m": -8.0,
+   "up_m": -0.3,
+   "match": 0.091,
+   "next_best": 0.09,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.111,
+     5.3,
+     0.6
+    ],
+    "-0.4": [
+     0.109,
+     8.0,
+     1.2
+    ],
+    "0.0": [
+     0.091,
+     -8.0,
+     -0.3
+    ],
+    "0.4": [
+     0.092,
+     -5.6,
+     -0.2
+    ],
+    "0.8": [
+     0.088,
+     1.4,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "The History Building (A. L. Bancroft), 721-725 Market St.",
+   "building": "history",
+   "frames": 3,
+   "film_points_per_m": 5.7,
+   "along_m": 0.7,
+   "up_m": 0.1,
+   "match": 0.1,
+   "next_best": 0.099,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.103,
+     -1.0,
+     -0.3
+    ],
+    "-0.4": [
+     0.099,
+     -1.9,
+     -0.4
+    ],
+    "0.0": [
+     0.1,
+     0.7,
+     0.1
+    ],
+    "0.4": [
+     0.091,
+     3.0,
+     0.2
+    ],
+    "0.8": [
+     0.088,
+     6.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "Eagles Hall and Stanford Studio, 727-731 Market St.",
+   "building": "s-727",
+   "frames": 2,
+   "film_points_per_m": 7.5,
+   "along_m": 4.2,
+   "up_m": -0.3,
+   "match": 0.184,
+   "next_best": 0.162,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.173,
+     -1.2,
+     -0.9
+    ],
+    "-0.4": [
+     0.178,
+     1.0,
+     -0.6
+    ],
+    "0.0": [
+     0.184,
+     4.2,
+     -0.3
+    ],
+    "0.4": [
+     0.202,
+     6.9,
+     -0.4
+    ],
+    "0.8": [
+     0.196,
+     7.4,
+     -0.1
+    ]
+   }
+  },
+  {
+   "name": "Goldstein & Co., costumers, 733 Market St.",
+   "building": "goldstein",
+   "frames": 1,
+   "film_points_per_m": 8.4,
+   "along_m": 4.0,
+   "up_m": -0.6,
+   "match": 0.245,
+   "next_best": 0.193,
+   "clear": true,
+   "wall_moved_back": {
+    "-0.8": [
+     0.227,
+     -0.4,
+     -1.2
+    ],
+    "-0.4": [
+     0.245,
+     1.8,
+     -0.9
+    ],
+    "0.0": [
+     0.245,
+     4.0,
+     -0.6
+    ],
+    "0.4": [
+     0.241,
+     6.0,
+     -0.4
+    ],
+    "0.8": [
+     0.216,
+     8.0,
+     -0.2
+    ]
+   }
+  },
+  {
+   "name": "735 Market St.",
+   "building": "s-735",
+   "frames": 0
+  },
+  {
+   "name": "Boston Dental College, 737 Market St.",
+   "building": "s-737",
+   "frames": 0
+  },
+  {
+   "name": "Low wooden shop, 739 Market St.",
+   "building": "s-739",
+   "frames": 0
+  },
+  {
+   "name": "Sanborn, Vail & Co., 741-745 Market St.",
+   "building": "sanborn-vail",
+   "frames": 0
+  },
+  {
+   "name": "Cineograph, 747 Market St.",
+   "building": "cineograph",
+   "frames": 0
+  },
+  {
+   "name": "The Puritan Dining Room, 749 Market St.",
+   "building": "puritan",
+   "frames": 0
+  },
+  {
+   "name": "Golden Gate Custom Garment Co., 751-755 Market St.",
+   "building": "s-751",
+   "frames": 0
+  },
+  {
+   "name": "756-762 Market St.",
+   "building": "n-756",
+   "frames": 6,
+   "film_points_per_m": 7.7,
+   "along_m": 2.3,
+   "up_m": -0.2,
+   "match": 0.203,
+   "next_best": 0.191,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.187,
+     -1.4,
+     -0.5
+    ],
+    "-0.4": [
+     0.21,
+     -0.2,
+     -0.4
+    ],
+    "0.0": [
+     0.203,
+     2.3,
+     -0.2
+    ],
+    "0.4": [
+     0.185,
+     3.2,
+     -0.1
+    ],
+    "0.8": [
+     0.184,
+     0.3,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "764-772 Market St.",
+   "building": "n-764",
+   "frames": 4,
+   "film_points_per_m": 7.7,
+   "along_m": 3.0,
+   "up_m": -0.9,
+   "match": 0.124,
+   "next_best": 0.116,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.151,
+     7.5,
+     -0.1
+    ],
+    "-0.4": [
+     0.127,
+     0.9,
+     -1.0
+    ],
+    "0.0": [
+     0.124,
+     3.0,
+     -0.9
+    ],
+    "0.4": [
+     0.104,
+     -7.8,
+     1.2
+    ],
+    "0.8": [
+     0.131,
+     -6.7,
+     1.3
+    ]
+   }
+  },
+  {
+   "name": "780-790 Market St.",
+   "building": "n-780",
+   "frames": 3,
+   "film_points_per_m": 8.9,
+   "along_m": 3.9,
+   "up_m": -0.6,
+   "match": 0.261,
+   "next_best": 0.212,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.231,
+     0.0,
+     -0.6
+    ],
+    "-0.4": [
+     0.235,
+     2.0,
+     -0.7
+    ],
+    "0.0": [
+     0.261,
+     3.9,
+     -0.6
+    ],
+    "0.4": [
+     0.256,
+     5.8,
+     -0.5
+    ],
+    "0.8": [
+     0.261,
+     7.2,
+     -0.3
+    ]
+   }
+  },
+  {
+   "name": "Heller & Frank, clothiers, 796 Market St.",
+   "building": "heller-frank",
+   "frames": 2,
+   "film_points_per_m": 10.2,
+   "along_m": 0.0,
+   "up_m": -0.7,
+   "match": 0.276,
+   "next_best": 0.245,
+   "clear": false,
+   "wall_moved_back": {
+    "-0.8": [
+     0.266,
+     -0.1,
+     -0.7
+    ],
+    "-0.4": [
+     0.264,
+     0.0,
+     -0.7
+    ],
+    "0.0": [
+     0.276,
+     0.0,
+     -0.7
+    ],
+    "0.4": [
+     0.262,
+     1.7,
+     -0.6
+    ],
+    "0.8": [
+     0.278,
+     3.5,
+     -0.5
+    ]
+   }
+  },
+  {
+   "name": "Phelan Building",
+   "building": "phelan",
+   "frames": 0
+  }
+ ],
+ "fronts_in_picture": {
+  "summary": {
+   "fronts": 16,
+   "right_place_beats_all_four_wrong_ones": 12,
+   "expected_by_luck": 3.2,
+   "chance_of_that_many_by_luck": 3.3e-06,
+   "median_size_of_shift_m": {
+    "right place": [
+     0.2,
+     0.35
+    ],
+    "wrong places": [
+     0.9,
+     1.0
+    ]
+   },
+   "called_clear": {
+    "right place": "7 of 16",
+    "wrong places": "13 of 64"
+   }
+  },
+  "fronts": {
+   "call": {
+    "frames": 8,
+    "sideways_m": -0.1,
+    "up_m": -0.3,
+    "match": 0.175,
+    "next_best": 0.138,
+    "clear": true,
+    "film_points_per_m": 27.8,
+    "best_match_in_a_wrong_place": 0.054,
+    "beats_every_wrong_place": true
+   },
+   "hearst": {
+    "frames": 12,
+    "sideways_m": -0.2,
+    "up_m": 0.3,
+    "match": 0.242,
+    "next_best": 0.24,
+    "clear": false,
+    "film_points_per_m": 22.2,
+    "best_match_in_a_wrong_place": 0.051,
+    "beats_every_wrong_place": true
+   },
+   "monadnock": {
+    "frames": 16,
+    "sideways_m": -0.1,
+    "up_m": -1.0,
+    "match": 0.13,
+    "next_best": 0.103,
+    "clear": true,
+    "film_points_per_m": 21.4,
+    "best_match_in_a_wrong_place": 0.047,
+    "beats_every_wrong_place": true
+   },
+   "palace": {
+    "frames": 16,
+    "sideways_m": 0.6,
+    "up_m": 0.6,
+    "match": 0.078,
+    "next_best": 0.076,
+    "clear": false,
+    "film_points_per_m": 15.2,
+    "best_match_in_a_wrong_place": 0.044,
+    "beats_every_wrong_place": true
+   },
+   "s-707": {
+    "frames": 6,
+    "sideways_m": 0.1,
+    "up_m": -0.5,
+    "match": 0.122,
+    "next_best": 0.081,
+    "clear": true,
+    "film_points_per_m": 29.8,
+    "best_match_in_a_wrong_place": 0.081,
+    "beats_every_wrong_place": true
+   },
+   "s-715": {
+    "frames": 6,
+    "sideways_m": -0.1,
+    "up_m": 0.1,
+    "match": 0.117,
+    "next_best": 0.087,
+    "clear": true,
+    "film_points_per_m": 33.7,
+    "best_match_in_a_wrong_place": 0.08,
+    "beats_every_wrong_place": true
+   },
+   "n-734": {
+    "frames": 6,
+    "sideways_m": 0.5,
+    "up_m": -0.2,
+    "match": 0.104,
+    "next_best": 0.095,
+    "clear": false,
+    "film_points_per_m": 30.6,
+    "best_match_in_a_wrong_place": 0.051,
+    "beats_every_wrong_place": true
+   },
+   "wood": {
+    "frames": 8,
+    "sideways_m": 0.2,
+    "up_m": -0.3,
+    "match": 0.096,
+    "next_best": 0.081,
+    "clear": false,
+    "film_points_per_m": 28.2,
+    "best_match_in_a_wrong_place": 0.073,
+    "beats_every_wrong_place": true
+   },
+   "n-714": {
+    "frames": 9,
+    "sideways_m": 0.3,
+    "up_m": 1.3,
+    "match": 0.098,
+    "next_best": 0.076,
+    "clear": true,
+    "film_points_per_m": 25.6,
+    "best_match_in_a_wrong_place": 0.119,
+    "beats_every_wrong_place": false
+   },
+   "mutual": {
+    "frames": 10,
+    "sideways_m": 0.0,
+    "up_m": -0.2,
+    "match": 0.241,
+    "next_best": 0.215,
+    "clear": false,
+    "film_points_per_m": 23.5,
+    "best_match_in_a_wrong_place": 0.053,
+    "beats_every_wrong_place": true
+   },
+   "n-700": {
+    "frames": 10,
+    "sideways_m": 0.6,
+    "up_m": 0.2,
+    "match": 0.058,
+    "next_best": 0.052,
+    "clear": false,
+    "film_points_per_m": 24.1,
+    "best_match_in_a_wrong_place": 0.058,
+    "beats_every_wrong_place": false
+   },
+   "chronicle": {
+    "frames": 16,
+    "sideways_m": -0.5,
+    "up_m": 0.3,
+    "match": 0.154,
+    "next_best": 0.146,
+    "clear": false,
+    "film_points_per_m": 19.9,
+    "best_match_in_a_wrong_place": 0.068,
+    "beats_every_wrong_place": true
+   },
+   "n-634": {
+    "frames": 13,
+    "sideways_m": -0.3,
+    "up_m": -0.4,
+    "match": 0.079,
+    "next_best": 0.057,
+    "clear": true,
+    "film_points_per_m": 19.8,
+    "best_match_in_a_wrong_place": 0.087,
+    "beats_every_wrong_place": false
+   },
+   "n-628": {
+    "frames": 15,
+    "sideways_m": -0.2,
+    "up_m": -0.7,
+    "match": 0.084,
+    "next_best": 0.072,
+    "clear": false,
+    "film_points_per_m": 17.1,
+    "best_match_in_a_wrong_place": 0.088,
+    "beats_every_wrong_place": false
+   },
+   "crocker": {
+    "frames": 16,
+    "sideways_m": 0.0,
+    "up_m": 0.5,
+    "match": 0.306,
+    "next_best": 0.248,
+    "clear": false,
+    "film_points_per_m": 13.3,
+    "best_match_in_a_wrong_place": 0.034,
+    "beats_every_wrong_place": true
+   },
+   "n-756": {
+    "frames": 4,
+    "sideways_m": 0.6,
+    "up_m": -0.4,
+    "match": 0.13,
+    "next_best": 0.087,
+    "clear": true,
+    "film_points_per_m": 33.1,
+    "best_match_in_a_wrong_place": 0.099,
+    "beats_every_wrong_place": true
+   }
+  }
+ }
+}

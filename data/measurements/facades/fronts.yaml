@@ -1,0 +1,1258 @@
+# Fronts near Market and Third, April 1906. Metres. x runs along Market from the Hearst corner towards the Ferry, y to the
+# north, 0 in the middle of the street. On a face, u runs from its left end as seen from outside; z is height above the pavement.
+# Lots come from the 1905 insurance maps. Rows, bands and signs were read off film frames and photographs flattened with
+# solved cameras (docs/METHOD.md). Where film and map disagree about position along the street, the map is used.
+
+defaults:                           # used by every building that does not say otherwise
+  blinds: {level: hypothetical, sources: [loc-39502], note: "Roller blinds at mixed heights are real for the period; their positions here are random."}
+  roof: {level: hypothetical, sources: [], note: "Flat roof assumed. Not seen in any view used."}
+  boards: {level: inferred, sources: [directory-1905], note: "Listed at this address in the 1905 city directory. Which window the shop had, and how its board looked, are guesses."}
+  side: {level: hypothetical, sources: [], note: "Plain wall assumed. Not seen in any view used."}
+
+hearst:
+  name: Hearst (Examiner) Building
+  plan: [[17.8, -18.5], [0, -18.5], [-12.4, -38.0], [-12.5, -46.5], [17.8, -46.5]]
+  height: 33.4
+  wall: white_paint
+  faces:
+    market:
+      edge: [[17.8, -18.5], [0, -18.5]]
+      cut: [[5.03, 27.3, 13.1, 32.2]]
+      rows:
+        - {z: [10.6, 13.0], w: 1.6, at: [2.23, 6.04, 8.96, 11.98, 15.7], repeat: 4, pitch: 4.07, sill: [.16, .18], hood: [flat, .16, .16]}
+        - {z: [27.4, 29.6], w: 1.25, at: [2.23, 15.7], sill: [.14, .2]}
+        - {z: [6.1, 8.4], w: 1.7, at: [2.23, 6.04, 8.96, 11.98, 15.7], trim: [.28, .12], sill: [.2, .25], hood: [ped, .5, .3], part: lower}
+      shops: {top: 4.2, bays: [[.9, 4.3], [5.0, 8.5], [9.3, 12.8], [13.6, 17.0]], doors: [1, 3], named: {3: HANSEN & ELRICK}}
+    corner:
+      edge: [[0, -18.5], [-12.4, -38.0]]
+      cut: [[5.03, 27.3, 21.3, 32.2]]
+      rows:
+        - {z: [10.6, 13.0], w: 1.6, at: [2.35, 7.8, 13.47, 19.3], repeat: 4, pitch: 4.07, sill: [.16, .18], hood: [flat, .16, .16]}
+        - {z: [27.4, 29.6], w: 1.25, at: [2.6], sill: [.14, .2]}
+        - {z: [6.1, 8.4], w: 1.7, at: [2.35, 7.8, 13.47, 19.3], trim: [.28, .12], sill: [.2, .25], hood: [ped, .5, .3], part: lower}
+      shops: {top: 4.2, bays: [[.9, 4.6], [5.5, 9.4], [10.3, 13.3], [14.2, 18.1], [19.0, 22.3]], doors: [0, 2, 4], named: {0: HANSEN & ELRICK}}
+    third:
+      edge: [[-12.4, -38.0], [-12.5, -46.5]]
+      rows:
+        - {z: [10.6, 13.0], w: 1.6, at: [2.6], repeat: 4, pitch: 4.07, sill: [.16, .18], hood: [flat, .16, .16]}
+        - {z: [27.4, 29.6], w: 1.25, at: [2.6], sill: [.14, .2]}
+        - {z: [6.1, 8.4], w: 1.7, at: [2.6, 6.2], sill: [.2, .25]}
+      shops: {top: 4.2, bays: [[.9, 4.0], [4.7, 7.8]], doors: [1]}
+  bands:
+    - {of: [market, corner, third], z: [9.1, 9.95], out: .75, prof: cornice, part: lower}
+    - {of: [market, corner, third], z: [26.55, 27.25], out: .34, prof: belt}
+    - {of: [market, corner, third], z: [4.4, 5.6], out: .6, prof: cornice, part: lower}
+    - {of: [market, corner, third], z: [33.05, 33.42], out: 1.1, prof: eave}
+  blocks:
+    - {of: [market, corner, third], at: {n: 36}, w: .2, z: [26.35, 26.6], d: [0, .2]}
+    - {of: [market, corner, third], at: {n: 34}, w: .22, z: [9.15, 9.5], d: [0, .5], part: lower}
+    - {of: [market, corner, third], at: {n: 40}, w: .2, z: [4.75, 5.05], d: [0, .42], part: lower}
+    - {of: [market, corner, third], at: {n: 26}, w: .17, z: [32.55, 33.1], d: [0, .95]}
+    - {of: market, at: [4.25, 13.75], w: .36, z: [9.95, 32.6], d: [0, .13], big: true}
+    - {of: corner, at: [4.4, 22.6], w: .36, z: [9.95, 32.6], d: [0, .13], big: true}
+    - {of: third, at: [6.6], w: 2.6, z: [10.75, 10.82], d: [0, 1.1], mat: iron, repeat: 5, pitch: 4.07, part: fire_escape}
+    - {of: third, at: [6.6], w: 2.6, z: [11.7, 11.75], d: [1.05, 1.1], mat: iron, repeat: 5, pitch: 4.07, part: fire_escape}
+    - {of: third, at: [5.3, 5.95, 6.6, 7.25, 7.9], w: .04, z: [10.8, 11.7], d: [1.05, 1.09], mat: iron, repeat: 5, pitch: 4.07, part: fire_escape}
+  awnings:
+    - {of: corner, u: [.6, 9.6], z: 4.0, out: 2.4, drop: .5, mat: canvas_dark}
+  signs:
+    - {of: corner, u: [8.2, 18.4], z: [17.75, 18.6], text: HEARST BUILDING, ink: grey_paint, out: 0}
+    - {of: corner, u: [10.2, 13.4], z: [4.55, 5.3], text: THE EXAMINER, ink: gilt, mat: paint_black, out: .62}
+  after:
+    - [recess, {of: market, u: [5.03, 13.1], z: [27.3, 32.2], depth: 2.0, mat: white_paint, columns: [7.54, 10.6], r: .27, col: white_paint, windows: [{at: [6.3, 9.05, 11.9], w: 1.5, z: [27.4, 30.0]}]}]
+    - [recess, {of: corner, u: [5.03, 21.3], z: [27.3, 32.2], depth: 2.0, mat: white_paint, columns: [7.77, 11.1, 14.8, 18.1], r: .27, col: white_paint, windows: [{at: [6.4, 9.4, 13.0, 16.4, 19.7], w: 1.5, z: [27.4, 30.0]}]}]
+    - [cartouche, {of: market, at: [2.23, 15.7], z: 31.6, mat: white_paint}]
+    - [cartouche, {of: corner, at: [2.6], z: 31.6, mat: white_paint}]
+    - [cartouche, {of: third, at: [2.6], z: 31.6, mat: white_paint}]
+    - [skirt, {profile: [[0, 33.36], [1.15, 33.36], [1.15, 33.52], [.95, 33.6], [.1, 34.2], [-3.6, 37.0]], mat: claytile}]
+    - [flag, {x: -3.0, y: -27.0, z: 37.0, h: 13}]
+    - [stack, {x: 9.0, y: -36.0, z: 37.0, r: 1.25, h: 11}]
+    - [roof_sign, {a: [6.0, -31.0], b: [-6.0, -31.0], z: 38.6, h: 3.4, text: [HEARST, EXAMINER]}]
+  evidence:
+    front: {level: corroborated, sources: [loc-96510162, film-prelinger-4k, "sanborn1905-v2_p131-132"], note: "Windows, gallery and eaves measured on a flattened 1902 photograph and visible in the film. The film puts every row about 1 m higher than the photograph; street-level views follow the film. The map prints 108 ft."}
+    lower: {level: observed, sources: [film-prelinger-4k], note: "Second-floor windows, bands and the shop cornice read from the film, which is soft here. Hood shapes are simplified."}
+    ornament: {level: observed, sources: [loc-96510162], note: "Oval windows with scrolled frames are clear in 1902. The carving is simplified."}
+    roof: {level: observed, sources: [loc-96510162], note: "Tiled hipped roof, chimney and flagpole as in 1902. Clay-red colour is inferred from the 1905 map, which marks a tile roof."}
+    fire_escape: {level: observed, sources: [loc-96510162], note: "Iron fire escape on the Third Street side in 1902. Details simplified."}
+    awnings: {level: inferred, sources: [film-prelinger-4k], note: "A dark, nearly flat awning shows at this corner in the film. Its exact size is a guess."}
+    shopfronts: {level: hypothetical, sources: ["sanborn1905-v2_p131-132"], note: "The map marks shops. Their windows and doors are typical of the date, not observed."}
+    signs: {level: inferred, sources: [loc-96510162], note: "HEARST BUILDING is faintly legible on the corner front in 1902. A roof sign on a frame stood here, but it is seen from behind, so its words are a guess, as is the sign over the door."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p131-132"], note: "Brick, from the map. No view of the back was found."}
+
+s-653:
+  name: 653-655 Market St.
+  plan: [[27.0, -18.5], [17.8, -18.5], [17.8, -60.0], [27.0, -60.0]]
+  height: 20.2
+  wall: dark_paint
+  faces:
+    market:
+      edge: [[27.0, -18.5], [17.8, -18.5]]
+      rows:
+        - {z: [6.0, 8.5], w: 1.7, at: {n: 3, from: .7, to: 8.5}, repeat: 4, pitch: 3.55, trim: [.14, .08], sill: [.14, .16], hood: [flat, .16, .22], blind: 0}
+      shops: {top: 4.0, bays: [[.6, 4.2], [4.9, 8.6]], doors: [0]}
+  bands:
+    - {of: market, z: [4.1, 5.0], out: .45, prof: cornice}
+    - {of: market, z: [19.2, 20.2], out: .7, prof: cornice}
+  signs:
+    - {of: market, u: [.2, 9.0], z: [10.75, 11.95], text: "WALL PAPER", mat: paint_white, ink: paint_black, out: .12}
+    - {of: market, u: [2.9, 4.2], z: [5.9, 8.6], mat: paint_white, out: .3}
+  evidence:
+    front: {level: inferred, sources: [film-prelinger-4k, "sanborn1905-v2_p131-132"], note: "Five floors from the map. The film shows only a very dark, narrow front, so the windows are typical ones."}
+    signs: {level: inferred, sources: [film-prelinger-4k, "sanborn1905-v2_p131-132"], note: "Two white signs stand here in the film but cannot be read. The words come from the map, which marks a wall-paper shop."}
+    shopfronts: {level: hypothetical, sources: [], note: "Behind the builders' shed in the film."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p131-132"], note: "Brick, from the map."}
+
+monadnock:
+  name: Monadnock Building
+  plan: [[62.0, -18.5], [27.0, -18.5], [27.0, -68.9], [62.0, -68.9]]
+  height: 41.1
+  wall: brick_buff
+  trim: terracotta
+  faces:
+    market:
+      edge: [[62.0, -18.5], [27.0, -18.5]]
+      depth: .5
+      rows:
+        - {z: [9.3, 11.35], w: 1.75, at: {n: 5, from: 1.6, to: 33.4}, repeat: 8, pitch: 3.85, sill: [.14, .14]}
+        - {z: [9.3, 11.35], w: 1.15, at: {n: 5, from: 1.6, to: 33.4, group: [-2.05, 2.05]}, repeat: 8, pitch: 3.85, sill: [.14, .14]}
+        - {z: [5.2, 7.35], w: 1.5, at: {n: 5, from: 1.6, to: 33.4, group: [-2.0, 0, 2.0]}, part: lower}
+      shops: {top: 4.0, goods: false, bays: [[2.1, 7.4], [8.5, 13.8], [14.85, 20.15], [21.2, 26.5], [27.6, 32.9]], doors: [2]}
+  bands:
+    - {of: market, z: [7.5, 9.15], out: .95, prof: cornice, part: lower}
+    - {of: market, z: [11.4, 11.75], out: .2, prof: plain, repeat: 8, pitch: 3.85}
+    - {of: market, z: [12.75, 13.1], out: .24, prof: plain, repeat: 7, pitch: 3.85}
+    - {of: market, z: [39.0, 41.1], out: 1.5, prof: cornice}
+  blocks:
+    - {of: market, at: {n: 6, from: 1.6, to: 33.4, ends: true}, w: .7, z: [9.15, 39.0], d: [0, .05], big: true}
+    - {of: market, at: {n: 6, from: 1.6, to: 33.4, ends: true}, w: .5, z: [7.1, 8.5], d: [0, .6], mat: terracotta, bevel: .05, part: lower}
+    - {of: market, at: {n: 6, from: 1.6, to: 33.4, ends: true}, w: 1.0, z: [4.0, 7.1], d: [0, .2], mat: terracotta, big: true, part: lower}
+    - {of: market, at: {n: 34}, w: .3, z: [39.5, 40.1], d: [0, 1.1]}
+  signs:
+    - {of: market, u: 25.6, blade: [.15, 1.1], z: [12.95, 14.75], mat: paint_grey}
+    - {of: market, u: 25.6, blade: [.15, 1.1], z: [9.5, 12.85], mat: paint_grey, text: "----", column: true, ink: paint_white, margin: .1, fit: true}
+    - {of: market, u: [19.0, 30.5], z: [20.35, 22.6], text: THE MONADNOCK, mat: paint_white, ink: paint_black, out: .25, part: board}
+  after:
+    - [shed, {x: [18.4, 66.0], y: [-18.5, -12.5], deck: 3.9, wall: 5.7, posts: 13}]
+  evidence:
+    front: {level: corroborated, sources: [film-prelinger-4k, nara-522933, ruins-1906, "sanborn1905-v2_p131-132"], note: "Floors 3 to 5 measured from the film. Photographs of April 1906 show the whole front finished, with a wide window between two narrow ones in each bay. The map and the engineers' report say it was still being built."}
+    board: {level: inferred, sources: [nara-522933], note: "A large board with this name hangs here in a photograph taken just after the fire. It was probably up before the earthquake, but no earlier picture shows it."}
+    lower: {level: observed, sources: [film-prelinger-4k], note: "Deep bracketed cornice over the second floor, from the film."}
+    shed: {level: observed, sources: [film-prelinger-4k, "sanborn1905-v2_p131-132"], note: "Boarded walkway over the pavement. Its height, reach and slanting braces were worked out from several film frames. The stacked materials are typical."}
+    signs: {level: observed, sources: [film-prelinger-4k], note: "A tall sign hangs here in the film with four white marks on it. The letters cannot be read, so only the marks are shown."}
+    shopfronts: {level: hypothetical, sources: [], note: "Hidden by the shed."}
+    side: {level: inferred, sources: [cph-3c01015, usgs-324], note: "Brick filling a steel frame, as the 1906 ruins show. Government engineers wrote that the west wall had not been built, so how closed this side was in April 1906 is doubtful."}
+
+palace:
+  name: Palace Hotel
+  plan: [[159.5, -18.5], [73.6, -18.5], [73.6, -100.0], [159.5, -100.0]]
+  height: 36.6
+  cell: 1.6
+  wall: white_paint
+  faces:
+    market:
+      edge: [[159.5, -18.5], [73.6, -18.5]]
+      rows:
+        - {z: [12.7, 15.2], w: 1.35, at: [14.4, 82.6, 84.4], repeat: 5, pitch: 4.7, trim: [.2, .1], sill: [.14, .16]}
+        - {z: [6.8, 9.9], w: 1.35, at: [14.4, 82.6, 84.4], trim: [.2, .1]}
+      shops:                       # numbers 615 to 639, east to west, as printed on the map; 619 is a stair
+        top: 5.0
+        bays: [[.7, 6.1], [6.9, 12.3], [13.1, 16.0], [16.8, 22.4], [23.2, 29.0], [29.8, 35.7], [36.5, 42.2], [43.0, 48.5], [49.3, 55.0], [55.8, 61.5], [62.3, 67.7], [68.5, 74.6], [75.4, 81.3], [82.0, 85.3]]
+        named: {1: CHICAGO & NORTHWESTERN, 3: THOS. COOK & SON, 4: ROCK ISLAND ROUTE, 5: RIO GRANDE, 6: CANADIAN PACIFIC, 8: BURLINGTON ROUTE, 9: GREAT NORTHERN, 10: MILWAUKEE & ST. PAUL, 11: NEW YORK CENTRAL, 12: ILLINOIS CENTRAL}
+    newmontgomery:
+      edge: [[159.5, -100.0], [159.5, -18.5]]
+    annie:
+      edge: [[73.6, -18.5], [73.6, -100.0]]
+      rows:
+        - {z: [7.0, 9.9], w: 1.35, at: {n: 26}, blind: .5}
+        - {z: [12.7, 15.2], w: 1.35, at: {n: 26}, repeat: 5, pitch: 4.7}
+  bands:
+    - {of: [newmontgomery, market, annie], z: [10.5, 12.1], out: .55, prof: belt, repeat: 5, pitch: 4.7}
+    - {of: [newmontgomery, market, annie], z: [34.4, 36.6], out: 1.4, prof: cornice}
+    - {of: market, z: [5.1, 6.0], out: .5, prof: cornice}
+  blocks:
+    - {of: market, at: [.35, 12.6, 81.6, 85.55], w: .7, z: [6.1, 34.4], d: [0, .16], big: true}
+    - {of: market, at: {n: 70}, w: .28, z: [34.8, 35.5], d: [0, 1.0]}
+  awnings:
+    - {of: market, u: [16.4, 29.4], z: 4.7, out: 2.6, drop: 1.2, mat: canvas_dark}
+    - {of: market, u: [61.9, 75.0], z: 4.7, out: 2.6, drop: 1.2, mat: canvas_dark}
+  after:
+    - [bay, {of: market, at: [3.6, 9.9, 19.5, 26.5, 32.9, 38.9, 45.7, 51.9, 58.7, 64.9, 71.1, 78.4], w: 4.7, out: .95, z: [6.4, 34.3], floors: &palace_floors [[6.9, 9.9], [12.7, 15.2], [17.4, 19.9], [22.1, 24.6], [26.8, 29.3], [31.5, 33.8]], front: .52, foot: false}]
+    - [bay, {of: newmontgomery, at: [6.5, 13.0, 19.5, 26.0, 32.5, 39.0, 45.5, 52.0, 58.5, 65.0, 71.5, 78.0], w: 4.7, out: .95, z: [6.4, 34.3], floors: *palace_floors, front: .52, foot: false}]
+    - [pediments, {of: market, at: [3.6, 9.9, 19.5, 26.5, 32.9, 38.9, 45.7, 51.9, 58.7, 64.9, 71.1, 78.4], w: 3.9, z: 34.05, h: 1.0, out: .9}]
+    - [pediments, {of: newmontgomery, at: [6.5, 13.0, 19.5, 26.0, 32.5, 39.0, 45.5, 52.0, 58.5, 65.0, 71.5, 78.0], w: 3.9, z: 34.05, h: 1.0, out: .9}]
+    - [pavilion, {of: market, u: [0, 16.2], z: 36.6, riser: 1.6, slope: 3.6, inset: 2.6}]
+    - [pavilion, {of: market, u: [69.7, 85.9], z: 36.6, riser: 1.6, slope: 3.6, inset: 2.6}]
+    - [pavilion, {of: market, u: [49.0, 61.6], z: 36.6, riser: .9, slope: 2.8, inset: 2.2}]
+    - [pediments, {of: market, at: [42.9], w: 11.5, z: 36.5, h: 3.4, out: .5, part: roof}]
+    - [flag, {x: 116.0, y: -24.0, z: 36.6, h: 12}]
+  evidence:
+    front: {level: corroborated, sources: ["sanborn1905-v2_p131-132", film-prelinger-4k, souvenir-1902, loc-55310], note: "Wide bay windows on every floor with a narrow strip of wall between them. The 1905 map draws twelve along Market Street and gives their places; a clear photograph published in 1902 shows their width and the small caps on top. Bands and floor heights are from the film."}
+    shopfronts: {level: hypothetical, sources: ["sanborn1905-v2_p131-132"], note: "Shops 615 to 639 and a stair are on the map; their look is typical."}
+    boards: {level: corroborated, sources: [directory-1905, "sanborn1905-v2_p131-132"], note: "Railway and travel offices. The 1905 directory lists each at its number, and the map prints the same numbers here and marks the corner as a railway ticket office. The lettering is a guess."}
+    awnings: {level: inferred, sources: [film-prelinger-4k], note: "Dark coverings run along the ground floor in the film. Exact shapes unclear."}
+    roof: {level: corroborated, sources: [souvenir-1902, ruins-1906, loc-55310, heininger-1888], note: "Steep-roofed pavilions with iron railings at the ends and near the middle, and one large gable, all visible in a photograph published in 1902 and mostly in an engraving of 1888; the gable still stood in the 1906 ruins. Sizes are estimated by eye."}
+    side: {level: hypothetical, sources: [], note: "Not seen in any view used."}
+
+s-707:
+  name: Spreckels Annex, 707-713 Market St.
+  plan: [[-60.5, -18.5], [-74.8, -18.5], [-74.8, -49.5], [-60.5, -49.5]]
+  height: 23.4
+  wall: stone
+  faces:
+    market:
+      edge: [[-60.5, -18.5], [-74.8, -18.5]]
+      depth: .5
+      rows:
+        - {z: [6.45, 8.9], w: 2.2, at: [2.7, 6.95, 11.2], bars: 1, key: true}
+        - {z: [10.6, 13.4], w: 2.7, at: [2.7, 6.95, 11.2], bars: 1, sill: [.16, .16]}
+        - {z: [14.5, 17.2], w: 2.7, at: [2.7, 6.95, 11.2], bars: 1, sill: [.16, .16], hood: [flat, .45, .5]}
+        - {z: [19.0, 21.2], w: 1.1, at: [2.05, 3.35, 6.3, 7.6, 10.55, 11.85], sill: [.16, .16]}
+      rustic: [{z: [6.2, 9.6], course: .5, out: .09}]
+      shops: {top: 4.6, bays: [[.8, 4.6], [5.1, 8.8], [9.3, 13.4]], doors: [1, 2], named: {0: J. SCHWEITZER  JEWELER, 1: PLAGEMANN & CO.  CIGARS, 2: BOHEMIA CAFE}}
+  bands:
+    - {of: market, z: [4.8, 6.15], out: .5, prof: belt}
+    - {of: market, z: [9.65, 10.4], out: .65, prof: cornice}
+    - {of: market, z: [13.75, 14.05], out: .22, prof: string}
+    - {of: market, z: [17.9, 18.6], out: .55, prof: cornice}
+    - {of: market, z: [21.8, 23.4], out: 1.0, prof: cornice}
+  blocks:
+    - {of: market, at: [.55, 4.82, 9.08, 13.75], w: .85, z: [10.4, 17.0], d: [0, .2], big: true}
+  signs:
+    - {of: market, u: [4.9, 9.0], z: [5.15, 5.75], text: SPRECKELS ANNEX, ink: gilt, out: .3}
+  after:
+    - [capitals, {of: market, at: [.55, 4.82, 9.08, 13.75], w: .85, z: [16.8, 17.8], mat: stone}]
+  evidence:
+    front: {level: observed, sources: [film-prelinger-4k, "sanborn1905-v2_p133-134"], note: "Floors 2 to 4 measured from the film. The fifth floor and cornice are above the frame, so they are inferred from the map's floor count."}
+    ornament: {level: inferred, sources: [film-prelinger-4k], note: "Pilaster heads are visible but soft in the film."}
+    shopfronts: {level: hypothetical, sources: [film-prelinger-4k], note: "Tall shop windows show in the film; details are typical."}
+    signs: {level: hypothetical, sources: ["sanborn1905-v2_p133-134", directory-1905], note: "The name is on the map and in the directory. No such sign was seen."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain fireproof wall, from the map."}
+
+s-715:
+  name: Kamm Building, 715-717 Market St.
+  plan: [[-74.8, -18.5], [-90.3, -18.5], [-90.3, -71.4], [-74.8, -71.4]]
+  height: 30.0
+  wall: sandstone
+  faces:
+    market:
+      edge: [[-74.8, -18.5], [-90.3, -18.5]]
+      depth: .5
+      rows:
+        - {z: [7.4, 10.1], w: 3.6, at: [2.7, 7.6, 12.5], bars: 2, rail: .7}
+        - {z: [11.2, 14.1], w: 1.22, at: [2.8, 7.5, 12.3], repeat: 4, pitch: 3.6}
+        - {z: [11.2, 14.1], w: .68, at: [1.45, 4.15, 6.15, 8.9, 10.95, 13.6], repeat: 4, pitch: 3.6, rail: 0}
+        - {z: [26.4, 28.4], w: 1.22, at: [2.8, 7.5, 12.3]}
+        - {z: [26.4, 28.4], w: .68, at: [1.45, 4.15, 6.15, 8.9, 10.95, 13.6], rail: 0}
+      shops: {top: 5.6, bays: [[.7, 4.8], [5.5, 9.8], [10.5, 14.9]], doors: [0, 1]}
+  bands:
+    - {of: market, z: [5.9, 7.1], out: .4, prof: belt}
+    - {of: market, z: [10.2, 10.75], out: .2, prof: plain}
+    - {of: market, z: [25.75, 26.15], out: .22, prof: string}
+    - {of: market, z: [29.2, 30.0], out: .75, prof: cornice}
+  evidence:
+    front: {level: corroborated, sources: [ruins-1906, film-prelinger-4k, "sanborn1905-v2_p133-134"], note: "Seven floors, with a wide window between two narrow ones three times on each floor, measured from a photograph of 18 April 1906. Its scale comes from the second and third floors in the film. An earlier version of this model drew pairs of windows and made it 2.4 m too tall."}
+    stone: {level: observed, sources: [usgs-324], note: "Engineers who inspected it in 1906 recorded self-supporting sandstone walls."}
+    shopfronts: {level: inferred, sources: [ruins-1906], note: "Tall panes with lights above show in the 1906 photograph; doors are typical."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain fireproof wall, from the map."}
+
+n-734:
+  name: 742-754 Market St.            # the numbers on the map are hard to read; the directory puts S. N. Wood at 730-740 and these shops at 744-752
+  plan: [[-82.2, 18.5], [-61.4, 18.5], [-61.4, 36.5], [-82.2, 36.5]]
+  height: 10.6
+  wall: brown_paint
+  trim: ochre_paint
+  blank: white_paint            # the film shows a white wall beside the lane
+  faces:
+    market:
+      edge: [[-82.2, 18.5], [-61.4, 18.5]]
+      depth: .22
+      rows:
+        - {z: [7.7, 9.3], w: 1.0, at: {n: 9, from: .6, to: 20.2}, trim: [.13, .07], sill: [.12, .14]}
+        - {z: [4.6, 6.4], w: 1.0, at: {n: 9, from: .6, to: 20.2}, trim: [.13, .07], sill: [.12, .14]}
+      shops: {top: 3.4, bays: [[.5, 4.8], [5.2, 9.9], [10.3, 15.1], [15.5, 20.3]], wood: paint_green, fascia: [3.5, 4.05, .46], named: {0: ALEXANDRA  JEWELRY, 1: THE YOSEMITE, 2: E. KORN  KNOX HATS, 3: COOPER & CO.  STATIONERS}}
+  bands:
+    - {of: market, z: [9.75, 10.6], out: .65, prof: cornice}
+    - {of: market, z: [3.45, 4.1], out: .4, prof: cornice}
+    - {of: market, z: [6.75, 6.95], out: .1, prof: plain}
+  signs:
+    - {of: market, u: [1.0, 9.2], z: [6.65, 7.35], text: THE YOSEMITE, mat: paint_black, ink: gilt, out: .1}
+    - {of: market, u: [11.0, 19.6], z: [6.65, 7.35], text: BASCH  TAILORS, mat: paint_white, ink: paint_black, out: .1}
+  awnings:
+    - {of: market, u: [.5, 4.8], z: 3.4, out: 2.0, drop: .9, mat: canvas}
+    - {of: market, u: [10.3, 20.3], z: 3.4, out: 2.0, drop: .9, mat: canvas_dark}
+  evidence:
+    front: {level: inferred, sources: [film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "Three-floor wooden building, 33 ft tall, on the map. In the film it is a dark front under a strong cornice; windows are typical."}
+    signs: {level: inferred, sources: [film-prelinger-4k, directory-1905], note: "Pale signs show in the film but cannot be read. The names are tenants listed at 744 and 750 in the 1905 directory."}
+    awnings: {level: inferred, sources: [film-prelinger-4k], note: "Awnings show in the film; their places are approximate."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v1_p7-8"], note: "Wood, from the map."}
+
+wood:
+  name: S. N. Wood & Co., 730-740 Market St.
+  plan: [[-61.4, 18.5], [-42.1, 18.5], [-42.1, 36.5], [-61.4, 36.5]]
+  height: 12.4
+  wall: cream_paint
+  trim: white_paint
+  faces:
+    market:
+      edge: [[-61.4, 18.5], [-42.1, 18.5]]
+      depth: .5
+      rows:
+        - {z: [5.8, 9.7], w: 6.2, at: [4.4, 14.9], bars: 3, rail: .66, blind: 0}
+      shops: {top: 4.1, bays: [[.7, 4.9], [5.3, 9.3], [10.0, 14.0], [14.4, 18.6]], doors: [1, 2], wood: paint_green}
+  bands:
+    - {of: market, z: [4.3, 5.4], out: .4, prof: belt}
+    - {of: market, z: [10.0, 10.5], out: .2, prof: string}
+    - {of: market, z: [11.3, 12.4], out: 1.0, prof: cornice}
+  blocks:
+    - {of: market, at: [.6, 9.65, 18.7], w: 1.0, z: [5.4, 11.3], d: [0, .16], big: true}
+    - {of: market, at: {n: 26}, w: .22, z: [11.2, 11.8], d: [0, .75]}
+    - {of: market, at: [4.4, 14.9], w: 6.2, z: [6.95, 7.02], d: [-0.34, -0.28], mat: woodwork}
+  signs:
+    - {of: market, u: 13.0, blade: [.25, 1.5], z: [5.0, 18.4], text: "SNWOOD&CO", column: true, mat: paint_black, ink: paint_white, margin: .15}
+    - {of: market, u: [.7, 18.6], z: [4.45, 5.15], text: "S. N. WOOD & CO.   CLOTHIERS", ink: gilt, mat: paint_black, out: .32}
+  awnings:
+    - {of: market, u: [.6, 9.4], z: 4.0, out: 2.3, drop: 1.15, stripe: canvas_red}
+    - {of: market, u: [9.9, 18.7], z: 4.0, out: 2.3, drop: 1.15, stripe: canvas_red}
+  evidence:
+    front: {level: observed, sources: [film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "Two very wide windows, a pale middle pier and a deep cornice, measured from the film. The film's cornice tops out at 12.4 m; the map prints 36 ft (11 m), probably the roof behind it."}
+    signs: {level: corroborated, sources: [film-prelinger-4k, loc-2002698585, directory-1905], note: "The tall S. N. WOOD & CO sign is legible in the film and in a 1905 photograph. The directory calls them tailors and clothiers at 730-740 Market. The sign over the shop is a guess."}
+    awnings: {level: inferred, sources: [film-prelinger-4k], note: "Awnings show in the film. Stripes and colour are guesses."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v1_p7-8"], note: "Brick, from the map."}
+
+n-714:
+  name: 714-726 Market St.
+  plan: [[-42.1, 18.5], [-27.6, 18.5], [-27.6, 33.5], [-42.1, 33.5]]
+  height: 7.0
+  wall: dark_paint
+  trim: brown_paint
+  blank: brown_paint
+  faces:
+    market:
+      edge: [[-42.1, 18.5], [-27.6, 18.5]]
+      depth: .22
+      shops: {top: 3.5, bays: [[.4, 4.7], [5.1, 9.4], [9.8, 14.1]], wood: paint_red, fascia: [3.6, 4.15, .56], named: {0: H. L. SMITH  CLOAKS & SUITS, 2: CONKLIN  RAILROAD TICKETS}}
+  bands:
+    - {of: market, z: [3.55, 4.2], out: .5, prof: cornice}
+    - {of: market, z: [6.75, 7.0], out: .15, prof: plain}
+  signs:
+    - {of: market, u: [.4, 14.1], z: [4.35, 6.65], mat: paint_brown, frame: paint_black, out: .08}
+    - {of: market, u: 14.2, blade: [.2, 1.4], z: [8.2, 11.6], mat: paint_white}
+  awnings:
+    - {of: market, u: [.4, 9.4], z: 3.5, out: 2.0, drop: .95, mat: canvas}
+  evidence:
+    front: {level: observed, sources: [film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "One floor on the map. The film shows a dark shop with a large board above it, about 7 m high."}
+    signs: {level: observed, sources: [film-prelinger-4k, loc-2002698585], note: "The board and the white hanging sign are visible, but their words cannot be read."}
+    awnings: {level: inferred, sources: [film-prelinger-4k], note: "An awning shows in the film; its colour is a guess."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v1_p7-8"], note: "Wood, from the map."}
+
+mutual:
+  name: Mutual Savings Bank
+  plan: [[-27.6, 18.5], [-11.2, 18.5], [-11.2, 38.5], [-27.6, 38.5]]
+  height: 46.2
+  wall: sandstone
+  blank: brick_tan
+  faces:
+    market:
+      edge: [[-27.6, 18.5], [-11.2, 18.5]]
+      depth: .6
+      cut: [[6.95, -3, 9.45, 4.9]]
+      zones: [[-2.2, 11.0, granite, 0], [11.0, 46.2, sandstone, 0]]
+      rows:
+        - {z: [6.8, 10.2], w: 3.2, at: [3.85, 12.55], shape: arch, bars: 1, rail: .45, blind: 0, part: base}
+        - {z: [7.6, 9.6], w: 2.1, at: [8.2], bars: 1, blind: 0, trim: [.16, .08], trim_mat: granite, part: base}
+        - {z: [12.4, 14.5], w: 1.3, at: {n: 3, from: 1.68, to: 14.72, group: [-0.88, .88]}, part: base}
+        - {z: [16.6, 18.95], w: 1.45, at: {n: 3, from: 1.68, to: 14.72, group: [-0.87, .87]}, repeat: 5, pitch: 3.95, sill: [.18, .14]}
+        - {z: [36.3, 39.3], w: 3.2, at: [3.85, 8.2, 12.55], shape: arch, bars: 1, rail: .35}
+        - {z: [42.3, 44.5], w: 1.3, at: {n: 3, from: 1.68, to: 14.72, group: [-0.87, .87]}, sill: [.15, .14]}
+      rustic:
+        - {z: [.9, 5.5], course: .46, mat: granite, out: .12}
+        - {z: [6.7, 10.6], course: .49, u: [0, 1.6], mat: granite, out: .12}
+        - {z: [6.7, 10.6], course: .49, u: [14.8, 16.4], mat: granite, out: .12}
+        - {z: [12.0, 14.8], course: .4, out: .08}
+      shops: {top: 5.0, bays: [[2.15, 5.55], [10.85, 14.25]], doors: [1], wood: bronze}
+    west:
+      edge: [[-27.6, 38.5], [-27.6, 18.5]]
+      part: side
+      depth: .25
+      zones: [[-2.2, 46.2, brick_tan, 0]]
+      rows:
+        - {z: [15.3, 18.2], w: 1.05, at: [5.26, 6.97], repeat: 7, pitch: 3.79, part: side}
+        - {z: [15.3, 18.2], w: .83, at: [9.0], repeat: 7, pitch: 3.79, part: side}
+        - {z: [15.3, 18.2], w: .4, at: [10.5], repeat: 7, pitch: 3.79, part: side}
+    geary:
+      edge: [[-11.2, 18.5], [-11.2, 38.5]]
+      depth: .4
+      zones: [[-2.2, 11.0, granite, 0], [11.0, 46.2, sandstone, 0]]
+      rows:
+        - {z: [12.4, 14.5], w: 1.3, at: [12.0, 15.2, 18.3]}
+        - {z: [16.6, 18.95], w: 1.35, at: [3.4, 7.9, 11.2, 14.5, 18.2], repeat: 5, pitch: 3.95, sill: [.15, .1]}
+        - {z: [36.3, 39.0], w: 1.35, at: [3.4, 7.9, 11.2, 14.5, 18.2], shape: arch, sill: [.15, .1]}
+        - {z: [42.3, 44.5], w: 1.35, at: [3.4, 7.9, 11.2, 14.5, 18.2], sill: [.15, .1]}
+      shops: {top: 5.0, bays: [[11.2, 14.4], [15.2, 18.6]], doors: [0], wood: bronze}
+  bands:
+    - {of: [market, geary], z: [5.6, 6.35], out: .45, prof: cornice, mat: granite, part: base}
+    - {of: [market, geary], z: [10.9, 11.85], out: .5, prof: belt, mat: sandstone, part: base}
+    - {of: [market, geary], z: [14.85, 15.75], out: .55, prof: belt}
+    - {of: [market, geary], z: [39.8, 41.5], out: 1.5, prof: cornice}
+    - {of: [market, geary], z: [45.0, 46.2], out: 1.0, prof: cornice}
+    - {of: market, z: [19.4, 19.6], out: .1, prof: plain, repeat: 4, pitch: 3.95}
+  blocks:
+    - {of: west, at: [19.3], w: 1.4, z: [7.0, 46.2], d: [-0.05, .03], mat: sandstone, big: true, part: side}
+    - {of: west, at: [3.7, 11.0], w: .55, z: [7.0, 46.2], d: [-0.05, .06], mat: sandstone, big: true, part: side}
+    - {of: west, at: [6.11, 7.99, 9.85], w: .4, z: [7.0, 46.2], d: [-0.05, .04], mat: sandstone, big: true, part: side}
+    - {of: market, at: [1.05, 15.35], w: 2.0, z: [15.8, 34.4], d: [0, .2], big: true}
+    - {of: market, at: [6.02, 10.38], w: .86, z: [15.8, 34.4], d: [0, .2], big: true}
+    - {of: market, at: [1.05, 6.02, 10.38, 15.35], w: .7, z: [41.6, 45.0], d: [0, .2]}
+    - {of: [market, geary], at: {n: 22}, w: .3, z: [40.2, 40.7], d: [0, 1.1]}
+  signs:
+    - {of: market, u: [2.2, 5.5], z: [4.55, 5.05], text: "A. HIRSCHMAN  JEWELER", ink: gilt, mat: paint_black, out: .1, part: boards}
+  after:
+    - [voussoirs, {of: market, at: [3.85, 12.55], w: 3.2, z: 6.8, crown: 10.2, mat: granite, part: base}]
+    - [portal, {of: market, u: 8.2, w: 2.5, z: [4.9, 5.6, 7.5], name: MUTUAL SAVINGS BANK}]
+    - [colonnettes, {of: market, at: [3.85, 8.2, 12.55], z: [12.05, 14.8], r: .17, d: .1, part: base}]
+    - [capitals, {of: market, at: [1.05, 15.35], w: 2.0, z: [34.4, 36.3]}]
+    - [capitals, {of: market, at: [6.02, 10.38], w: .86, z: [34.4, 36.3]}]
+    - [balusters, {of: [market, geary], z: [46.2, 47.2]}]
+    - [fire_escape, {of: west, u: [3.5, 11.2], z: 14.95, pitch: 3.79, n: 7}]
+    - [skirt, {profile: [[-0.45, 46.2], [-0.7, 47.6], [-3.4, 56.0]], mat: claytile}]
+    - [cresting, {z: 56.0, inset: 3.4}]
+    - [gable, {of: market, u: 8.2, w: 9.4, z0: 46.2, shoulder: 51.0, neck: [3.2, 55.2], top: 57.0, mat: sandstone, windows: [{at: [-2.3, 0, 2.3], w: 1.35, z: [47.7, 50.2]}], roundel: [53.0, .75], back: 5.0}]
+    - [gable, {of: geary, u: 11.2, w: 11.5, z0: 46.2, shoulder: 51.0, neck: [3.2, 55.2], top: 57.0, mat: sandstone, windows: [{at: [-2.4, 0, 2.4], w: 1.35, z: [47.7, 50.2]}], roundel: [53.0, .75], back: 5.0}]
+  evidence:
+    front: {level: corroborated, sources: [cph-3c01015, cph-3c13414, nrhp-13001107, loc-2002698585], note: "The building survived the fire and still stands. Bays and floors from a photograph of the ruins; heights scaled to the film at the lower floors, so the roof could be 2 to 3 m out."}
+    base: {level: corroborated, sources: [cph-3c13414, film-prelinger-4k, nrhp-13001107], note: "Granite arches and rough stone bands from a clear later photograph; the film shows the same bands."}
+    entrance: {level: corroborated, sources: [cph-3c13414, nrhp-13001107], note: "Doorway with a broken pediment. The clock seen later is left out, as a record says it was added."}
+    doorway: {level: hypothetical, sources: [], note: "Doors not seen."}
+    ornament: {level: observed, sources: [cph-3c13414, cph-3c01015], note: "Leafy heads and scrolls are clear in photographs; shapes simplified."}
+    roof: {level: corroborated, sources: [loc-2002698585, cph-3c01015, nrhp-13001107], note: "Steep red tile roof with stone gables and metal ridge work, from a 1905 photograph and the heritage record."}
+    signs: {level: inferred, sources: [directory-1905, cph-3c13414], note: "The directory puts the Mutual Savings Bank at 710 Market. The lettering over the door is a guess."}
+    boards: {level: inferred, sources: [directory-1905], note: "Adolph Hirschman, jeweler, is listed at 712 Market in 1905. A later photograph shows KNOX HATS in this window, but in 1905 that agent was at 746. The board is a guess."}
+    shopfronts: {level: inferred, sources: [cph-3c13414], note: "Openings from a later photograph; the glazing is typical."}
+    side: {level: observed, sources: [film-prelinger-4k, nrhp-13001107], note: "Plain brick side wall with a stone strip at the street corner, in the film and the heritage record. Its rear part has pale piers, three columns of windows and white bands 3.8 m apart, placed from three film frames that agree to about 0.1 m; slanting lines across them are read as a fire escape. Only floors between about 18 and 28 m can be seen; the others repeat them. The brick's colour is a guess from its middle tone."}
+
+n-700:
+  name: 700-702 Market St.
+  plan: [[-11.2, 18.5], [1.0, 18.5], [1.0, 28.5], [-11.2, 28.5]]
+  height: 12.7
+  wall: ochre_paint
+  trim: white_paint
+  faces:
+    market: &corner_front
+      edge: [[-11.2, 18.5], [1.0, 18.5]]
+      rows:
+        - {z: [5.4, 7.7], w: 1.15, at: {n: 4, from: .6, to: 9.4}, shape: arch, hood: [round, .2, .16], sill: [.14, .16]}
+        - {z: [9.0, 11.2], w: 1.15, at: {n: 4, from: .6, to: 9.4}, shape: arch, hood: [round, .2, .16], sill: [.14, .16]}
+      shops: {top: 4.0, bays: [[.5, 3.6], [4.0, 7.1], [7.5, 10.6]], doors: [0, 2], wood: paint_black, named: {2: RICHELIEU CAFE}}
+    kearny:
+      edge: [[1.0, 18.5], [1.0, 28.5]]
+      rows:
+        - {z: [5.4, 7.7], w: .85, at: [3.81, 6.4], shape: arch, hood: [round, .2, .16], sill: [.14, .16]}
+        - {z: [9.0, 11.2], w: .85, at: [3.81, 6.4], shape: arch, hood: [round, .2, .16], sill: [.14, .16]}
+      shops: {top: 4.0, bays: [[1.6, 4.8], [5.2, 8.4]], doors: [0], wood: paint_black, named: {0: RICHELIEU CAFE}}
+  bands:
+    - {of: [market, kearny], z: [4.1, 4.8], out: .4, prof: cornice}
+    - {of: [market, kearny], z: [8.0, 8.6], out: .25, prof: belt}
+    - {of: [market, kearny], z: [11.8, 12.7], out: .75, prof: cornice}
+  blocks:
+    - {of: [market, kearny], at: {n: 20}, w: .16, z: [11.75, 12.25], d: [0, .55]}
+    - {of: kearny, at: [2.76], w: .9, z: [9.1, 9.3], d: [.05, .066], mat: paint_grey, repeat: 4, pitch: .44, part: signs}      # lines of lettering, unreadable
+    - {of: kearny, at: [5.1], w: 1.35, z: [9.1, 9.3], d: [.05, .066], mat: paint_grey, repeat: 4, pitch: .44, part: signs}
+    - {of: kearny, at: [7.34], w: .72, z: [9.1, 9.3], d: [.05, .066], mat: paint_grey, repeat: 4, pitch: .44, part: signs}
+  signs:
+    - {of: market, u: [.6, 9.4], z: [8.05, 8.75], text: HALE DENTAL CO., mat: paint_white, ink: paint_black, out: .3, part: boards}
+    - {of: kearny, u: [2.2, 3.33], z: [8.95, 10.8], mat: paint_white, out: .06}
+    - {of: kearny, u: [4.29, 5.92], z: [8.95, 10.8], mat: paint_white, out: .06}
+    - {of: kearny, u: [6.88, 7.8], z: [8.95, 10.8], mat: paint_white, out: .06}
+  after:
+    - [gable, {of: market, u: 3.0, w: 2.6, z0: 12.7, shoulder: 15.0, neck: [.9, 16.3], top: 16.9, mat: white_paint, windows: [{at: [0], w: 1.0, z: [13.3, 15.1], shape: arch}], back: 2.2, finial: false}]
+    - [gable, {of: market, u: 7.0, w: 2.6, z0: 12.7, shoulder: 15.0, neck: [.9, 16.3], top: 16.9, mat: white_paint, windows: [{at: [0], w: 1.0, z: [13.3, 15.1], shape: arch}], back: 2.2, finial: false}]
+    - [gable, {of: kearny, u: 3.6, w: 2.4, z0: 12.7, shoulder: 15.0, neck: [.9, 16.3], top: 16.9, mat: white_paint, windows: [{at: [0], w: 1.0, z: [13.3, 15.1], shape: arch}], back: 2.2, finial: false}]
+    - [gable, {of: kearny, u: 6.4, w: 2.4, z0: 12.7, shoulder: 15.0, neck: [.9, 16.3], top: 16.9, mat: white_paint, windows: [{at: [0], w: 1.0, z: [13.3, 15.1], shape: arch}], back: 2.2, finial: false}]
+    - [skirt, {profile: [[-0.3, 12.72], [-2.4, 15.4]], mat: slate}]
+    - [turret, {x: .1, y: 19.4, r: 1.25, z: [5.6, 16.0], dome: 5.2, mat: ochre_paint, windows: [[6.0, 7.9], [9.3, 11.2], [13.2, 15.2]]}]
+    - [turret, {x: .1, y: 27.6, r: 1.25, z: [5.6, 16.0], dome: 5.2, mat: ochre_paint, windows: [[6.0, 7.9], [9.3, 11.2], [13.2, 15.2]]}]
+  evidence:
+    front: {level: observed, sources: [loc-2002698585, cph-3c01015, "sanborn1905-v1_p7-8"], note: "Arched windows, bands and chimneys from a 1905 photograph and one of the ruins. Heights are estimates from floor counts and a 1902 photograph."}
+    boards: {level: inferred, sources: [directory-1905], note: "The 1905 directory puts the Richelieu Cafe at 700 and the Hale Dental Co. at 702. The two names painted here in 1902, Monaco and Baldwin Jewelry, had moved to other addresses. Where the boards hung is a guess."}
+    roof: {level: corroborated, sources: [loc-2002698585, loc-96510162], note: "Two corner turrets with ribbed domes and small gabled windows, in two photographs. Their exact places on the roof are uncertain by a few metres."}
+    signs: {level: observed, sources: [loc-2002698585], note: "Pale panels with four lines of lettering stand between these windows in 1905. The words cannot be read, so only lines are drawn."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: observed, sources: [loc-96510162], note: "Brick, from the 1902 photograph."}
+
+chronicle:
+  name: Chronicle Building
+  plan: [[45.9, 18.5], [69.6, 18.5], [69.6, 38.5], [46.6, 43.1], [35.2, 27.1]]
+  height: 41.8
+  wall: brick_pressed
+  trim: brownstone
+  faces:
+    market:
+      edge: [[45.9, 18.5], [69.6, 18.5]]
+      depth: .5
+      zones: [[-2.2, 10.0, brownstone, .05], [10.0, 41.8, brick_pressed, 0]]
+      rows:
+        - {z: [4.9, 6.0], w: .9, at: [2.2, 4.0, 10.6, 12.4, 14.8, 16.6, 18.4, 20.2, 22.0], part: base}
+        - {z: [7.5, 9.7], w: 1.5, at: [2.9, 5.1, 9.5, 11.7, 17.7, 19.6], sill: [.16, .14], part: base}
+        - {z: [10.9, 13.3], w: 1.6, at: [17.6, 19.6], sill: [.16, .14]}
+        - {z: [14.4, 17.0], w: 1.6, at: [17.6, 19.6], sill: [.16, .14]}
+        - {z: [35.2, 37.6], w: 1.6, at: [17.6, 19.6], sill: [.16, .14], trim: [.16, .06]}
+      rustic: [{z: [.6, 6.4], course: .48, mat: brownstone, out: .1}]
+      shops: {top: 4.1, bays: [[1.2, 4.9], [5.9, 9.6], [10.6, 14.3], [15.3, 19.0], [19.9, 22.9]], doors: [1, 3]}
+    corner:
+      edge: [[35.2, 27.1], [45.9, 18.5]]
+      depth: .5
+      zones: [[-2.2, 10.0, brownstone, .05], [10.0, 41.8, brick_pressed, 0]]
+      rows:
+        - {z: [4.85, 6.3], w: 1.15, at: [3.45, 5.35, 9.15, 11.05], part: base}
+        - {z: [7.5, 9.7], w: 1.5, at: [3.45, 5.35, 9.15, 11.05], sill: [.16, .14], part: base}
+        - {z: [10.9, 13.3], w: 1.5, at: [3.45, 5.35, 9.15, 11.05], sill: [.16, .14]}
+        - {z: [14.4, 17.0], w: 1.5, at: [3.45, 5.35, 9.15, 11.05], sill: [.16, .14]}
+        - {z: [35.2, 37.6], w: 1.5, at: [3.45, 5.35, 9.15, 11.05], sill: [.16, .14], trim: [.14, .06]}
+      rustic: [{z: [.6, 6.4], course: .48, mat: brownstone, out: .1}]
+      shops: {top: 4.1, bays: [[1.2, 5.6], [8.0, 12.5]], doors: [1]}
+    kearny:
+      edge: [[46.6, 43.1], [35.2, 27.1]]
+      depth: .5
+      zones: [[-2.2, 10.0, brownstone, .05], [10.0, 41.8, brick_pressed, 0]]
+      rows:
+        - {z: [4.9, 6.0], w: .9, at: [2.2, 7.3, 12.0, 16.4], part: base}
+        - {z: [7.5, 9.7], w: 1.4, at: [2.2, 7.3, 11.0, 13.0, 16.4], sill: [.16, .14], part: base}
+        - {z: [10.9, 13.3], w: 1.4, at: [2.2, 7.3, 11.0, 13.0, 16.4], sill: [.16, .14]}
+        - {z: [14.4, 17.0], w: 1.4, at: [2.2, 7.3, 11.0, 13.0, 16.4], sill: [.16, .14]}
+        - {z: [18.9, 21.2], w: 1.4, at: [2.2], repeat: 4, pitch: 3.9, sill: [.16, .14]}
+        - {z: [35.2, 37.6], w: 1.55, at: [2.2, 7.3, 10.85, 13.15, 16.4], sill: [.2, .14], trim: [.3, .08]}
+      rustic: [{z: [.6, 6.4], course: .48, mat: brownstone, out: .1}]
+      shops: {top: 4.1, bays: [[1.0, 4.2], [5.2, 9.2], [10.2, 13.8], [14.8, 18.6]], doors: [1, 3], named: {0: NORTH SHORE R.R., 1: WOOSTER CO.  LANDS, 2: P. WOBBER  LIQUORS, 3: THE OCULARIUM}}
+    east:
+      edge: [[69.6, 18.5], [69.6, 38.5]]
+      part: side
+      wall: brick_common
+      depth: .25
+      rows:
+        - {z: [16.9, 18.7], w: 1.15, at: [2.8, 9.2, 13.5, 17.9], shape: segment, repeat: 6, pitch: 3.78, sill: [.12, .1]}
+  bands:
+    - {of: [kearny, corner, market], z: [4.2, 4.7], out: .35, prof: belt, part: base}
+    - {of: [kearny, corner, market], z: [6.45, 7.0], out: .3, prof: string, part: base}
+    - {of: [kearny, corner, market], z: [9.95, 10.4], out: .3, prof: string, part: base}
+    - {of: [kearny, corner, market], z: [18.05, 18.55], out: .3, prof: string}
+    - {of: [corner, market], z: [34.4, 34.7], out: .16, prof: string}
+    - {of: [kearny, corner, market], z: [39.3, 40.2], out: .6, prof: belt}
+    - {of: [kearny, corner, market], z: [41.5, 41.8], out: .2, prof: string}
+  blocks:
+    - {of: [kearny, corner, market], at: {n: 34}, w: .22, z: [39.0, 39.5], d: [0, .32]}
+  before:
+    - [arcade, {of: market, at: [18.6], w: 5.0, z0: 18.7, crown: 33.1, floors: [[18.95, 21.2], [22.7, 25.0], [26.4, 28.9], [30.3, 32.8]], inner: brick_pressed}]
+    - [arcade, {of: corner, at: [4.4, 10.1], w: 4.2, z0: 18.7, crown: 33.1, floors: [[18.95, 21.2], [22.7, 25.0], [26.4, 28.9], [30.3, 32.8]], inner: brick_pressed}]
+    - [arcade, {of: kearny, at: [7.3, 16.4], w: 2.6, z0: 18.7, crown: 33.1, floors: [[18.95, 21.2], [22.7, 25.0], [26.4, 28.9], [30.3, 32.8]], lights: 1, inner: brick_pressed}]
+  after:
+    - [finish_arcades, {}]
+    - [bay, {of: market, at: [7.3], w: 8.2, out: 1.5, z: [10.6, 38.6], floors: [[10.95, 13.3], [14.4, 17.0], [18.95, 21.2], [22.7, 25.0], [26.4, 28.9], [30.4, 32.9], [35.2, 37.4]], front: .5, win: [.55, .62], mat: brick_pressed}]
+    - [bay, {of: kearny, at: [12.0], w: 4.4, out: .7, z: [18.7, 33.8], floors: [[18.95, 21.2], [22.7, 25.0], [26.4, 28.9], [30.4, 32.9]], front: .52, win: [.62, .55], shape: arch, mat: brick_pressed, cap: 0}]
+    - [pierced, {of: kearny, u: 12.0, w: 4.8, z: [33.8, 34.9], n: 11, mat: brownstone, out: .75}]
+  signs:
+    - {of: east, u: [.4, 19.6], z: [38.6, 41.2], text: "THE CHRONICLE HAS THE LARGEST CIRCULATION", ink: paint_white, mat: paint_red, out: .02, margin: .2}
+  stacks: [[62.0, 34.0, 1.4, 1.0, 3.0], [55.0, 36.0, 1.0, 1.0, 2.2], [66.0, 30.0, .8, .8, 1.8]]
+  evidence:
+    front: {level: corroborated, sources: [loc-96510162, cph-3c01015, loc-2002698585], note: "Kearny Street side measured on a flattened 1902 photograph; the other two fronts from a photograph of the ruins and one of 1905. The clock tower burned in November 1905 and is left out."}
+    base: {level: corroborated, sources: [cph-3c01015, loc-2002698585, ca-bulletin-38], note: "Brown sandstone lower floors with small square windows. Floor heights are uncertain by about 1 m, as the two photographs disagree."}
+    ornament: {level: observed, sources: [loc-96510162], note: "Pierced stone parapet over the projecting window, 1902."}
+    signs: {level: observed, sources: [loc-2002698585], note: "Painted on the east wall in 1905. The last words are partly hidden in the photograph and completed by guess."}
+    shopfronts: {level: hypothetical, sources: [loc-2002698585], note: "Shops are visible but unclear."}
+    side: {level: observed, sources: [loc-2002698585], note: "East wall windows from the 1905 photograph. The back is plain by assumption."}
+    roof: {level: unknown, sources: [usgs-324], note: "Two floors were reportedly being added in early 1906. The film's skyline here is 41 to 44 m, so the old roofline is shown. A fifteen-storey annex on the Kearny Street side was also being built; it is not modelled, because no picture used here shows it before the fire."}
+
+n-634:
+  name: 634-640 Market St.
+  plan: [[69.6, 18.5], [84.9, 18.5], [84.9, 38.5], [69.6, 38.5]]
+  height: 11.4
+  wall: brown_paint
+  trim: ochre_paint
+  faces:
+    market:
+      edge: [[69.6, 18.5], [84.9, 18.5]]
+      rows:
+        - {z: [8.3, 10.0], w: 1.0, at: {n: 6, from: .5, to: 14.8}, hood: [flat, .22, .22], sill: [.14, .14]}
+        - {z: [4.9, 7.0], w: 1.0, at: {n: 6, from: .5, to: 14.8}, hood: [flat, .22, .22], sill: [.14, .14]}
+      shops: {top: 3.7, bays: [[.5, 5.0], [5.4, 9.9], [10.3, 14.8]], wood: paint_green, fascia: [3.85, 4.45, .46], named: {0: SUN TYPEWRITERS, 1: WILLARD BROS.  CIGARS, 2: A. W. HEXTER  CIGARS}}
+  bands: [{of: market, z: [10.4, 11.4], out: .7, prof: cornice}, {of: market, z: [3.8, 4.5], out: .4, prof: cornice}, {of: market, z: [7.6, 7.85], out: .14, prof: string}]
+  signs:
+    - {of: market, u: [1.2, 7.4], z: [11.5, 12.9], mat: paint_white, frame: paint_black, out: -0.2}
+  awnings: [{of: market, u: [.5, 5.0], z: 3.6, out: 2.2, drop: 1.0}, {of: market, u: [10.3, 14.8], z: 3.6, out: 2.2, drop: 1.0}]
+  evidence: &shops_1905
+    front: {level: observed, sources: [loc-2002698585, "sanborn1905-v1_p7-8"], note: "Floors, window rhythm and cornice from a 1905 photograph taken from the far end of the block; height printed on the map. Colours are guesses."}
+    signs: {level: observed, sources: [loc-2002698585], note: "Signs stood here in 1905. TRUNKS, BAGS & VALISES can be read; the others cannot, so they are left blank."}
+    awnings: {level: observed, sources: [loc-2002698585], note: "Pale awnings line these shops in 1905."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v1_p7-8"], note: "Brick, from the map."}
+    roof: {level: hypothetical, sources: [], note: "Flat roof assumed."}
+
+n-628:
+  name: 628-634 Market St.
+  plan: [[84.9, 18.5], [105.4, 18.5], [105.4, 38.5], [84.9, 38.5]]
+  height: 11.6
+  wall: grey_paint
+  trim: cream_paint
+  faces:
+    market:
+      edge: [[84.9, 18.5], [105.4, 18.5]]
+      rows:
+        - {z: [8.2, 10.2], w: 1.1, at: {n: 5, from: .5, to: 20, group: [-0.85, .85]}, hood: [flat, .2, .2], sill: [.14, .14]}
+        - {z: [4.8, 7.1], w: 1.1, at: {n: 5, from: .5, to: 20, group: [-0.85, .85]}, hood: [flat, .2, .2], sill: [.14, .14]}
+      shops: {top: 3.7, bays: [[.5, 5.2], [5.6, 10.1], [10.5, 15.0], [15.4, 20.0]], doors: [0, 2, 3], fascia: [3.85, 4.45, .46], named: {1: J. PAPINA  UMBRELLAS, 3: THE TOGGERY}}
+  bands: [{of: market, z: [10.7, 11.6], out: .8, prof: cornice}, {of: market, z: [3.8, 4.5], out: .4, prof: cornice}, {of: market, z: [7.6, 7.9], out: .16, prof: string}]
+  blocks: [{of: market, at: {n: 6, from: .4, to: 20.1, ends: true}, w: .5, z: [4.5, 10.7], d: [0, .14]}, {of: market, at: {n: 24}, w: .16, z: [10.6, 11.1], d: [0, .6]}]
+  signs:
+    - {of: market, u: [11.4, 14.8], z: [4.5, 6.8], mat: paint_white, frame: paint_black, out: .3}
+    - {of: market, u: [6.0, 14.0], z: [7.05, 7.75], mat: paint_brown, out: .2}
+  awnings: [{of: market, u: [.5, 5.2], z: 3.6, out: 2.3, drop: 1.1}, {of: market, u: [5.6, 10.1], z: 3.6, out: 2.3, drop: 1.1}]
+  after:
+    - [gable, {of: market, u: 10.25, w: 4.2, z0: 11.6, shoulder: 12.0, neck: [1.2, 12.9], top: 13.3, mat: cream_paint, back: .5, finial: false, part: front}]
+  evidence: *shops_1905
+
+n-626:
+  name: Humboldt Savings Bank, 626 Market St.
+  plan: [[105.4, 18.5], [111.3, 18.5], [111.3, 38.5], [105.4, 38.5]]
+  height: 9.6
+  wall: brick_pressed
+  trim: brownstone
+  faces:
+    market:
+      edge: [[105.4, 18.5], [111.3, 18.5]]
+      depth: .45
+      rows: [{z: [4.8, 8.6], w: 2.5, at: [2.95], shape: arch, bars: 2, rail: .4, blind: 0, hood: [round, .35, .22]}]
+      shops: {top: 3.6, bays: [[.4, 5.5]], fascia: [3.75, 4.35, .38], named: {0: HUMBOLDT SAVINGS BANK}}
+  bands: [{of: market, z: [3.7, 4.4], out: .35, prof: cornice}, {of: market, z: [8.85, 9.6], out: .4, prof: cornice}]
+  blocks: [{of: market, at: {n: 12}, w: .16, z: [8.75, 9.2], d: [0, .3]}]
+  evidence: *shops_1905
+
+n-624:
+  name: 624 Market St.
+  plan: [[111.3, 18.5], [117.9, 18.5], [117.9, 38.5], [111.3, 38.5]]
+  height: 6.1
+  wall: green_paint
+  trim: cream_paint
+  faces:
+    market:
+      edge: [[111.3, 18.5], [117.9, 18.5]]
+      shops: {top: 3.6, bays: [[.4, 6.2]], wood: paint_red}
+  bands: [{of: market, z: [5.4, 6.1], out: .5, prof: cornice}, {of: market, z: [3.7, 4.1], out: .3, prof: string}]
+  signs: [{of: market, u: [.6, 6.0], z: [4.3, 5.3], text: H. BATT  CIGARS, mat: paint_white, ink: paint_black, out: .1, part: boards}]
+  awnings: [{of: market, u: [.4, 6.2], z: 3.6, out: 2.4, drop: 1.0}]
+  evidence: *shops_1905
+
+n-622:
+  name: 622 Market St.
+  plan: [[117.9, 18.5], [124.8, 18.5], [124.8, 38.5], [117.9, 38.5]]
+  height: 10.2
+  wall: brick_dark
+  trim: brown_paint
+  faces:
+    market:
+      edge: [[117.9, 18.5], [124.8, 18.5]]
+      rows:
+        - {z: [7.3, 9.0], w: 1.0, at: {n: 3, from: .5, to: 6.4}, hood: [flat, .2, .18], sill: [.12, .12]}
+        - {z: [4.5, 6.3], w: 1.0, at: {n: 3, from: .5, to: 6.4}, hood: [flat, .2, .18], sill: [.12, .12]}
+      shops: {top: 3.5, bays: [[.4, 6.5]], fascia: [3.65, 4.2, .4], named: {0: "MOSS'S  CLOTHIERS"}}
+  bands: [{of: market, z: [9.4, 10.2], out: .6, prof: cornice}, {of: market, z: [3.6, 4.2], out: .35, prof: cornice}]
+  signs: [{of: market, u: [.4, 6.5], z: [10.3, 13.3], text: [TRUNKS, BAGS & VALISES], mat: paint_red, ink: paint_white, out: -0.1}]
+  awnings: [{of: market, u: [.4, 6.5], z: 3.5, out: 2.4, drop: 1.0}]
+  evidence: *shops_1905
+
+n-620:
+  name: 620 Market St.
+  plan: [[124.8, 18.5], [130.9, 18.5], [130.9, 38.5], [124.8, 38.5]]
+  height: 11.6
+  wall: white_paint
+  faces:
+    market:
+      edge: [[124.8, 18.5], [130.9, 18.5]]
+      rows:
+        - {z: [8.1, 10.0], w: 1.0, at: {n: 3, from: .4, to: 5.7}, shape: segment, hood: [round, .2, .18], sill: [.14, .16]}
+        - {z: [4.7, 6.9], w: 1.0, at: {n: 3, from: .4, to: 5.7}, shape: segment, hood: [round, .2, .18], sill: [.14, .16]}
+      shops: {top: 3.6, bays: [[.4, 5.7]], fascia: [3.75, 4.4, .46], named: {0: OTTINGER  TICKET OFFICE}}
+  bands: [{of: market, z: [10.5, 11.6], out: .8, prof: cornice}, {of: market, z: [3.7, 4.4], out: .4, prof: cornice}, {of: market, z: [7.4, 7.75], out: .2, prof: string}]
+  blocks: [{of: market, at: [.25, 1.95, 4.15, 5.85], w: .26, z: [4.5, 10.5], d: [0, .14]}]
+  awnings: [{of: market, u: [.3, 5.8], z: 3.6, out: 2.4, drop: 1.0}]
+  after:
+    - [gable, {of: market, u: 3.05, w: 2.4, z0: 11.6, shoulder: 11.8, neck: [.7, 12.6], top: 12.9, mat: white_paint, back: .4, finial: false}]
+  evidence: *shops_1905
+
+crocker:
+  name: Crocker Building
+  plan: [[130.9, 18.5], [174.0, 18.5], [176.24, 19.18], [177.69, 20.95], [177.96, 23.0], [176.78, 25.38], [152.4, 49.0], [130.9, 43.5]]
+  height: 44.6
+  cell: 1.6
+  wall: brick_buff
+  trim: terracotta
+  blank: brick_tan
+  faces:
+    west:
+      edge: [[130.9, 43.5], [130.9, 18.5]]
+      part: side
+      zones: [[-2.2, 44.6, brick_tan, 0]]
+      depth: .25
+      rows: [{z: [16.6, 18.6], w: 1.2, at: [6.0], repeat: 6, pitch: 4.1}]
+    market: &crocker_front
+      edge: [[130.9, 18.5], [174.0, 18.5]]
+      depth: .5
+      zones: [[-2.2, 12.4, granite_warm, 0], [12.4, 44.6, brick_buff, 0]]
+      rows:
+        - {z: [1.2, 10.3], w: 3.0, at: {n: 6, from: .4, to: 42.7, skip: [1]}, shape: arch, bars: 2, rail: .55, blind: 0, part: base}
+        - {z: [12.95, 14.6], w: 1.35, at: {n: 12, from: .4, to: 42.7}, key: true, part: base}
+        - {z: [16.5, 19.0], w: 1.35, at: {n: 12, from: .4, to: 42.7}, repeat: 3, pitch: 4.15, trim: [.3, .07], sill: [.16, .14]}
+        - {z: [29.2, 31.6], w: 1.35, at: {n: 12, from: .4, to: 42.7}, shape: arch, hood: [round, .5, .08]}
+        - {z: [32.6, 34.4], w: 1.3, at: {n: 12, from: .4, to: 42.7}}
+        - {z: [37.7, 39.7], w: 1.3, at: {n: 12, from: .4, to: 42.7}, trim: [.16, .08], hood: [ped, .55, .3]}
+        - {z: [41.0, 42.8], w: 1.3, at: {n: 12, from: .4, to: 42.7}, sill: [.14, .1]}
+      rustic: [{z: [.8, 11.4], course: .6, mat: granite_warm, out: .1}, {z: [12.45, 14.9], course: .5, out: .1}]
+    e1: &crocker_end
+      edge: [[174.0, 18.5], [176.24, 19.18]]
+      depth: .5
+      zones: [[-2.2, 12.4, granite_warm, 0], [12.4, 44.6, brick_buff, 0]]
+      rows:
+        - {z: [6.6, 10.0], w: 1.3, at: [1.17], shape: arch, blind: 0, part: base}
+        - {z: [12.95, 14.6], w: 1.2, at: [1.17], part: base}
+        - {z: [16.5, 19.0], w: 1.2, at: [1.17], repeat: 3, pitch: 4.15, sill: [.16, .14]}
+        - {z: [29.2, 31.6], w: 1.2, at: [1.17], shape: arch}
+        - {z: [32.6, 34.4], w: 1.2, at: [1.17]}
+        - {z: [37.7, 39.7], w: 1.2, at: [1.17], hood: [ped, .5, .25]}
+        - {z: [41.0, 42.8], w: 1.2, at: [1.17]}
+      rustic: [{z: [12.45, 14.9], course: .5, out: .1}]
+    e2: {<<: *crocker_end, edge: [[176.24, 19.18], [177.69, 20.95]]}
+    e3: {<<: *crocker_end, edge: [[177.69, 20.95], [177.96, 23.0]]}
+    e4: {<<: *crocker_end, edge: [[177.96, 23.0], [176.78, 25.38]]}
+    post:
+      edge: [[176.78, 25.38], [152.4, 49.0]]
+      depth: .4
+      zones: [[-2.2, 12.4, granite_warm, 0], [12.4, 44.6, brick_buff, 0]]
+      rows:
+        - {z: [1.2, 10.3], w: 3.0, at: {n: 5}, shape: arch, bars: 2, rail: .55, blind: 0, part: base}
+        - {z: [12.95, 14.6], w: 1.35, at: {n: 9}, part: base}
+        - {z: [16.5, 19.0], w: 1.35, at: {n: 9}, repeat: 3, pitch: 4.15}
+        - {z: [29.2, 31.6], w: 1.35, at: {n: 9}, shape: arch}
+        - {z: [32.6, 34.4], w: 1.3, at: {n: 9}}
+        - {z: [37.7, 39.7], w: 1.3, at: {n: 9}}
+        - {z: [41.0, 42.8], w: 1.3, at: {n: 9}}
+  bands:
+    - {of: [market, e1, e2, e3, e4, post], z: [11.4, 12.4], out: .5, prof: belt, mat: granite_warm, part: base}
+    - {of: [market, e1, e2, e3, e4, post], z: [14.95, 15.9], out: .35, prof: belt}
+    - {of: [market, e1, e2, e3, e4, post], z: [28.5, 28.95], out: .28, prof: string}
+    - {of: [market, e1, e2, e3, e4, post], z: [34.8, 37.1], out: 1.7, prof: cornice}
+    - {of: [market, e1, e2, e3, e4, post], z: [43.4, 44.6], out: .7, prof: cornice}
+  blocks:
+    - {of: west, at: [24.3], w: 1.4, z: [12.4, 44.6], d: [-0.05, .03], mat: terracotta, big: true, part: side}
+    - {of: west, at: [12.5], w: 25, z: [28.5, 28.95], d: [0, .1], mat: terracotta, big: true, part: side}
+    - {of: [market, post], at: {n: 30}, w: .35, z: [35.4, 36.1], d: [0, 1.25]}
+  after:
+    - [balusters, {of: [market, e1, e2, e3, e4, post], z: [44.6, 46.8], posts: 4}]
+    - [portal, {of: market, u: 10.98, w: 2.4, z: [5.4, 6.2, 8.2], mat: granite_warm}]
+  stacks: [[138, 24, 2.2, 1.2, 4], [146, 24, 2.2, 1.2, 4], [154, 24, 2.2, 1.2, 4], [162, 24, 2.2, 1.2, 4], [169, 23, 2.2, 1.2, 4]]
+  evidence:
+    front: {level: corroborated, sources: [loc-2002698585, film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "Twelve window columns, bands, great cornice and rounded end from a sharp 1905 photograph; band heights agree with the film. The map prints 150 ft."}
+    base: {level: observed, sources: [loc-2002698585, ca-bulletin-38], note: "Tall granite arches, 1905."}
+    entrance: {level: observed, sources: [loc-2002698585], note: "An arched doorway stands near this end in 1905; its frame is simplified."}
+    doorway: {level: hypothetical, sources: [], note: "Doors not seen."}
+    side: {level: observed, sources: [film-prelinger-4k], note: "Side wall in a middle tone, probably pale brick, with one column of windows, a stone strip at the street corner and a band, from the film. The exact colour is a guess."}
+    roof: {level: observed, sources: [loc-2002698585], note: "Row of chimneys behind the balustrade, 1905."}
+
+s-719:
+  name: 719 Market St.
+  plan: [[-90.3, -18.5], [-98.9, -18.5], [-98.9, -50.0], [-90.3, -50.0]]
+  height: 18.6
+  wall: cream_paint
+  trim: white_paint
+  faces:
+    market:
+      edge: [[-90.3, -18.5], [-98.9, -18.5]]
+      depth: .3
+      rows:
+        - {z: [13.9, 16.4], w: 1.0, at: [1.7, 4.0, 6.3], sill: [.14, .14], hood: [flat, .22, .2], trim: [.12, .06]}
+        - {z: [10.0, 12.5], w: 1.0, at: [1.7, 4.0, 6.3], sill: [.14, .14], hood: [flat, .22, .2], trim: [.12, .06], part: lower}
+        - {z: [6.2, 8.8], w: 1.0, at: [1.7, 4.0, 6.3], sill: [.14, .14], hood: [flat, .22, .2], trim: [.12, .06], part: lower}
+      shops: {top: 4.6, bays: [[.4, 3.0], [3.3, 5.4], [5.7, 8.2]], doors: [1], named: {0: FERGUSON}, wood: paint_brown}
+  bands:
+    - {of: market, z: [17.4, 18.6], out: .8, prof: cornice}
+    - {of: market, z: [4.8, 5.6], out: .45, prof: cornice}
+  blocks:
+    - {of: market, at: {n: 22}, w: .16, z: [17.5, 17.9], d: [0, .55]}
+  evidence:
+    front: {level: observed, sources: [ruins-1906], note: "Top floor, its three hooded windows and the bracketed cornice, from a photograph of 18 April 1906."}
+    lower: {level: hypothetical, sources: [ruins-1906], note: "Smoke hides these two floors in the photograph; they repeat the one above."}
+    shopfronts: {level: inferred, sources: [ruins-1906], note: "Three tall openings between thin columns show in the photograph."}
+    boards: {level: inferred, sources: [telephone-1905], note: "T. M. Ferguson's saloon is listed at 719 in 1905. The board itself was not seen."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+history:
+  name: The History Building (A. L. Bancroft), 721-725 Market St.
+  plan: [[-98.9, -18.5], [-121.7, -18.5], [-121.7, -70.0], [-98.9, -70.0]]
+  height: 25.4
+  wall: sandstone
+  trim: sandstone
+  blank: brick_common
+  faces:
+    market:
+      edge: [[-98.9, -18.5], [-121.7, -18.5]]
+      depth: .5
+      rows:
+        - {z: [19.8, 23.0], w: 1.3, at: [2.1, 4.15, 6.15, 8.2, 15.8, 17.5, 19.2, 20.9], rail: .45, bars: 1}
+        - {z: [16.1, 18.7], w: 1.3, at: [2.1, 4.15, 6.15, 8.2, 15.8, 17.5, 19.2, 20.9], rail: .5, bars: 1}
+        - {z: [16.1, 18.7], w: 1.5, at: [12.2], bars: 1}
+        - {z: [19.8, 22.6], w: 1.5, at: [12.2], bars: 1}
+        - {z: [11.7, 15.3], w: 6.4, at: [5.2, 17.6], shape: arch, bars: 4, rail: .3, hood: [round, .5, .22], trim_mat: sandstone}
+        - {z: [11.7, 14.6], w: 1.4, at: [12.2], bars: 1}
+        - {z: [7.9, 10.2], w: 2.6, at: [3.7, 6.8, 16.1, 19.2], bars: 2, rail: .7}
+        - {z: [7.9, 10.2], w: 1.4, at: [12.2], bars: 1}
+      rustic: [{z: [6.0, 15.6], u: [0, 1.5], course: .55, out: .1}, {z: [6.0, 15.6], u: [8.9, 11.2], course: .55, out: .1}, {z: [6.0, 15.6], u: [13.2, 14.0], course: .55, out: .1}, {z: [6.0, 15.6], u: [21.2, 22.8], course: .55, out: .1}]
+      shops: {top: 5.3, bays: [[.9, 4.8], [5.3, 9.2], [11.2, 13.2], [14.2, 17.9], [18.4, 22.0]], doors: [1, 2, 3], wood: paint_black}
+  bands:
+    - {of: market, z: [5.5, 6.3], out: .3, prof: belt}
+    - {of: market, z: [10.6, 11.3], out: .28, prof: string}
+    - {of: market, z: [15.65, 16.0], out: .22, prof: string}
+    - {of: market, z: [19.0, 19.5], out: .2, prof: string}
+    - {of: market, z: [23.9, 24.6], out: .45, prof: cornice}
+  blocks:
+    - {of: market, at: [.55, 9.6, 13.9, 22.25], w: 1.1, z: [16.0, 26.9], d: [0, .22], big: true}
+    - {of: market, at: [2.4, 4.2, 6.0, 7.8, 15.6, 17.2, 18.8, 20.4], w: .9, z: [25.4, 26.3], d: [-0.4, .05], part: crown}
+  signs:
+    - {of: market, u: .3, blade: [.3, 1.9], z: [8.9, 21.7], text: PIANOS, column: true, ink: paint_white, margin: .12}
+  evidence:
+    front: {level: observed, sources: [ruins-1906], note: "Two wide bays with great arches and a narrow one between, floors and window rows measured from a photograph of 18 April 1906. The engineers' report and directory call the block by Bancroft's name."}
+    crown: {level: inferred, sources: [ruins-1906], note: "The top had already broken off in the photograph, so its battlements are a guess from what was left."}
+    signs: {level: corroborated, sources: [film-prelinger-4k, ruins-1906], note: "PIANOS runs down a tall sign. The film shows the whole word, and the 1906 photograph shows the letters P and A hanging here, not on the building to the east as first modelled."}
+    shopfronts: {level: hypothetical, sources: [], note: "Hidden by smoke in the photograph."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+s-727:
+  name: Eagles Hall and Stanford Studio, 727-731 Market St.
+  plan: [[-121.7, -18.5], [-136.9, -18.5], [-136.9, -60.0], [-121.7, -60.0]]
+  height: 17.7
+  wall: brown_paint
+  trim: cream_paint
+  faces:
+    market:
+      edge: [[-121.7, -18.5], [-136.9, -18.5]]
+      depth: .3
+      rows:
+        - {z: [10.2, 13.4], w: 2.1, at: [2.6, 5.9, 9.2, 12.5], trim: [.18, .1], rail: .72}
+        - {z: [6.5, 9.0], w: 2.1, at: [2.6, 5.9, 9.2, 12.5], trim: [.14, .08], rail: .7}
+      shops: {top: 4.9, bays: [[.5, 4.0], [4.4, 7.5], [7.9, 11.0], [11.4, 14.7]], doors: [1, 2], wood: paint_black}
+  bands:
+    - {of: market, z: [16.8, 17.7], out: .85, prof: cornice}
+    - {of: market, z: [13.7, 14.15], out: .3, prof: string}
+    - {of: market, z: [15.25, 15.5], out: .2, prof: string}
+    - {of: market, z: [5.0, 5.9], out: .4, prof: cornice}
+  blocks:
+    - {of: market, at: {n: 30}, w: .2, z: [16.75, 17.15], d: [0, .6]}
+    - {of: market, at: [4.25, 7.55, 10.85, 14.4], w: .75, z: [10.1, 13.6], d: [0, .1], mat: paint_brown}
+  signs:
+    - {of: market, u: [7.5, 14.8], z: [14.25, 15.2], text: STANFORD STUDIO, mat: paint_black, ink: paint_cream, out: .1}
+    - {of: market, u: [1.0, 10.2], z: [9.25, 9.95], text: NEUHAUS & CO.  TAILORS, mat: paint_black, ink: gilt, out: .1}
+  awnings:
+    - {of: market, u: [6.3, 9.2], z: 5.0, out: 2.7, drop: 1.5, mat: canvas}
+    - {of: market, u: [9.3, 12.1], z: 5.0, out: 2.7, drop: 1.5, mat: canvas}
+    - {of: market, u: [12.2, 15.1], z: 5.0, out: 2.7, drop: 1.5, mat: canvas}
+  evidence:
+    front: {level: corroborated, sources: [hecht-562, ruins-1906, "sanborn1905-v2_p133-134"], note: "Measured from two photographs, taken in March 1905 and on 18 April 1906. Colours are guesses."}
+    signs: {level: corroborated, sources: [hecht-562, telephone-1905], note: "STANFORD STUDIO is legible in the 1905 photograph, and the word TAILORS below it. The telephone directory lists the studio at 731 and Neuhaus & Co., tailors, at 727."}
+    awnings: {level: observed, sources: [hecht-562, film-prelinger-4k], note: "Big pale awnings in the 1905 photograph and in the film."}
+    shopfronts: {level: hypothetical, sources: [], note: "In the awnings' shade."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+goldstein:
+  name: Goldstein & Co., costumers, 733 Market St.
+  plan: [[-136.9, -18.5], [-144.6, -18.5], [-144.6, -58.0], [-136.9, -58.0]]
+  height: 20.2
+  wall: brick_dark
+  trim: brown_paint
+  faces:
+    market:
+      edge: [[-136.9, -18.5], [-144.6, -18.5]]
+      depth: .3
+      rows:
+        - {z: [14.2, 17.0], w: 1.15, at: [1.3, 3.5, 5.75], shape: arch, sill: [.14, .14], hood: [round, .2, .12]}
+        - {z: [10.1, 12.3], w: 1.3, at: [1.3, 3.5, 5.75], sill: [.14, .14]}
+        - {z: [6.1, 8.2], w: 1.5, at: [1.3, 3.5, 5.75], rail: .7}
+      shops: {top: 4.5, bays: [[.4, 2.6], [2.9, 4.8], [5.1, 7.3]], doors: [1], wood: paint_brown}
+  bands:
+    - {of: market, z: [18.7, 19.15], out: .5, prof: cornice}
+    - {of: market, z: [5.0, 5.9], out: .35, prof: cornice}
+    - {of: market, z: [9.3, 9.8], out: .2, prof: string}
+  signs:
+    - {of: market, u: [.25, 7.55], z: [19.15, 20.2], text: GOLDSTEIN & CO., mat: paint_grey, ink: paint_white, out: .15}
+    - {of: market, u: [.25, 7.45], z: [17.7, 18.65], text: Masquerade Costumes, ink: paint_white, out: .06, mat: paint_black}
+    - {of: market, u: [.1, 7.6], z: [12.4, 13.6], text: Theatrical Costumes, mat: paint_black, ink: paint_white, out: .14}
+    - {of: market, u: [.1, 7.0], z: [8.3, 9.2], text: PLAY BOOKS, mat: paint_cream, ink: paint_black, out: .1}
+  after:
+    - [ball, {of: market, u: 7.1, z: 20.2, r: .42}]
+  evidence:
+    front: {level: observed, sources: [hecht-562, "sanborn1905-v2_p133-134"], note: "Measured from the photograph of 23 March 1905 on the map's lot lines."}
+    signs: {level: corroborated, sources: [hecht-562, telephone-1905], note: "All four signs are in the 1905 photograph; the last is only partly legible. The telephone directory lists Goldstein & Co., costumers and decorators, at 733."}
+    ornament: {level: observed, sources: [hecht-562], note: "Ball on the parapet, from the 1905 photograph."}
+    shopfronts: {level: inferred, sources: [hecht-562], note: "Openings show between thin columns; what was in them is not visible."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+s-735:
+  name: 735 Market St.
+  plan: [[-144.6, -18.5], [-152.3, -18.5], [-152.3, -58.0], [-144.6, -58.0]]
+  height: 20.4
+  wall: grey_paint
+  trim: white_paint
+  faces:
+    market:
+      edge: [[-144.6, -18.5], [-152.3, -18.5]]
+      depth: .34
+      rows:
+        - {z: [16.0, 18.5], w: 1.1, at: [1.6, 3.85, 6.1], shape: arch, hood: [round, .2, .14], key: true}
+        - {z: [11.9, 14.2], w: 1.15, at: [1.6, 3.85, 6.1], trim: [.14, .08], hood: [flat, .2, .18]}
+        - {z: [6.4, 9.4], w: 1.15, at: [1.6, 3.85, 6.1], trim: [.14, .08], hood: [flat, .2, .18]}
+      shops: {top: 4.7, bays: [[.35, 2.5], [2.8, 4.9], [5.2, 7.35]], doors: [2], wood: paint_brown}
+  bands:
+    - {of: market, z: [19.3, 20.4], out: .9, prof: cornice}
+    - {of: market, z: [14.75, 15.95], out: .22, prof: belt}
+    - {of: market, z: [10.1, 11.6], out: .3, prof: belt}
+    - {of: market, z: [5.0, 6.2], out: .35, prof: belt}
+  blocks:
+    - {of: market, at: [.22, 2.72, 4.98, 7.48], w: .36, z: [6.2, 19.3], d: [0, .14], big: true}
+  after:
+    - [ball, {of: market, u: .3, z: 20.4, r: .3}]
+    - [ball, {of: market, u: 7.4, z: 20.4, r: .3}]
+  evidence:
+    front: {level: corroborated, sources: [hecht-562, ruins-1906, "sanborn1905-v2_p133-134"], note: "Three arched windows over two square-headed rows, from photographs of 1905 and 1906. The lettered bands between floors cannot be read, so they are blank."}
+    ornament: {level: observed, sources: [ruins-1906], note: "Urns on the parapet, from the 1906 photograph, simplified."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+s-737:
+  name: Boston Dental College, 737 Market St.
+  plan: [[-152.3, -18.5], [-159.7, -18.5], [-159.7, -58.0], [-152.3, -58.0]]
+  height: 20.0
+  wall: white_paint
+  faces:
+    market:
+      edge: [[-152.3, -18.5], [-159.7, -18.5]]
+      depth: .3
+      rows:
+        - {z: [6.8, 9.2], w: .8, at: [1.05, 2.0, 2.95, 4.75, 5.7, 6.65], trim: [.08, .06]}
+      shops: {top: 5.0, bays: [[.35, 2.1], [2.4, 5.4], [5.7, 7.05]], doors: [1], wood: paint_brown}
+  bands:
+    - {of: market, z: [5.4, 6.5], out: .3, prof: plain}
+    - {of: market, z: [9.35, 9.8], out: .25, prof: string}
+    - {of: market, z: [19.0, 20.0], out: .5, prof: cornice}
+  signs:
+    - {of: market, u: [.4, 7.0], z: [5.6, 6.35], text: BOSTON DENTAL COLLEGE, ink: paint_black, out: .32}
+  after:
+    - [bay, {of: market, at: [1.95, 5.6], w: 3.3, out: .85, z: [9.9, 19.2], floors: [[10.7, 13.2], [14.8, 17.4]], front: .55, foot: true}]
+    - [horseshoe, {of: market, u: 4.6, z: 3.1, h: 1.5, out: .5}]
+  evidence:
+    front: {level: corroborated, sources: [hecht-562, ruins-1906, "sanborn1905-v2_p133-134"], note: "Two bay windows of two floors each over a row of six windows, measured from photographs of 1905 and 1906."}
+    signs: {level: inferred, sources: [ruins-1906, telephone-1905], note: "A pale board runs across here and cannot be read. The telephone directory lists the Boston Dental College at 737."}
+    ornament: {level: corroborated, sources: [hecht-562, ruins-1906], note: "A big white horseshoe hangs over the door in both photographs."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+s-739:
+  name: Low wooden shop, 739 Market St.
+  plan: [[-159.7, -18.5], [-166.9, -18.5], [-166.9, -48.0], [-159.7, -48.0]]
+  height: 7.9
+  wall: white_paint
+  faces:
+    market:
+      edge: [[-159.7, -18.5], [-166.9, -18.5]]
+      depth: .2
+      rows:
+        - {z: [5.0, 6.4], w: .6, at: [1.85, 6.15], trim: [.1, .05], blind: .9}
+      shops: {top: 3.6, bays: [[.3, 2.9], [3.1, 4.5], [4.7, 6.9]], doors: [1], wood: paint_black}
+  bands:
+    - {of: market, z: [3.65, 4.1], out: .4, prof: cornice}
+    - {of: market, z: [7.6, 7.9], out: .25, prof: cornice}
+  signs:
+    - {of: market, u: [1.0, 5.6], z: [4.2, 5.0], text: GLOVES, ink: paint_black, out: .05}
+    - {of: market, u: [.1, 7.1], z: [8.1, 16.2], text: ["", TACOMA, BEER, ""], mat: paint_red, frame: paint_white, ink: paint_white, out: .15, back: -0.2}
+  evidence:
+    front: {level: corroborated, sources: [hecht-562, ruins-1906, "sanborn1905-v2_p133-134"], note: "A single-storey wooden shop with a false front, in both photographs."}
+    signs: {level: observed, sources: [ruins-1906], note: "GLOVES and the Tacoma Beer billboard are in the photograph of 18 April 1906. In March 1905 the same places read GUNS and another advertiser. Colours are guesses and the beer picture is left out."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Wood, from the map."}
+
+sanborn-vail:
+  name: Sanborn, Vail & Co., 741-745 Market St.
+  plan: [[-166.9, -18.5], [-182.5, -18.5], [-182.5, -60.0], [-166.9, -60.0]]
+  height: 24.0
+  wall: white_paint
+  blank: brick_dark
+  faces:
+    east:
+      edge: [[-166.9, -60.0], [-166.9, -18.5]]
+      wall: brick_dark
+      part: side
+    market:
+      edge: [[-166.9, -18.5], [-182.5, -18.5]]
+      depth: .4
+      rows:
+        - {z: [17.2, 20.1], w: 1.1, at: [2.1, 5.2, 10.2, 13.4], trim: [.12, .08], hood: [flat, .24, .2]}
+        - {z: [17.2, 20.1], w: .5, at: [3.95, 6.45, 8.95, 11.45], rail: 0}
+        - {z: [12.2, 15.4], w: 1.05, at: [2.0, 13.5], trim: [.12, .08]}
+        - {z: [7.0, 10.4], w: 1.05, at: [2.0, 13.5], trim: [.12, .08]}
+      shops: {top: 5.9, bays: [[.6, 5.0], [5.4, 10.1], [10.5, 15.0]], doors: [0, 1, 2], wood: paint_black}
+  bands:
+    - {of: market, z: [20.9, 21.8], out: .6, prof: cornice}
+    - {of: market, z: [23.1, 24.0], out: 1.15, prof: cornice}
+    - {of: market, z: [16.2, 16.8], out: .35, prof: string}
+    - {of: market, z: [6.1, 6.6], out: .3, prof: string}
+  blocks:
+    - {of: market, at: [.4, 3.1, 7.7, 12.3, 15.2], w: .55, z: [6.6, 20.9], d: [0, .16], big: true}
+    - {of: market, at: [.45, 3.4, 7.0, 8.4, 12.0, 15.15], w: .8, z: [24.0, 25.6], d: [-0.6, 0], part: ornament}
+    - {of: market, at: [5.2, 10.2], w: 2.8, z: [24.0, 26.3], d: [-0.6, .05], part: ornament}
+  signs:
+    - {of: market, u: [1.0, 14.6], z: [21.95, 22.95], text: "SANBORN, VAIL & CO.", ink: paint_grey, out: .08}
+    - {of: east, u: [21.0, 40.9], z: [21.7, 23.7], text: "SANBORN, VAIL & CO.", ink: paint_white, out: .02}
+    - {of: east, u: [25.0, 40.9], z: [19.4, 21.4], text: PICTURES AND FRAMES, ink: paint_white, out: .02}
+    - {of: east, u: [30.0, 40.9], z: [17.3, 19.2], text: WHOLESALE & RETAIL, ink: paint_white, out: .02}
+  awnings:
+    - {of: market, u: [.5, 5.1], z: 5.9, out: 2.2, drop: 1.5, mat: canvas_dark}
+    - {of: market, u: [5.3, 10.2], z: 5.9, out: 2.2, drop: 1.5, mat: canvas_dark}
+    - {of: market, u: [10.4, 15.1], z: 5.9, out: 2.2, drop: 1.5, mat: canvas_dark}
+  after:
+    - [bay, {of: market, at: [5.2, 10.2], w: 3.7, out: .75, z: [6.6, 16.4], floors: [[7.2, 10.4], [12.2, 15.3]], front: .5, foot: false}]
+    - [balusters, {of: market, z: [24.0, 25.2]}]
+    - [ball, {of: market, u: .45, z: 25.6, r: .35}]
+    - [ball, {of: market, u: 15.15, z: 25.6, r: .35}]
+  evidence:
+    front: {level: corroborated, sources: [hecht-562, ruins-1906, "sanborn1905-v2_p133-134"], note: "Four floors with two bay windows, a lettered frieze, a deep cornice and a balustrade, measured from photographs of 1905 and 1906. Heights are good to about 1 m."}
+    signs: {level: corroborated, sources: [hecht-562, ruins-1906], note: "The name and trade are painted down the side wall in both photographs, and the name is on the frieze."}
+    ornament: {level: corroborated, sources: [hecht-562, ruins-1906], note: "Raised blocks and urns along the top, simplified."}
+    awnings: {level: observed, sources: [hecht-562, ruins-1906], note: "Dark awnings across the whole front in both photographs."}
+    shopfronts: {level: inferred, sources: [ruins-1906], note: "Wide panes with stepped displays show under the awnings."}
+    side: {level: corroborated, sources: [hecht-562, ruins-1906], note: "Dark brick wall above the low shop next door."}
+
+cineograph:
+  name: Cineograph, 747 Market St.
+  plan: [[-182.5, -18.5], [-190.0, -18.5], [-190.0, -58.0], [-182.5, -58.0]]
+  height: 14.0
+  wall: paint_black
+  trim: paint_black
+  blank: brick_common
+  faces:
+    market:
+      edge: [[-182.5, -18.5], [-190.0, -18.5]]
+      depth: .3
+      rows:
+        - {z: [10.0, 12.6], w: 3.0, at: [3.7], bars: 2, wood: paint_brown}
+      shops: {top: 3.7, goods: false, bays: [[.4, 2.4], [2.8, 4.7], [5.1, 7.1]], doors: [0, 1, 2], wood: paint_white}
+  bands:
+    - {of: market, z: [13.2, 14.0], out: .5, prof: cornice, mat: paint_brown}
+  signs:
+    - {of: market, u: [.4, 7.0], z: [8.2, 9.6], text: CINEOGRAPH, ink: paint_white, out: .1}
+    - {of: market, u: [.2, 7.3], z: [3.8, 4.8], mat: paint_white, out: .15}
+    - {of: market, u: [1.7, 2.9], z: [5.8, 7.2], mat: paint_cream, out: .05}
+    - {of: market, u: [4.1, 5.3], z: [5.8, 7.2], mat: paint_cream, out: .05}
+  after:
+    - [ball, {of: market, u: 4.2, z: 14.0, r: .6, mat: white_paint}]
+  evidence:
+    front: {level: observed, sources: [ruins-1906, hecht-562, "sanborn1905-v2_p133-134"], note: "A dark front with a round ornament on top, one of the city's early picture houses."}
+    signs: {level: observed, sources: [ruins-1906], note: "CINEOGRAPH is legible on 18 April 1906. The boards beside it cannot be read, so they are blank; a line of lamps down the middle is left out."}
+    ornament: {level: observed, sources: [ruins-1906], note: "A small domed ornament on the parapet, drawn as a plain ball; its size is a guess."}
+    shopfronts: {level: hypothetical, sources: [], note: "Hidden by people in the photographs."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+puritan:
+  name: The Puritan Dining Room, 749 Market St.
+  plan: [[-190.0, -18.5], [-196.9, -18.5], [-196.9, -58.0], [-190.0, -58.0]]
+  height: 12.3
+  wall: white_paint
+  faces:
+    market:
+      edge: [[-190.0, -18.5], [-196.9, -18.5]]
+      depth: .25
+      rows:
+        - {z: [8.4, 10.0], w: .7, at: [.8, 2.5, 4.3, 6.05], rail: .75}
+        - {z: [5.0, 6.7], w: .7, at: [.8, 2.5, 4.3, 6.05], rail: .75}
+      shops: {top: 3.6, bays: [[.3, 2.6], [2.9, 4.0], [4.3, 6.6]], doors: [1], wood: paint_white}
+  bands:
+    - {of: market, z: [11.9, 12.3], out: .35, prof: cornice}
+  signs:
+    - {of: market, u: [.1, 6.8], z: [7.1, 7.95], mat: paint_grey, out: .06}
+    - {of: market, u: [.1, 6.8], z: [3.75, 4.5], text: THE PURITAN, mat: paint_black, ink: paint_white, out: .4}
+  evidence:
+    front: {level: corroborated, sources: [ruins-1906, hecht-562, "sanborn1905-v2_p133-134"], note: "Two rows of four small windows with lights above, on a plain white front, in both photographs."}
+    signs: {level: corroborated, sources: [ruins-1906, telephone-1905], note: "THE PURITAN is legible on 18 April 1906, and the telephone directory lists the Puritan Dining Room at 749. The band above cannot be read."}
+    shopfronts: {level: inferred, sources: [ruins-1906], note: "White-framed windows either side of a door show in the photograph."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+s-751:
+  name: Golden Gate Custom Garment Co., 751-755 Market St.
+  plan: [[-196.9, -18.5], [-205.3, -18.5], [-205.3, -58.0], [-196.9, -58.0]]
+  height: 16.9
+  wall: brown_paint
+  trim: cream_paint
+  faces:
+    market:
+      edge: [[-196.9, -18.5], [-205.3, -18.5]]
+      depth: .3
+      rows:
+        - {z: [13.3, 15.1], w: 1.0, at: [1.6, 3.3, 5.0, 6.7]}
+        - {z: [10.0, 12.0], w: 1.2, at: [2.4, 6.0]}
+        - {z: [5.5, 8.4], w: .85, at: [1.7, 3.6, 4.9, 6.2], shape: segment, trim: [.12, .1]}
+      shops: {top: 3.9, bays: [[.4, 2.8], [3.1, 5.2], [5.5, 8.0]], doors: [1], wood: paint_brown}
+  bands:
+    - {of: market, z: [16.0, 16.9], out: .7, prof: cornice, mat: paint_brown}
+    - {of: market, z: [12.2, 12.6], out: .3, prof: string}
+    - {of: market, z: [4.2, 5.0], out: .4, prof: cornice}
+  signs:
+    - {of: market, u: [.2, 8.2], z: [15.3, 15.95], mat: paint_white, out: .1}
+  evidence:
+    front: {level: inferred, sources: [ruins-1906, hecht-562, "sanborn1905-v2_p133-134"], note: "Floors, the dark cornice and the pale board under it show in both photographs, but only part of the front is clear."}
+    signs: {level: observed, sources: [ruins-1906], note: "The board cannot be read, so it is blank."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    side: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "Plain wall on the lot line."}
+
+n-756:
+  name: 756-762 Market St.
+  plan: [[-99.5, 18.5], [-88.2, 18.5], [-88.2, 34.0], [-99.5, 38.0]]
+  height: 11.8
+  wall: brown_paint
+  trim: ochre_paint
+  blank: brown_paint
+  faces:
+    market:
+      edge: [[-99.5, 18.5], [-88.2, 18.5]]
+      depth: .22
+      rows:
+        - {z: [8.7, 10.4], w: .95, at: {n: 6}, trim: [.12, .07], sill: [.12, .12]}
+        - {z: [5.6, 7.6], w: .95, at: {n: 6}, trim: [.12, .07], sill: [.12, .12]}
+      shops: {top: 3.5, bays: [[.4, 3.7], [4.1, 7.3], [7.7, 10.9]], doors: [1], wood: paint_green, named: {0: UNITED CIGAR STORES}}
+  bands:
+    - {of: market, z: [11.0, 11.8], out: .6, prof: cornice}
+    - {of: market, z: [3.6, 4.2], out: .4, prof: cornice}
+  evidence: &small_north
+    front: {level: inferred, sources: [film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "Lot, wooden walls and height from the map and two film frames. The windows are a guess from a dark front."}
+    shopfronts: {level: hypothetical, sources: [], note: "Typical of the date."}
+    signs: {level: observed, sources: [film-prelinger-4k], note: "A big white signboard with several lines of dark lettering that cannot be read; left blank."}
+    awnings: {level: observed, sources: [film-prelinger-4k], note: "Pale awnings at this corner in the film."}
+    boards: {level: inferred, sources: [directory-1905, telephone-1905, ruins-1906], note: "Traders listed at these numbers in the 1905 city and telephone directories; which window each had, and how the boards looked, are guesses. At the corner, the end of the name, CLOTHIERS, is legible on 18 April 1906, and Heller & Frank, clothiers, are listed at 796."}
+    side: {level: inferred, sources: ["sanborn1905-v1_p7-8", film-prelinger-4k], note: "From the map's colours and the film."}
+
+n-764:
+  name: 764-772 Market St.
+  plan: [[-113.4, 18.5], [-99.5, 18.5], [-99.5, 42.0], [-113.4, 34.0]]
+  height: 11.2
+  wall: white_paint
+  blank: brick_common
+  faces:
+    market:
+      edge: [[-113.4, 18.5], [-99.5, 18.5]]
+      depth: .3
+      rows:
+        - {z: [5.2, 7.4], w: 1.5, at: {n: 5}, trim: [.12, .06]}
+      shops: {top: 3.8, bays: [[.5, 4.5], [5.0, 9.0], [9.5, 13.4]], doors: [0, 2], wood: paint_brown, named: {0: C. C. LORD, 1: CRESCENT CORSET CO., 2: CHARLES MAX & CO.}}
+  bands:
+    - {of: market, z: [3.9, 4.6], out: .4, prof: cornice}
+  signs:
+    - {of: market, u: [.6, 13.3], z: [8.2, 11.1], mat: paint_white, frame: paint_black, out: .12}
+  evidence: *small_north
+
+n-780:
+  name: 780-790 Market St.
+  plan: [[-127.0, 18.5], [-113.4, 18.5], [-113.4, 34.0], [-127.0, 39.0]]
+  height: 14.0
+  wall: brown_paint
+  trim: ochre_paint
+  blank: white_paint
+  faces:
+    market:
+      edge: [[-127.0, 18.5], [-113.4, 18.5]]
+      depth: .3
+      rows:
+        - {z: [10.5, 12.3], w: 1.25, at: {n: 7}}
+      shops: {top: 3.8, bays: [[.5, 4.4], [4.8, 8.8], [9.2, 13.1]], doors: [1], wood: paint_black, named: {0: WICHMAN  CANDIES, 1: T. LUNDY  OPTICIAN, 2: EAGLESON & CO.  SHIRTS}}
+  bands:
+    - {of: market, z: [12.7, 14.0], out: .9, prof: cornice, mat: paint_brown}
+    - {of: market, z: [10.0, 10.4], out: .15, prof: string}
+    - {of: market, z: [4.0, 5.1], out: .5, prof: cornice, mat: paint_brown}
+  blocks:
+    - {of: market, at: {n: 8, from: .25, to: 13.35, ends: true}, w: .35, z: [10.4, 12.7], d: [0, .14]}
+  signs:
+    - {of: market, u: [.2, 13.4], z: [5.3, 9.9], mat: paint_grey, out: .06}
+  evidence: *small_north
+
+heller-frank:
+  name: Heller & Frank, clothiers, 796 Market St.
+  plan: [[-137.8, 25.3], [-127.0, 18.5], [-127.0, 39.4], [-128.3, 39.4]]
+  height: 7.8
+  wall: brown_paint
+  trim: paint_brown
+  blank: brown_paint
+  faces:
+    market: &hf
+      edge: [[-137.8, 25.3], [-127.0, 18.5]]
+      depth: .2
+      rows:
+        - {z: [4.6, 6.6], w: .9, at: {n: 3, group: [-0.55, .55]}, trim: [.1, .06], wood: paint_white}
+      shops: {top: 3.5, bays: [[.3, 4.0], [4.4, 8.2], [8.6, 12.4]], doors: [1], wood: paint_black}
+    grant:
+      edge: [[-128.3, 39.4], [-137.8, 25.3]]
+      depth: .2
+      rows:
+        - {z: [4.6, 6.6], w: .9, at: {n: 4, group: [-0.55, .55]}, trim: [.1, .06], wood: paint_white}
+      shops: {top: 3.5, bays: [[.4, 5.2], [5.7, 10.6], [11.1, 16.6]], doors: [2], wood: paint_black}
+  bands:
+    - {of: [grant, market], z: [6.8, 7.8], out: .75, prof: cornice, mat: paint_brown}
+    - {of: [grant, market], z: [3.6, 4.2], out: .5, prof: cornice, mat: paint_brown}
+  signs:
+    - {of: grant, u: [6.0, 16.2], z: [7.0, 7.55], text: HELLER & FRANK  CLOTHIERS, ink: gilt, out: .78, part: boards}
+    - {of: market, u: [.8, 12.0], z: [7.0, 7.55], text: HELLER & FRANK  CLOTHIERS, ink: gilt, out: .78, part: boards}
+  awnings:
+    - {of: market, u: [.3, 6.2], z: 3.5, out: 2.4, drop: 1.2, mat: canvas}
+    - {of: market, u: [6.4, 12.4], z: 3.5, out: 2.4, drop: 1.2, mat: canvas}
+  evidence:
+    <<: *small_north
+    front: {level: corroborated, sources: [ruins-1906, film-prelinger-4k, "sanborn1905-v1_p7-8"], note: "Two-storey wooden corner shop with boarded walls, paired windows and a deep cornice, in a photograph of 18 April 1906 and in the film."}
+
+phelan:
+  name: Phelan Building
+  plan: [[-238.0, 18.5], [-176.0, 18.5], [-174.6, 20.0], [-222.2, 53.1], [-238.0, 51.1]]
+  height: 22.4
+  wall: grey_paint
+  trim: cream_paint
+  blank: grey_paint
+  faces:
+    market:
+      edge: [[-238.0, 18.5], [-176.0, 18.5]]
+      depth: .25
+      shops: {top: 4.2, bays: [[1.05, 5.06], [5.56, 9.57], [10.07, 14.07], [14.57, 18.58], [19.08, 23.09], [23.59, 27.60], [28.10, 32.10], [32.60, 36.61], [37.11, 41.12], [41.62, 45.63], [46.13, 50.13], [50.63, 54.64], [55.14, 59.15]], doors: [1, 4, 7, 10], wood: paint_black}
+    corner:
+      edge: [[-176.0, 18.5], [-174.6, 20.0]]
+      depth: .25
+      shops: {top: 4.0, bays: [[.2, 1.85]], doors: [0], wood: paint_black}
+    ofarrell:
+      edge: [[-174.6, 20.0], [-222.2, 53.1]]
+      depth: .25
+      shops: {top: 4.2, bays: [[2.85, 6.90], [7.40, 11.45], [11.95, 16.00], [16.50, 20.55], [21.05, 25.10], [25.60, 29.65], [30.15, 34.20], [34.70, 38.75], [39.25, 43.30], [43.80, 47.85], [48.35, 52.40], [52.90, 56.95]], doors: [2, 5, 8], wood: paint_black}
+  bands:
+    - {of: [market, ofarrell], z: [4.35, 5.2], out: .6, prof: cornice}
+    - {of: [market, ofarrell], z: [21.2, 22.6], out: 1.3, prof: cornice}
+  blocks:
+    - {of: [market, ofarrell], at: {n: 44}, w: .3, z: [20.8, 21.7], d: [0, .75]}
+  after:
+    - [bay, {of: market, at: [3.3, 7.9, 12.5, 17.1, 21.7, 26.3, 30.9, 35.5, 40.1, 44.7, 49.3, 53.9, 58.5], w: 3.7, out: .8, z: [5.3, 20.9], floors: &phelan_floors [[6.0, 8.5], [10.0, 12.5], [14.0, 16.5], [18.0, 20.4]], front: .56, win: [.62, .6], foot: false}]
+    - [bay, {of: ofarrell, at: [3.33, 8.0, 12.67, 17.33, 22.0, 26.67, 31.33, 36.0, 40.67, 45.33, 50.0, 54.67], w: 3.7, out: .8, z: [5.3, 20.9], floors: *phelan_floors, front: .56, win: [.62, .6], foot: false}]
+    - [colonnettes, {of: market, at: [5.6, 10.2, 14.8, 19.4, 24.0, 28.6, 33.2, 37.8, 42.4, 47.0, 51.6, 56.2], z: [5.4, 20.6], r: .22, d: .2, mat: cream_paint}]
+    - [colonnettes, {of: ofarrell, at: [5.67, 10.33, 15.0, 19.67, 24.33, 29.0, 33.67, 38.33, 43.0, 47.67, 52.33], z: [5.4, 20.6], r: .22, d: .2, mat: cream_paint}]
+    - [skirt, {profile: [[-0.2, 22.5], [-1.1, 25.6]], mat: slate}]
+    - [dormers, {of: market, at: [3.3, 7.9, 12.5, 17.1, 21.7, 26.3, 30.9, 35.5, 40.1, 44.7, 49.3, 53.9, 58.5], w: 2.0, z: 22.5, h: 3.1}]
+    - [dormers, {of: ofarrell, at: [3.33, 8.0, 12.67, 17.33, 22.0, 26.67, 31.33, 36.0, 40.67, 45.33, 50.0, 54.67], w: 2.0, z: 22.5, h: 3.1}]
+    - [cresting, {z: 25.6, inset: 1.4, h: .7}]
+    - [round_tower, {x: -175.6, y: 20.6, r: 2.5, z: [4.6, 24.0], floors: *phelan_floors, mat: grey_paint, dome: 6.2, lantern: 3.6}]
+  awnings:
+    - {of: market, u: [30.0, 44.0], z: 4.1, out: 2.4, drop: 1.3, mat: canvas}
+    - {of: market, u: [45.0, 58.0], z: 4.1, out: 2.4, drop: 1.3, mat: canvas}
+  evidence:
+    front: {level: observed, sources: [phelan-1890, ruins-1906], note: "Built 1882. A photograph of 1890 shows the columned round corner, four floors of bay windows over shops, and the steep roof with small windows. The corner's place comes from 1906 photographs, good to about 5 m. Heights are estimated from the 1890 picture; the number of bays is approximate."}
+    roof: {level: observed, sources: [phelan-1890], note: "Steep roof with small windows, iron railing and the domed corner tower, from the 1890 photograph. Sizes estimated."}
+    awnings: {level: observed, sources: [phelan-1890], note: "Long pale awnings along Market Street in 1890; whether the same ones hung there in 1906 is not known."}
+    side: {level: hypothetical, sources: [], note: "The back of the building is not seen in any source used."}
+    shopfronts: {level: inferred, sources: [phelan-1890], note: "Shops ran along both streets. Their divisions and doors are guesses."}
+    shop_names: {level: hypothetical, sources: [], note: "Made-up trade signs."}

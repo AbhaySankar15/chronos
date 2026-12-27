@@ -103,9 +103,9 @@ A block's level is that of its weaker claim, considering position and height. No
 - **No dense surfaces.** The median viewing angle is under 2 degrees, and dense stereo here needs CUDA. The blocks are plain volumes from the map.
 - Pre-1906 photographs have only been used for the one visual check above.
 
-# Walk-through: Call Building and street (first stage)
+# Walk-through, first stage: Call Building and street
 
-![Film and photographs beside the walk-through](../results/walk_compare.jpg)
+Written before the rest of the street was built. Later corrections are listed in the second stage below.
 
 ## Measuring the Call Building from two photographs
 
@@ -153,3 +153,166 @@ No source found names the Call Building's stone. Its colour is set to the pale s
 ## Browser checks
 
 In Chrome on the M3: 24,000 steps of random walking never entered a wall or left the ground. The slowest typical frame took 22 ms (about 45 a second) at 2268 x 1290.
+
+# Walk-through, second stage: the whole street
+
+![Film and photographs beside the walk-through](../results/walk_compare.jpg)
+
+All 20 mapped buildings now have fronts, nine in detail and eleven simpler. Twenty-two plain filler buildings, a distant street, three cable cars and a few wagons complete the view. The nineteen new buildings carry 114 evidence notes: 13 corroborated, 44 observed in one source, 29 inferred, 27 guessed and 1 unknown.
+
+## Do the fronts stand where the film shows them?
+
+`film_fronts.py` slides each front over film frames that were never used for measuring. As a control it repeats this with the film window moved 4 or 6 m aside, where a right answer is impossible.
+
+- **13 of 15 fronts match best in the right place.** Luck would give about 3.
+- The typical shift is **0.2 m sideways and 0.4 m vertically**, against 0.85 m and 1.1 m in the wrong places.
+- Five narrow fronts could not be judged, as too few frames show them: 653-655 Market, and 620, 622, 624 and 626 Market.
+- The frames are new but the film is not: many windows were measured from other frames of it. This checks the measuring and placing, not the history.
+
+| Front | Frames | Sideways | Up | Beats all wrong places |
+|---|---|---|---|---|
+| Call Building | 8 | -0.1 m | -0.3 m | yes |
+| Hearst | 12 | -0.2 m | +0.3 m | yes |
+| Monadnock | 16 | +0.1 m | -0.7 m | yes |
+| Palace Hotel | 16 | +0.6 m | +1.1 m | yes |
+| Spreckels Annex | 6 | +0.0 m | -0.4 m | yes |
+| 715-717 Market | 6 | -0.1 m | +0.6 m | yes |
+| 742-754 Market | 6 | +1.0 m | -0.1 m | yes |
+| S. N. Wood | 8 | +0.2 m | -0.1 m | yes |
+| 714-726 Market | 9 | +0.3 m | +1.3 m | yes |
+| Mutual Savings Bank | 10 | +0.0 m | -0.2 m | yes |
+| 700-702 Market | 10 | +0.6 m | +0.2 m | **no** |
+| Chronicle | 16 | -0.5 m | +0.3 m | yes |
+| 634-640 Market | 13 | -0.3 m | -0.4 m | **no** |
+| 628-634 Market | 15 | +1.1 m | +1.6 m | yes |
+| Crocker | 16 | +0.0 m | +0.5 m | yes |
+
+"Up" means the film shows the front higher than the model. The largest errors (Palace, 714-726 and 628-634 Market) have not been corrected: these matches are weak, and the last one sits at the edge of the search.
+
+The Call Building's entrance, now set back 0.4 m, is **0.09 m sideways and 0.13 m vertically** from the film over 15 new frames. Before, it was 0.55 m out.
+
+## A test that failed
+
+`front_check.py` first flattened the film onto each wall and called a match "clear" if it beat the next best by 25%. It found 3 clear fronts in 20. Given the wrong piece of street on purpose, it still said "clear" 8 times in 76. It is barely better than luck, so its results per building should not be quoted. Flattening stretches the distant film until only level streaks remain.
+
+## The north wall was in the wrong place
+
+Buildings on the north side sat 2 to 8 m too far east compared with the film, and the gap grew with distance. An earlier note here blamed the map and ruled out a sideways error. **That was wrong.** Moving only the north wall back by 0.68 m brings six edges read from the film from 3.8, 3.7, 2.0, 3.5, 4.6 and 7.9 m out to -0.1, -0.2, -1.3, 0.2, 0.3 and 0.5 m. The model uses 0.7 m, so Market Street is 37.7 m wide between buildings. Surviving lots allow 37.0 to 37.8 m.
+
+This also means the film's scale, set with 37.0 m, could be up to 2% too small. It has not been changed.
+
+## What the 1905 city directory changed
+
+The directory was searched late, after many signs had been drawn. It showed that:
+
+- **KNOX HATS did not belong on the Mutual Bank.** It came from a photograph taken after 1906. In 1905 that agent was at 746 Market.
+- **MONACO and BALDWIN JEWELRY had left 700-702 Market.** Both names came from a 1902 photograph.
+- **S. N. Wood & Co. was at 730-740 Market, not 718-722.** The numbers on the map scan are hard to read. The map prints the firm's name on the lot, so its place was right.
+- PAINTINGS, SEWING MACHINES, CLOCKS, TAILORS and DINING ROOMS were stand-ins. They are now listed tenants, or blank boards where nothing is known.
+- **The Palace Hotel's front was a row of railway offices.** The map prints shop numbers 615 to 639 with a stair at 619. The directory lists nine railways and Thomas Cook at ten of those twelve numbers.
+
+About thirty shops now carry a listed name. Which window each had, and how its board looked, are guesses. The filler buildings keep invented trades, marked as such.
+
+## Other corrections
+
+- **The Palace has twelve bay windows on Market Street**, not sixteen. The map draws them. It also had a pitched roof, not a flat one.
+- "CALL" on the Call Building's upper windows was a misreading of **CAFE**. Its Market front windows are 13.6 ft apart, not 12.85, and it moved 1.5 m west and 0.4 m back.
+- The Humboldt Bank at 626 Market had been given a curved gable that belongs to its neighbour.
+- Library of Congress 95505563 is catalogued as 1900. It shows buildings after the fire, so it is only used for what survived.
+
+## Open conflicts
+
+- The solved 1902 camera puts the Call Building another 2.4 ± 0.4 m west. It misses two Hearst corners by 22 and 28 pixels. Leaving out the Chronicle corner makes the solution fail (275 pixels), so it rests heavily on one point. The film is trusted over it.
+- The film shows every Hearst window row about 1 m higher than the 1902 photograph. Street-level views follow the film.
+- The Mutual Bank's roof could be 2 to 3 m out. S. N. Wood's cornice is 12.4 m in the film, but the map prints 11 m.
+- Whether the Chronicle's added floors had begun by April 1906 is unknown, so the old roofline is shown.
+
+## Real, researched and guessed
+
+| | What |
+|---|---|
+| Measured | Positions, sizes and heights of the 20 buildings; window rows, bands and cornices of the nine detailed fronts, except where noted; the builders' shed; tracks, kerbs, lamps, clock and poles; the S. N. WOOD, PIANOS and TRUNKS signs |
+| Researched | Shop names, stone types, awnings, side walls, colours of brick and tile; far buildings that show in the film |
+| Guessed | Paint colours, doors, shop goods, blinds, lettering styles, the back of every building, all wagons' places, the 22 filler buildings and the distant street |
+
+No photograph or film used here shows true colour.
+
+## Browser checks
+
+24,000 steps of random walking over the whole street never entered a wall, left the ground or got stuck. The slowest typical frame took 25 ms (40 a second) against a limit of 33. The scene has 1.57 million triangles. 0.37% of sight lines meet a surface from behind, all in thin parts such as awnings and wagon covers.
+
+# Walk-through, third stage: people, traffic and the block to Grant Avenue
+
+![The walk-through at eye level](../results/walk_views.jpg)
+
+The street now has 282 people and 39 vehicles that move, and the model reaches about 130 m further west, to Grant Avenue. Including the Call Building there are 36 modelled fronts, 16 of them new. The 35 in `fronts.yaml` carry 197 evidence notes: 30 corroborated, 65 observed in one source, 61 inferred, 40 guessed and 1 unknown.
+
+## New evidence
+
+Twenty sources were added since the first walk-through; `docs/DATA.md` lists them. The most useful in this stage:
+
+- **T. E. Hecht's photograph of 23 March 1905**, supplied by the project owner. It shows eight fronts between Third and Fourth, one after another, with their signs, traffic and dress.
+- **The 1905 telephone directory**, which confirms many of the signs independently of the city directory.
+- **Photographs of the ruins** from the National Archives and two 1906 books, which show upper walls no earlier picture does.
+- **USGS Bulletin 324 (1907)**, in which engineers describe the materials and state of the Call, Chronicle, Monadnock, Palace and Crocker buildings.
+
+## Placing fronts from one photograph
+
+`photo_lots.py` solves a photograph's camera from the lot lines on the 1905 map, then reads the fronts off it.
+
+- **Hecht photograph:** eight lot lines fit to within 0.54 m, except the last at 1.0 m.
+- **National Archives 522951**, not used for measuring, gives the same lots. Its lines fit to 0.32 m, and to 0.64 m when each is left out in turn, except the end line at 1.16 m.
+- **Wrong-place control:** sliding the lots along by one to three places needs a lens of 94,000 pixels or more with the camera on the wall itself. That is impossible, so the match is not luck.
+
+## The film shows windows the model had missed
+
+The Mutual Bank's side wall was drawn blank. Enlarged film frames show pale piers, windows, white bands and slanting lines on its rear part. They were first taken for the Chronicle's unfinished annex. Following them across four frames ruled that out: they lie on the bank's own wall, about 70 m short of the annex. The same method puts the bank's street corner within 0.4 m of the map. On that wall the windows agree across three frames to about 0.1 m, and the floors are 3.8 m apart. The slanting lines are read as a fire escape.
+
+Frame 6297 was reserved for checking and had just been measured from. A test caught this, and frame 6252 replaces it.
+
+## Corrections
+
+- **The Emporium was drawn 65 m too near.** A corner in the Hecht photograph belonged to another building. House numbers and a 1902 photograph both place it from 407 to 483 m west of the Hearst corner.
+- **The Palace's corner roofs were inside out**, which left holes when seen from the street. The surface check found it (0.54% of sight lines against 0.34% now), and a test now guards it.
+- **Kamm Building:** 30.0 m high, not 32.4, with windows in threes, not pairs.
+- **The PIANOS sign** hangs on the History Building, not its neighbour.
+- **739 Market** read GUNS in 1905 and GLOVES by 1906.
+- **Shops moved.** S. N. Wood was at 718 Market in 1902 and at 730-740 by 1905. Eugene Korn went from 726 to 746.
+- **People and horses.** Hooves hung 3-4 cm above the ground. Men's feet sank up to 4.7 cm and slid by 40% of a step; they now slide about 1%.
+- **Walkers cut through the Call Building's entrance columns** in 27 of 84,600 looks. They now go round.
+- **The downloader named this project** in its requests to archives. It now gives a generic name.
+
+## Open conflicts
+
+- **Chronicle annex.** USGS engineers describe a fifteen-storey annex under construction beside the Chronicle. No picture used here shows it before the fire, so it is not modelled.
+- **Monadnock west wall.** The same report says it had not been built. The model shows brick there, as in photographs of the ruins.
+- **A photograph captioned "Phelan Building", 20 April 1906** (USGS, Mendenhall 692) shows a flat corner and pointed arches. An 1890 photograph shows a round corner tower and bay windows. The fire may explain it, or the caption may be wrong. It was not used, so the Phelan's heights remain estimates.
+- **Directories disagree** on Cooper & Co. (746 or 776 Market) and Wichman (754 or 790).
+- National Archives 522933 is titled as fire approaching, but the Palace behind is already burnt out.
+- The lamp at -129.8 m stands about 2 m further from the kerb in the photograph than in the model.
+
+## People and vehicles
+
+No figure is a real person. Bodies come from MakeHuman's public-domain model; the clothes were made for this project.
+
+| | What | From |
+|---|---|---|
+| Observed | Bowler hats, dark suits, long skirts, cable-car crews' double row of buttons, kinds of wagon, waiting places on the island | The film, the Hecht photograph, a book of 1902 |
+| Judged by eye | About one woman to seven men | The Hecht photograph |
+| Researched | Cable cars bright red for Haight, dark green for Hayes, sky blue for Valencia | An SFMTA article of 2016; a modern account |
+| Guessed | How many people, where each one walks, the policeman's post, which line cars 34, 61 and 117 ran on, all clothing colours | |
+
+`P` hides them all.
+
+## Checks
+
+**Fronts against unused film frames** (`film_fronts.py`): 12 of 16 match best in the right place, where luck would give about 3. Before this stage it was 13 of 15. Two weak matches that passed then, 714-726 and 628-634 Market, now fail along with 700-702 and 634-640; the last two failed before as well. One frame of the 23 was swapped and the scenery changed, so borderline results can tip either way. The typical shift is still 0.2 m sideways and 0.35 m vertically. Of the sixteen new fronts only 756 Market could be judged this way. The other fifteen rest on the photographs alone.
+
+**Call Building entrance:** 0.09 m sideways and 0.14 m vertically from the film, over 15 frames.
+
+**In the browser:**
+
+- 24,000 steps of random walking never entered a wall, left the ground or got stuck.
+- In five simulated minutes nobody walked through a wall, was run over or saw vehicles collide (84,600 looks).
+- The slowest typical frame took 31.6 ms against a limit of 33, so there is little to spare. Two earlier runs took 40 and 74 ms while the computer was busy indexing files. The viewer lowers its sharpness by itself when it falls behind.
+- The scene has 1.85 million triangles, plus the figures. 0.34% of sight lines meet a surface from behind, all in thin parts.

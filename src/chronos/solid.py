@@ -176,8 +176,11 @@ class Solid:
                 j = (i + 1) % len(c)
                 self.quad(mat, f.at(*q[i], d1), f.at(*c[i], d1 - b), f.at(*c[j], d1 - b), f.at(*q[j], d1))
 
-    def block(self, mat: str, f: Frame, u0, u1, z0, z1, d0, d1, bevel=0.0) -> None:
+    def block(self, mat: str, f: Frame, u0, u1, z0, z1, d0, d1, bevel=0.0, closed=False) -> None:
+        """A box standing out from a wall. Its back is left open unless `closed`, since walls usually hide it."""
         self.extrude(mat, f, box(u0, z0, u1, z1), d0, d1, bevel=bevel)
+        if closed:
+            self.face(mat, Frame(f.at(0, 0, d0), -f.u, -f.n), box(-u1, z0, -u0, z1), 0)
 
     # -- mouldings and turned shapes ----------------------------------------------------------------------------
     def moulding(self, mat: str, plan, profile, closed: bool = True, outward: float = 1.0) -> None:
@@ -270,7 +273,9 @@ class Solid:
         r = np.broadcast_to(np.asarray(radius, float), len(p))
         t = np.gradient(p, axis=0)
         t /= np.linalg.norm(t, axis=1, keepdims=True)
-        ref = np.array([0, 0, 1.0]) if abs(t[0] @ Z) < 0.9 else np.array([1.0, 0, 0])
+        axes = np.array([[0, 0, 1.0], [1.0, 0, 0], [0, 1.0, 0]])             # the first that no part of the path runs along, else the best
+        along = np.abs(t @ axes.T).max(0)
+        ref = axes[np.argmax(along < 0.9) if (along < 0.9).any() else np.argmin(along)]
         b = np.linspace(0, 2 * np.pi, sides + 1)
         V, N = [], []
         for q, k, tt in zip(p, r, t, strict=True):
@@ -303,6 +308,11 @@ class Solid:
             a = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1)
             out[k] = v, n, uv, t[a > 1e-9]
         return out
+
+    def move(self, x: float = 0.0, y: float = 0.0, z: float = 0.0) -> None:
+        """Shift everything built so far."""
+        for d in self.data.values():
+            d[0][:] = [v + [x, y, z] for v in d[0]]
 
     def triangles(self) -> int:
         return sum(len(d[3]) for d in self.merged().values())

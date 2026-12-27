@@ -1,6 +1,7 @@
 """Real pictures beside the walk-through from the same spot. Writes results/walk_compare.jpg and results/walk_views.jpg.
 
-Needs: node scripts/scene/browser.mjs shots prelinger_006560 loc_005002 west_side portrait eye_west eye_corner eye_door eye_up
+Needs: node scripts/scene/browser.mjs shots prelinger_006297+bare prelinger_007100+bare north_1902+bare+hide=mutual west_side portrait \\
+       hecht_1905 eye_crowd eye_walk eye_island eye_shops eye_road eye_ferry
 """
 import json
 from pathlib import Path
@@ -12,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 CAMS = {c["name"]: c for k in ("photos", "film") for c in json.loads((ROOT / "build/scene/cameras.json").read_text())[k]}
 
 
-def pair(name: str, h: int, crop=(0, 0, 1, 1), title: str = "") -> np.ndarray:
+def pair(name: str, h: int, crop=(0, 0, 1, 1), title: str = "", version: str = "") -> np.ndarray:
     x0, y0, x1, y1 = crop
     out = []
-    for i, im in enumerate((cv2.imread(str(ROOT / CAMS[name]["image"])), cv2.imread(str(ROOT / f"build/renders/web_{name}.png")))):
+    for i, im in enumerate((cv2.imread(str(ROOT / CAMS[name]["image"])), cv2.imread(str(ROOT / f"build/renders/web_{name}{version}.png")))):
         if i == 0:
             im = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
         else:                                                             # the browser window is a little wider or taller than the picture
@@ -40,7 +41,11 @@ def fit(rows: list, w: int) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    photos = np.hstack([pair("portrait", 900, (.30, .12, .68, .68), "Photograph, 1900"), np.full((900, 14, 3), 255, np.uint8), pair("west_side", 900, (.52, .05, .98, .62), "Photograph, 1900")])
-    cv2.imwrite(str(ROOT / "results/walk_compare.jpg"), fit([pair("prelinger_006560", 900, title="Film, April 1906"), pair("prelinger_006560", 900, (.55, .05, .96, .52), "Film, April 1906 (enlarged)"), photos], 2000), [cv2.IMWRITE_JPEG_QUALITY, 86])
-    e = [cv2.imread(str(ROOT / f"build/renders/web_eye_{n}.png")) for n in ("west", "corner", "door", "up")]
-    cv2.imwrite(str(ROOT / "results/walk_views.jpg"), fit([np.hstack(e[:2]), np.hstack(e[2:])], 2000), [cv2.IMWRITE_JPEG_QUALITY, 86])
+    call = np.hstack([pair("portrait", 900, (.30, .12, .68, .68), "Photograph, 1900"), np.full((900, 14, 3), 255, np.uint8), pair("west_side", 900, (.52, .05, .98, .62), "Photograph, 1900")])
+    cv2.imwrite(str(ROOT / "results/walk_compare.jpg"), fit([
+        pair("prelinger_006297", 900, title="Film, April 1906", version="_bare"), pair("prelinger_007100", 900, title="Film, April 1906", version="_bare"),
+        pair("north_1902", 900, title="Photograph, 1902. The Monadnock and the Mutual Bank were built later; the Bank is hidden here", version="_bare_hide"), call], 2000), [cv2.IMWRITE_JPEG_QUALITY, 86])
+    # the library asks for permission before its scan is reused, so this one stays out of results/
+    cv2.imwrite(str(ROOT / "build/renders/compare_hecht_1905.jpg"), pair("hecht_1905", 1100, title="Photograph by T. E. Hecht, March 1905. People and vehicles in the model are invented"))
+    e = [cv2.imread(str(ROOT / f"build/renders/web_eye_{n}.png")) for n in ("crowd", "walk", "island", "shops", "road", "ferry")]
+    cv2.imwrite(str(ROOT / "results/walk_views.jpg"), fit([np.hstack(e[i:i + 2]) for i in (0, 2, 4)], 2000), [cv2.IMWRITE_JPEG_QUALITY, 86])

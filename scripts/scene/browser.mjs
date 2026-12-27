@@ -1,5 +1,6 @@
 // Look at the walk-through in a private headless Chrome, so nobody's own browser is touched.
 // usage: node scripts/scene/browser.mjs shots VIEW[+evidence] ...   saves build/renders/web_VIEW.png
+//        node scripts/scene/browser.mjs eval QUERY SCRIPT              runs a script in the page and prints what it returns
 //        node scripts/scene/browser.mjs walk                          walks about, checks collisions and speed
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -27,12 +28,12 @@ const shot = async f => { const r = await send('Page.captureScreenshot', { forma
 let failed = false;
 try {
   await send('Runtime.enable'); await send('Page.enable');
-  if (what === 'shots') {
+  if (what === 'eval') { console.log(await open(names[0])); await sleep(500); console.log(JSON.stringify(await run(names[1]), null, 1)); } else if (what === 'shots') {
     for (const n of names) {
-      const [v, ...o] = n.split('+'), size = v === 'portrait' ? [900, 1500] : v === 'west_side' ? [1100, 1450] : /^(loc|pre)/.test(v) ? [1440, 1080] : [1600, 1000];
+      const [v, ...o] = n.split('+'), size = v === 'portrait' ? [900, 1500] : v === 'west_side' ? [1100, 1450] : /^(loc|pre|north)/.test(v) ? [1440, 1080] : [1600, 1000];
       await send('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: false });
       const t = Date.now(), s = await open(v === 'intro' ? '?shot' : `?shot&view=${v}${o.map(x => '&' + x).join('')}`);
-      await sleep(400); await shot(`web_${n.replace('+', '_')}.png`);
+      await sleep(400); await shot(`web_${n.replace(/\+/g, '_').replace(/=.*/, '')}.png`);
       console.log(n, s, `${Date.now() - t} ms`);
     }
   } else {
@@ -55,7 +56,7 @@ try {
     const r = await run(`(() => { const c = chronos, W = c.walk; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const inRing = (g, x, y) => { let k = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const [a, b] = g[i], [d, e] = g[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) k = !k; } return k; };
       let inside = 0, fell = 0, stuck = 0, steps = 0, far = 0; const seen = new Set();
-      for (let w = 0; w < 60; w++) { do { c.pos.x = -140 + rnd() * 190; c.pos.y = -24 + rnd() * 40; } while (W.solid.some(s => inRing(s.outer, c.pos.x, c.pos.y))); c.pushOut(c.pos); c.pos.z = c.groundAt(c.pos.x, c.pos.y);
+      for (let w = 0; w < 60; w++) { do { c.pos.x = -208 + rnd() * 408; c.pos.y = -60 + rnd() * 110; } while (W.solid.some(s => inRing(s.outer, c.pos.x, c.pos.y))); c.pushOut(c.pos); c.pos.z = c.groundAt(c.pos.x, c.pos.y);
         const x0 = c.pos.x, y0 = c.pos.y; let travelled = 0;
         for (let i = 0; i < 400; i++) { if (i % 25 === 0) c.look.yaw = rnd() * 6.283; c.keys.add('KeyW'); if (w % 2) c.keys.add('ShiftLeft'); const a = c.pos.x, b = c.pos.y; c.step(1 / 60); travelled += Math.hypot(c.pos.x - a, c.pos.y - b); steps++;
           if (W.solid.some(s => inRing(s.outer, c.pos.x, c.pos.y) && !s.holes.some(h => inRing(h, c.pos.x, c.pos.y)))) inside++;
@@ -65,15 +66,26 @@ try {
       const at = (x, y, yaw, n) => { c.pos.x = x; c.pos.y = y; c.look.yaw = yaw; c.keys.add('KeyW'); for (let i = 0; i < n; i++) c.step(1 / 60); c.keys.clear(); return [c.pos.x, c.pos.y].map(q => +q.toFixed(2)); };
       return { steps, inside, fell, stuck, cells: seen.size, door: at(-47.57, -8, -Math.PI / 2, 600), wall: at(-38, -8, -Math.PI / 2, 600), third: at(-30, -24, Math.PI, 600) }; })()`);
     ok('never inside a wall', r.inside === 0, `${r.inside} of ${r.steps} steps`); ok('stays on the ground', r.fell === 0, `${r.fell} steps off`); ok('never stuck', r.stuck === 0, `${r.stuck} of 60 walks`);
-    ok('reaches the doors', r.door[1] < -20.3 && r.door[1] > -21.1, JSON.stringify(r.door)); ok('stopped by the Market front', r.wall[1] < -17.5 && r.wall[1] > -18.3, JSON.stringify(r.wall)); ok('stopped by the Third front', r.third[0] > -36.2 && r.third[0] < -35.4, JSON.stringify(r.third));
+    ok('reaches the doors', r.door[1] < -20.6 && r.door[1] > -21.6, JSON.stringify(r.door)); ok('stopped by the Market front', r.wall[1] < -17.9 && r.wall[1] > -18.75, JSON.stringify(r.wall)); ok('stopped by the Third front', r.third[0] > -37.7 && r.third[0] < -36.9, JSON.stringify(r.third));
     console.log('     ground covered:', r.cells, 'squares of 5 m');
+    // five minutes of street life without a visitor: people keep out of walls and from under wheels, vehicles keep apart
+    const life = await run(`(() => { const c = chronos.crowd, W = chronos.walk; const inRing = (g, x, y) => { let k = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const [a, b] = g[i], [d, e] = g[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) k = !k; } return k; };
+      let looks = 0, walls = 0, run = 0, crash = 0, pairs = 0, still = 0; const from = c.people.map(p => p.x);
+      for (let t = 0; t < 6000; t++) { c.step(.05, null); if (t % 20) continue;
+        for (const p of c.people) { looks++; if (W.solid.some(s => inRing(s.outer, p.x, p.y))) walls++;
+          for (const v of c.movers) { const h = Math.cos(v.h), k = Math.sin(v.h), dx = p.x - v.x, dy = p.y - v.y, u = dx * h + dy * k, w = dy * h - dx * k; if (u > v.k.back && u < v.k.front && Math.abs(w) < v.k.half) run++; } }
+        for (const a of c.movers) for (const b of c.movers) if (a !== b && a.lane === b.lane && a.dir === b.dir) { const d = (b.x - a.x) * a.dir; if (d >= 0 && d < 15) { pairs++; if (d < a.k.front - b.k.back) crash++; } } }
+      return { people: c.people.length, vehicles: c.movers.length, looks, walls, run, pairs, crash }; })()`);
+    console.log('     street life:', JSON.stringify(life));
+    ok('nobody walks through a wall', life.walls === 0, `${life.walls} of ${life.looks} looks`); ok('nobody is run over', life.run < life.looks * .0005, `${life.run} of ${life.looks} looks`); ok('vehicles keep apart', life.crash === 0, `${life.crash} of ${life.pairs} close pairs`);
+    await tap('KeyP', 'p'); ok('P hides people and traffic', await run('!chronos.crowd.on && !chronos.crowd.holder.visible')); await tap('KeyP', 'p'); ok('P brings them back', await run('chronos.crowd.on'));
     // speed while moving and turning, drawing at twice this window's resolution as on a Retina screen
     await send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 860, deviceScaleFactor: 2, mobile: false });
     const ms = await run(`(async () => { const c = chronos, gl = c.renderer.getContext(), px = new Uint8Array(4), out = {}; c.renderer.setPixelRatio(1.5);
-      for (const [n, x, y, yaw, p] of [['street', -86, -6.5, -.12, .16], ['corner', -22, -5, 3.7, .5], ['entrance', -47.6, -10, -1.57, .2]]) { c.pos.x = x; c.pos.y = y; c.look.pitch = p; const t = [];
-        for (let i = 0; i < 60; i++) { c.look.yaw = yaw + i * .004; await new Promise(requestAnimationFrame); const a = performance.now(); c.renderer.render(c.scene, c.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - a); }
+      for (const [n, x, y, yaw, p] of [['street', -86, -6.5, -.12, .16], ['corner', -22, -5, 3.7, .5], ['entrance', -47.6, -10, -1.57, .2], ['back', 60, 2, 3.05, .15], ['hearst', -20, 8, -.9, .3], ['far east', 180, 3, 3.1, .15]]) { c.pos.x = x; c.pos.y = y; c.look.pitch = p; const t = [];
+        for (let i = 0; i < 60; i++) { c.look.yaw = yaw + i * .004; await new Promise(requestAnimationFrame); const a = performance.now(); if (c.crowd.on) { const at = { x, y }; c.crowd.step(1 / 60, at); c.crowd.draw(at); c.crowd.shadows(c.renderer, at); } c.renderer.render(c.scene, c.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - a); }
         t.sort((a, b) => a - b); out[n] = [t[30], t[56]].map(q => +q.toFixed(1)); } out.triangles = c.renderer.info.render.triangles; out.gpu = gl.getParameter(gl.RENDERER); return out; })()`);
-    const worst = Math.max(...['street', 'corner', 'entrance'].map(k => ms[k][1]));
+    const worst = Math.max(...Object.values(ms).filter(Array.isArray).map(q => q[1]));
     ok('30 frames a second or better', worst < 33, `slowest typical frame ${worst} ms`); console.log('    ', JSON.stringify(ms), 'running rate', still?.toFixed(0));
   }
 } catch (e) { console.error(e); failed = true; }

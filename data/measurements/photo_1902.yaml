@@ -1,0 +1,19 @@
+# A photograph taken from high ground or a tall roof north of Market in 1902 (Library of Congress 96510162), and what was read off it.
+# Its camera is solved from the Call Building's windows and from building corners whose places are mapped. Pixels, on the full-size scan.
+image: data/raw/photos/loc_master/55646u.tif
+size: [4283, 3128]
+source: loc-96510162
+call_windows:              # north front, floors counted up from the fifth: [left, right, top] of the five openings, left to right
+  0: [[3517, 3573, 1972], [3642, 3699, 1973], [3770, 3828, 1974], [3898, 3955, 1975], [4028, 4087, 1977]]
+  1: [[3516, 3572, 1864], [3641, 3699, 1865], [3769, 3827, 1865], [3897, 3954, 1865], [4027, 4087, 1866]]
+  2: [[3515, 3571, 1756], [3641, 3698, 1756], [3768, 3825, 1755], [3897, 3953, 1755], [4026, 4086, 1755]]
+  3: [[3515, 3570, 1647], [3640, 3697, 1647], [3768, 3824, 1646], [3896, 3953, 1645], [4026, 4086, 1644]]
+  4: [[3514, 3570, 1538], [3639, 3696, 1537], [3767, 3823, 1536], [3895, 3952, 1534], [4025, 4085, 1533]]
+  5: [[3513, 3570, 1430], [3639, 3695, 1427], [3766, 3823, 1425], [3894, 3951, 1423], [4025, 4084, 1421]]
+  6: [[3512, 3567, 1321], [3639, 3694, 1319], [3765, 3822, 1317], [3893, 3949, 1314], [4023, 4080, 1311]]
+call_edges_px: {north_east: 3445, north_west: 4154.5, south_east: 3360.5}
+corners:                   # [place on the plan and height it was read at], picture column
+  hearst_market_third: {at: [0.0, -18.5, 24.0], column: 2345.6}
+  hearst_east: {at: [17.8, -18.5, 24.0], column: 1867.5}
+  hearst_south: {at: [-12.4, -38.0, 24.0], column: 2646.9}
+  chronicle_geary_kearny: {at: [35.2, 27.1, 30.0], column: 825.6}

@@ -1,0 +1,38 @@
+{
+ "focal_px": 3722,
+ "camera_m": [
+  -17.4,
+  120.6,
+  34.5
+ ],
+ "camera_sd_m": [
+  0.8,
+  2.8,
+  2.3
+ ],
+ "call_shift_m": [
+  -2.44,
+  0.24
+ ],
+ "call_shift_sd_m": [
+  0.36,
+  0.68
+ ],
+ "window_spacing_ft": 13.6,
+ "window_rms_px": [
+  0.53,
+  0.57
+ ],
+ "corner_error_px": {
+  "hearst_market_third": -21.9,
+  "hearst_east": -3.8,
+  "hearst_south": 28.0,
+  "chronicle_geary_kearny": 2.4
+ },
+ "corner_error_when_left_out_px": {
+  "hearst_market_third": -34.6,
+  "hearst_east": -9.5,
+  "hearst_south": 50.9,
+  "chronicle_geary_kearny": 275.3
+ }
+}

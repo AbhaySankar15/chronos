@@ -1,5 +1,14 @@
 # The street surface near Third, in metres. y is measured from the centre of Market, positive to the north side.
-width_m: 37.0
+width_m: 37.0                 # used to put the film in metres
+north_line_m: 19.2            # north building line, from the centre; the south line is at -18.5
+line_evidence: {level: inferred, sources: [film-prelinger-4k], note: "Surviving lots give 37.0 to 37.8 m between the building lines. With the north line at 18.5 m the clearest north fronts sat 5 m too far east compared with the film; at 19.2 m they agree (results/walk_front_check.json)."}
+north_edges:                  # building edges read by eye on film flattened at y = 18.5: [film x, map x, typical distance from the camera]
+  mutual_west: [-31.4, -27.6, 117]
+  mutual_east: [-14.9, -11.2, 117]
+  wood_west: [-63.4, -61.4, 100]
+  wood_east: [-45.6, -42.1, 100]
+  chronicle_east: [65.0, 69.6, 130]
+  crocker_west: [123.0, 130.9, 225]
 tracks:             # two cable tracks, symmetrical about the centre
   centres_y: [-1.9, 1.9]
   gauge_m: 1.5
@@ -8,11 +17,21 @@ tracks:             # two cable tracks, symmetrical about the centre
 kerb_y: 10.4
 kerb_evidence: {level: observed, sources: [film-prelinger-4k], note: "Kerbs measured at 9.9 m (north) and 11.0 m (south); drawn at the average, uncertain by 0.6 m."}
 paving_evidence: {level: observed, sources: [film-prelinger-4k], note: "Stone blocks in courses across the tracks, smooth surfacing outside. Exact materials and colours are inferred."}
-third_street: {west_line: -36.14, east_line: -12.5, kerb_inset: 4.6, evidence: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "The map prints 82.5 ft (25.1 m) between buildings; surviving corners give 23.6 m. Pavement width is a typical value."}}
+third_street: {west_line: -37.64, east_line: -12.5, kerb_inset: 4.6, evidence: {level: inferred, sources: ["sanborn1905-v2_p133-134"], note: "The map prints 82.5 ft (25.1 m) between buildings; surviving corners give 23.6 m. The printed width is used. Pavement width is a typical value."}}
 crossing_evidence: {level: inferred, sources: [film-prelinger-4k, loc-2018645151], note: "An electric car crosses Market here in the film and tracks show in the 1900 portrait. The curve is drawn by eye."}
 posts:
-  lamps_x: [-94, -83, -72, -60.5, -49.9]
-  clock: [-39.6, 11.4]
-  poles: [[-30.5, -12.7, 7.6], [0.8, -12.8, 7.3]]      # x, y, height
-  evidence: {level: observed, sources: [film-prelinger-4k, loc-2018645151], note: "Places and heights read from film frames, good to about 3 m along the street; a 16 m pole stood on this corner in 1900 but the film shows only a short one. Lantern and clock-case designs are typical of the date, not measured."}
+  lamps_x: [-129.8, -105.5, -95.5, -83, -72, -60.5, -49.9]          # plain white posts with a small lantern
+  clusters: [[-92, 10.3]]                                # ornate post with a group of globes
+  clock: [-34.0, 10.9]
+  poles: [[-32.3, -12.9, 7.4], [0.8, -12.8, 7.3]]      # x, y, height
+  wire_poles: [[-136.5, -11.2, 14.2], [-158.9, -11.2, 13.2]]      # telegraph poles with cross-arms
+  wire_evidence: {level: corroborated, sources: [hecht-562, ruins-1906], note: "Two telegraph poles stand on the south kerb in photographs of 1905 and 1906. Places are good to about 2 m."}
+  evidence: {level: observed, sources: [film-prelinger-4k, loc-2018645151, hecht-562], note: "Places and heights read from film frames, good to about 3 m along the street. The lamp at -129.8 comes from the 1905 photograph (hecht-562), where it stands about 2 m further from the kerb than drawn. A 16 m pole stood on this corner in 1900 but the film shows only a short one. White posts, one lamp with a cluster of globes, and a slim clock with an eight-sided case and a dark dial show in the film; their finer details are typical of the date."}
 sun: {bearing_deg: 247, height_deg: 40, evidence: {level: observed, sources: [film-loc-00694408], note: "From five people's shadows (243-253 degrees). On 14 April 1906 that is about 3:10 pm standard time."}}
+island:                       # raised place to wait for the cars, north of the tracks at Grant Avenue
+  box: [-192.0, -165.0, 3.6, 6.4]          # x from, x to, y from, y to
+  lamps: [[-187.0, 4.6], [-170.0, 4.8]]
+  evidence: {level: observed, sources: [film-prelinger-4k], note: "A kerbed island with two tall globe lamps on white plinths, and people waiting on it, measured from film frames 5930 and 6147. Its ends are uncertain by about 3 m."}
+fountain:                     # Lotta's Fountain, given to the city in 1875
+  at: [24.1, 14.2]
+  evidence: {level: corroborated, sources: [nara-522933, souvenir-1902], note: "Stood where Kearny and Geary meet Market. Its place comes from a 1906 photograph whose camera was solved from the map, taking the fountain as 24 ft (7.3 m) high; good to about 3 m. Its outline follows a photograph published in 1902. Moulded ornament and the stone posts are simplified."}

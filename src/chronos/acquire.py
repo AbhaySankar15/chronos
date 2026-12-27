@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-AGENT = "Mozilla/5.0 (chronos historical reconstruction)"
+AGENT = "historical-reconstruction-research/1.0"
 
 
 def load_catalog(path: Path | None = None) -> list[dict]:

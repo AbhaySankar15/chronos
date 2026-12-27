@@ -42,3 +42,9 @@ def test_tiles_cover_shape_exactly():
 def test_inside_out_wall_is_refused():
     with pytest.raises(ValueError):
         frame([0, 0, 0], [1, 0, 0], [0, 1, 0])
+
+
+def test_tube_may_bend_from_level_to_vertical():
+    s = Solid()
+    s.tube("iron", [(0, 0, 0), (1, 0, .3), (1.5, 0, 0), (1.5, 0, -1)], .05)
+    assert all(np.isfinite(v).all() for piece in s.data.values() for v in piece[0])

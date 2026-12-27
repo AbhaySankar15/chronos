@@ -467,6 +467,23 @@ evidence:
   - Names the stone of the Mutual Bank, Chronicle and Crocker buildings. Does not name the Call Building's.
   - Machine-read text, so spellings need checking against the page images.
   acquired: '2026-12-26'
+- id: directory-1905
+  kind: document
+  title: Crocker-Langley San Francisco directory for the year commencing May 1905
+  creator: H. S. Crocker Co.
+  date: '1905'
+  archive: Internet Archive; copy from San Francisco Public Library
+  archive_id: crockerlangleysa1905sanf
+  source_url: https://archive.org/details/crockerlangleysa1905sanf
+  download_url: https://archive.org/download/crockerlangleysa1905sanf/crockerlangleysa1905sanf_djvu.txt
+  file: documents/crocker_langley_1905_djvu.txt
+  rights: Published 1905; public domain in the United States by age
+  role: who traded at each address
+  notes:
+  - Machine-read text with many misread letters. Names were checked by eye across two or more entries where possible.
+  - About a year older than the film, so a tenant may have changed.
+  - The archive dates the item 1896, the start of the series; the volume is 1905.
+  acquired: '2026-12-26'
 - id: sf-dpr-3706001
   kind: document
   title: Historic survey record for 703 Market Street (Central Tower, formerly the Call Building)
@@ -482,3 +499,318 @@ evidence:
   notes:
   - A later description, not a 1906 source.
   acquired: '2026-12-26'
+- id: loc-96510162
+  kind: photograph
+  title: Newspaper Row, San Francisco
+  creator: not recorded in the catalogue data used
+  date: '1902'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: ppmsca.55646
+  source_url: https://www.loc.gov/item/96510162/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/ppmsca/55600/55646u.tif
+  file: photos/loc_master/55646u.tif
+  rights: No known restrictions on publication
+  role: facade measurement
+  notes:
+  - Clearest view found of the Hearst Building and of the Kearny Street side of the Chronicle, both before 1906.
+  - The Mutual Savings Bank is not yet built and the Chronicle has not yet been extended along Kearny Street.
+  acquired: '2026-12-26'
+  resolution: 4283x3128
+- id: loc-2002698585
+  kind: photograph
+  title: Market (left) and Post Streets, looking west
+  creator: H. C. White Co.
+  date: '1905'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: stereo.1s10711
+  source_url: https://www.loc.gov/item/2002698585/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/stereo/1s10000/1s10700/1s10711u.tif
+  file: photos/loc_master/1s10711u.tif
+  rights: No known restrictions on publication
+  role: facade detail
+  notes:
+  - One half of a stereoscopic pair is used. Shows the Crocker Building, the small shops, the Chronicle's east wall and the Mutual roof.
+  - The Chronicle still has its clock tower, which burned in November 1905.
+  acquired: '2026-12-26'
+  resolution: 6005x3222
+- id: cph-3c01015
+  kind: photograph
+  title: Removing debris at Third, Kearney and Market Sts.
+  creator: Detroit Publishing Co.
+  date: '1906'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: cph.3c01015
+  source_url: https://www.loc.gov/item/90709518/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/cph/3c00000/3c01000/3c01000/3c01015u.tif
+  file: photos/loc_master/3c01015u.tif
+  rights: No known restrictions on publication
+  role: facade detail
+  notes:
+  - Taken after the fire. Used for walls and openings that survived, never for condition.
+  acquired: '2026-12-26'
+  resolution: 4096x3280
+- id: cph-3c13414
+  kind: photograph
+  title: Market Street near Third Street
+  creator: not recorded in the catalogue data used
+  date: catalogued 1900; actually after 1906
+  archive: Library of Congress, Prints & Photographs
+  archive_id: cph.3c13414
+  source_url: https://www.loc.gov/item/95505563/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/cph/3c10000/3c13000/3c13400/3c13414u.tif
+  file: photos/loc_master/3c13414u.tif
+  rights: No known restrictions on publication
+  role: facade detail
+  notes:
+  - The catalogue date is wrong. The picture shows the finished tall extension of the Chronicle and overhead-wire streetcars, both later
+    than 1906.
+  - Used only for the stone front of the Mutual Savings Bank, which survived the fire.
+  acquired: '2026-12-26'
+  resolution: 4096x3278
+- id: loc-2025662831
+  kind: photograph
+  title: Looking down Kearney Street (postcard)
+  creator: not recorded in the catalogue data used
+  date: '1906'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: pcrd.1a01211
+  source_url: https://www.loc.gov/item/2025662831/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a01000/1a01200/1a01211u.tif
+  file: photos/loc_master/1a01211u.tif
+  rights: No known restrictions on publication
+  role: visual check only
+  notes:
+  - Taken after the fire. Printed from a half-tone, so too coarse to measure.
+  acquired: '2026-12-26'
+  resolution: 2214x3402
+- id: nrhp-13001107
+  kind: document
+  title: 'National Register of Historic Places nomination: Mutual Savings Bank Building'
+  creator: National Park Service nomination form
+  date: '2013'
+  archive: National Park Service
+  archive_id: '13001107'
+  source_url: https://npgallery.nps.gov/GetAsset/06c1a0eb-bd0c-4674-a92a-b16c469af21e
+  download_url: https://npgallery.nps.gov/GetAsset/06c1a0eb-bd0c-4674-a92a-b16c469af21e
+  file: documents/nrhp_13001107.pdf
+  rights: Public record; not redistributed here
+  role: building description
+  notes:
+  - A later description, not a 1906 source. Names materials and says which parts were added later.
+  acquired: '2026-12-26'
+- id: hecht-562
+  kind: photograph
+  title: South side of Market St. between 3rd and 4th (no. 562)
+  creator: T. E. Hecht
+  date: 1905-03-23, written on the negative
+  archive: San Francisco History Center, San Francisco Public Library
+  archive_id: not known; "562" is on the negative
+  source_url: https://sfpl.org/locations/main-library/historical-photographs
+  file: photos/user/hecht_562_market_3rd_4th_1905.png
+  rights: Old enough to be out of copyright in the United States if published then; the library asks for permission to reuse its scans. Kept locally and not redistributed
+  role: fronts between Third and Fourth, traffic and dress
+  notes:
+  - Supplied by the project owner as a 1024 x 752 picture; no larger copy has been found on an open site.
+  - Looks west along the south side from an upper window on the north side.
+  - Shop fronts and signs agree lot by lot with the 1905 insurance map and the 1905 telephone directory.
+  acquired: '2026-12-27'
+  resolution: 1024x752
+- id: souvenir-1902
+  kind: book
+  title: 'Souvenir of San Francisco: photo-gravures'
+  creator: The Albertype Co.
+  date: '1902'
+  archive: Internet Archive; copy from the University of California
+  archive_id: souvenirofsanfra00albe
+  source_url: https://archive.org/details/souvenirofsanfra00albe
+  download_url: https://archive.org/download/souvenirofsanfra00albe/souvenirofsanfra00albe_jp2.zip
+  file: books/souvenirofsanfra00albe_jp2.zip
+  rights: Not in copyright (published 1902)
+  role: facade measurement
+  notes:
+  - 'Page image 25: Palace Hotel and Lotta''s Fountain from the north-west. Page image 31: Call, Hearst and Chronicle. Page image 9: the Emporium.'
+  - The building beside the Palace in page image 25 stood where the Monadnock was later built.
+  - Photographs may be some years older than the book.
+  acquired: '2026-12-27'
+- id: ruins-1906
+  kind: book
+  title: 'San Francisco in ruins: a pictorial history of eight score photo-views'
+  creator: A. M. Allison (compiler); photographers not named per picture
+  date: '1906'
+  archive: Internet Archive; copy from the University of California
+  archive_id: sanfranciscoinru00giverich
+  source_url: https://archive.org/details/sanfranciscoinru00giverich
+  download_url: https://archive.org/download/sanfranciscoinru00giverich/sanfranciscoinru00giverich_jp2.zip
+  file: books/sanfranciscoinru00giverich_jp2.zip
+  rights: Not in copyright (published 1906)
+  role: facade measurement
+  notes:
+  - Page images 47 and 51 show Market Street on 18 April 1906 before these fronts burned.
+  - 'Page images 54 and 55 show the Palace Hotel, and 54 the Monadnock, after the fire: walls and openings only, since bay windows and roofs had gone.'
+  - Printed as half-tones, so fine detail is lost.
+  acquired: '2026-12-27'
+- id: usgs-324
+  kind: document
+  title: The San Francisco earthquake and fire of April 18, 1906, and their effects on structures and structural materials (USGS Bulletin 324)
+  creator: G. K. Gilbert, R. L. Humphrey, J. S. Sewell and F. Soule
+  date: '1907'
+  archive: Internet Archive
+  archive_id: sanfranciscoear00gilbgoog
+  source_url: https://archive.org/details/sanfranciscoear00gilbgoog
+  download_url: https://archive.org/download/sanfranciscoear00gilbgoog/sanfranciscoear00gilbgoog_djvu.txt
+  file: documents/usgs_bulletin_324_djvu.txt
+  rights: United States government publication, 1907; public domain
+  role: materials and state of buildings
+  notes:
+  - Engineers who inspected the ruins describe the Call, Chronicle, Kamm, Monadnock, Palace and Crocker buildings.
+  - Machine-read text with many misread letters; the statements used were read in context.
+  acquired: '2026-12-27'
+- id: telephone-1905
+  kind: document
+  title: San Francisco telephone directory, 1905
+  creator: Pacific States Telephone and Telegraph Co.
+  date: '1905'
+  archive: Internet Archive; copy from San Francisco Public Library
+  archive_id: sanfranciscotele1905paci_1
+  source_url: https://archive.org/details/sanfranciscotele1905paci_1
+  download_url: https://archive.org/download/sanfranciscotele1905paci_1/sanfranciscotele1905paci_1_djvu.txt
+  file: documents/telephone_directory_1905_djvu.txt
+  rights: Published 1905; public domain in the United States by age
+  role: who traded at each address
+  notes:
+  - 269 entries found at 104 addresses from 601 to 846 Market St.
+  - Machine-read text. Independent of the Crocker-Langley directory, since it was compiled by the telephone company.
+  acquired: '2026-12-27'
+- id: phelan-1890
+  kind: photograph
+  title: The original Phelan Building in 1890
+  creator: not recorded in the data used; the print carries the name of T. E. Hecht
+  date: '1890'
+  archive: Wikimedia Commons
+  archive_id: The_original_Phelan_Building_in_1890.jpg
+  source_url: https://commons.wikimedia.org/wiki/File:The_original_Phelan_Building_in_1890.jpg
+  download_url: https://upload.wikimedia.org/wikipedia/commons/0/0d/The_original_Phelan_Building_in_1890.jpg
+  file: photos/commons/phelan_1890.jpg
+  rights: Public domain (published before 1931)
+  role: facade measurement
+  notes:
+  - Small copy (522 x 400), but every floor of the corner tower and both long fronts can be read.
+  - Taken sixteen years before the earthquake. The building still stood in April 1906, but signs and awnings may have changed.
+  acquired: '2026-12-27'
+  resolution: 522x400
+- id: nara-522933
+  kind: photograph
+  title: San Francisco Earthquake of 1906, Looking down Market Street from Third Street showing the approach of the fire
+  creator: not recorded in the data used
+  date: April 1906
+  archive: U.S. National Archives, through Wikimedia Commons
+  archive_id: '522933'
+  source_url: https://catalog.archives.gov/id/522933
+  download_url: https://upload.wikimedia.org/wikipedia/commons/f/fc/San_Francisco_Earthquake_of_1906%2C_Looking_down_Market_Street_from_Third_Street_showing_the_approach_of_the_fire_-_NARA_-_522933.tif
+  file: photos/nara/522933.tif
+  rights: Public domain (United States government archive)
+  role: facade measurement
+  notes:
+  - Clearest view found of the Monadnock's front and signs, and of Lotta's Fountain.
+  - The Palace Hotel has already burned out in this picture, so it was taken after the fire reached it, whatever the title says.
+  acquired: '2026-12-27'
+  resolution: 2000x1492
+- id: nara-522951
+  kind: photograph
+  title: 'San Francisco Earthquake of 1906, Market Street between Third and Fourth Streets'
+  creator: not recorded in the data used
+  date: April 1906
+  archive: U.S. National Archives, through Wikimedia Commons
+  archive_id: '522951'
+  source_url: https://catalog.archives.gov/id/522951
+  download_url: https://upload.wikimedia.org/wikipedia/commons/7/72/San_Francisco_Earthquake_of_1906%2C_Market_Street_between_Third_and_Fourth_Streets_-_NARA_-_522951.tif
+  file: photos/nara/522951.tif
+  rights: Public domain (United States government archive)
+  role: position check
+  notes:
+  - Taken on the south side of Market during the fire of 18 April 1906, looking east towards the Call Building.
+  - Its camera was solved from the 1905 map. No measurement in the model comes from it, so it is an independent check of where the lots stand.
+  acquired: '2026-12-27'
+  resolution: 1501x2000
+- id: nara-522957
+  kind: photograph
+  title: 'San Francisco Earthquake of 1906, Third and Market Streets. (Pictured) 1. Call Building 2. Examiner Building 3. ...'
+  creator: not recorded in the data used
+  date: April 1906
+  archive: U.S. National Archives, through Wikimedia Commons
+  archive_id: '522957'
+  source_url: https://catalog.archives.gov/id/522957
+  download_url: https://upload.wikimedia.org/wikipedia/commons/d/db/San_Francisco_Earthquake_of_1906%2C_Third_and_Market_Streets._%28Pictured-%29_1._Call_Building_2._Examiner_Building_3...._-_NARA_-_522957.tif
+  file: photos/nara/522957.tif
+  rights: Public domain (United States government archive)
+  role: context
+  notes:
+  - Taken after the fire. Shows the Call Building, the Hearst (Examiner) Building and the Mutual Savings Bank from the west.
+  - Looked at only; nothing is measured from it.
+  acquired: '2026-12-27'
+  resolution: 2000x1427
+- id: heininger-1888
+  kind: book
+  title: 'Historical Souvenir of San Francisco, Cal.'
+  creator: C. P. Heininger
+  date: '1888'
+  archive: Internet Archive; copy from the University of California
+  archive_id: historicalsouven00heinrich
+  source_url: https://archive.org/details/historicalsouven00heinrich
+  download_url: https://archive.org/download/historicalsouven00heinrich/historicalsouven00heinrich_jp2.zip
+  file: books/historicalsouven00heinrich_jp2.zip
+  rights: Not in copyright (published 1888)
+  role: facade detail
+  notes:
+  - 'Page image 12: the Palace Hotel. Page image 13: Market Street east from Third. Page image 14: Kearny Street from Market.'
+  - These are engravings made from photographs, so small details may be the engraver's.
+  - Eighteen years older than the scene. Used only to support the shape of the Palace roofs, and for the look of the traffic.
+  acquired: '2026-12-27'
+- id: strike-1902
+  kind: book
+  title: 'The Only Official Souvenir History of the Street Railway Employees Strike of San Francisco, April 19 to 26, 1902'
+  creator: H. C. Quick
+  date: '1902'
+  archive: Internet Archive; copy from the San Francisco Public Library
+  archive_id: onlyofficialsouv00quic
+  source_url: https://archive.org/details/onlyofficialsouv00quic
+  download_url: https://archive.org/download/onlyofficialsouv00quic/onlyofficialsouv00quic_jp2.zip
+  file: books/onlyofficialsouv00quic_jp2.zip
+  rights: Not in copyright (published 1902)
+  role: clothing and shop addresses
+  notes:
+  - 'Page image 51 and 71: the cap and coat of the street railwaymen, and a cable car carrying mail.'
+  - 'Page image 14: S. N. Wood & Co. at 718 Market. Page image 92: Eugene Korn, Knox agency, at 726 Market. Both had moved by the 1905 directory.'
+  acquired: '2026-12-27'
+- id: film-loc-00694419
+  kind: film
+  title: TR in San Francisco
+  creator: not recorded; the title card says producer unknown
+  date: '1903'
+  archive: Library of Congress, through the Internet Archive
+  archive_id: loc-film-00694419-tr-in-san-francisco-1903
+  source_url: https://www.loc.gov/item/00694419/
+  download_url: https://archive.org/download/loc-film-00694419-tr-in-san-francisco-1903/01877808.mp4
+  file: film/loc_00694419_tr_in_san_francisco_1903.mp4
+  rights: The title card says no copyright registration; published 1903
+  role: clothing
+  optional: true
+  notes:
+  - Not Market Street. Used only for how San Francisco policemen and crowds were dressed.
+  acquired: '2026-12-27'
+  resolution: 1440x1080
+- id: sfmta-rainbow
+  kind: article
+  title: The Lost Rainbow of Cable Cars on Market Street
+  creator: Jeremy Menzies, San Francisco Municipal Transportation Agency
+  date: '2016-10-13'
+  archive: SFMTA, History in Motion
+  source_url: https://www.sfmta.com/blog/lost-rainbow-cable-cars-market-street
+  file: documents/sfmta_lost_rainbow_2016.html
+  rights: Copyright SFMTA; read for facts, not redistributed
+  role: colours of the cable cars
+  notes:
+  - A modern account that credits the transit historian Emiliano Echeverria. Haight Street cars bright red, Hayes dark green, Valencia sky blue.
+  - Its pictures were coloured by computer for the article, so they are not evidence and were not used.
+  - Another account adds Castro Street white. The two agree on the other three, but may share one origin.
+  acquired: '2026-12-27'
