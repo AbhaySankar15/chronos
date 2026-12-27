@@ -2,8 +2,9 @@
 // usage: node scripts/scene/browser.mjs shots VIEW[+evidence] ...   saves build/renders/web_VIEW.png
 //        node scripts/scene/browser.mjs eval QUERY SCRIPT              runs a script in the page and prints what it returns
 //        node scripts/scene/browser.mjs walk                          walks about, checks collisions and speed
+//        node scripts/scene/browser.mjs video FIRST-LAST              draws frames of the ten-second film into build/video/ (then run video_labels.py)
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +29,14 @@ const shot = async f => { const r = await send('Page.captureScreenshot', { forma
 let failed = false;
 try {
   await send('Runtime.enable'); await send('Page.enable');
-  if (what === 'eval') { console.log(await open(names[0])); await sleep(500); console.log(JSON.stringify(await run(names[1]), null, 1)); } else if (what === 'shots') {
+  if (what === 'eval') { console.log(await open(names[0])); await sleep(500); console.log(JSON.stringify(await run(names[1]), null, 1)); } else if (what === 'video') {
+    await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+    if (await open('?shot') !== '1') throw new Error('the walk-through did not load');
+    await run(readFileSync(join(root, 'scripts/scene/video_page.js'), 'utf8') + ';0');
+    const [a, b] = (names[0] || '0-299').split('-').map(Number), out = join(root, 'build/video'), t = Date.now(); mkdirSync(out, { recursive: true });
+    for (let f = a; f <= (b ?? a); f++) writeFileSync(join(out, `${String(f).padStart(4, '0')}.jpg`), Buffer.from(await run(`film.frame(${f})`), 'base64'));
+    writeFileSync(join(out, `points_${a}.json`), JSON.stringify(await run('film.points'))); console.log(`frames ${a} to ${b ?? a} in ${((Date.now() - t) / 1000).toFixed(0)} s`);
+  } else if (what === 'shots') {
     for (const n of names) {
       const [v, ...o] = n.split('+'), size = v === 'portrait' ? [900, 1500] : v === 'west_side' ? [1100, 1450] : /^(loc|pre|north)/.test(v) ? [1440, 1080] : [1600, 1000];
       await send('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: false });

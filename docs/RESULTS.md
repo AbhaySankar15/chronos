@@ -316,3 +316,10 @@ No figure is a real person. Bodies come from MakeHuman's public-domain model; th
 - In five simulated minutes nobody walked through a wall, was run over or saw vehicles collide (84,600 looks).
 - The slowest typical frame took 31.6 ms against a limit of 33, so there is little to spare. Two earlier runs took 40 and 74 ms while the computer was busy indexing files. The viewer lowers its sharpness by itself when it falls behind.
 - The scene has 1.85 million triangles, plus the figures. 0.34% of sight lines meet a surface from behind, all in thin parts.
+
+## Getting ready to publish
+
+- **The README's build commands did not work from a clean copy.** The scene build stopped unless the solved cameras of both film scans were present, and packaging needed the library's photograph. It now builds without them and says which comparison pictures it left out. A clean copy took 85 seconds, and two test views from it match the original pixel for pixel.
+- **The download was unpacked elsewhere and compared with the build.** Every file is identical except the list of comparison pictures, which leaves out the Hecht photograph. It opened with the Python that comes with macOS and contacted no other site.
+- **Speed is on the limit.** Two runs of the browser check took 35.1 and 33.1 ms a frame at the slowest spot, just over the limit of 33. Measured in turn, this version and the previous commit gave the same times (27 to 36 ms at the slowest spots), so the cause was the computer's other work. Expect 28 to 32 frames a second there.
+- **Not tested:** Windows, Linux, browsers other than Chrome, and slower computers.

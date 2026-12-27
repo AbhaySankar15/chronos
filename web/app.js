@@ -254,7 +254,7 @@ function wire() {
     if (k.metaKey || k.ctrlKey || k.altKey) return;
     if (k.code === 'KeyE' && !k.repeat && mode !== 'intro') { inspect = !inspect; shared.uEvidence.value = inspect ? .82 : 0; $('evidence').hidden = !inspect; }
     else if (k.code === 'KeyP' && !k.repeat && mode !== 'intro') crowd.on = wanted = !crowd.on;
-    else if (k.code === 'KeyC' && !k.repeat && mode !== 'intro') { if (mode === 'compare') { setMode('walk'); lock(); } else setMode('compare'); }
+    else if (k.code === 'KeyC' && !k.repeat && mode !== 'intro' && views.compare.length) { if (mode === 'compare') { setMode('walk'); lock(); } else setMode('compare'); }
     else if (mode === 'compare' && /Arrow(Left|Right)/.test(k.code) && k.target !== $('mix')) { viewIndex = (viewIndex + (k.code === 'ArrowRight' ? 1 : views.compare.length - 1)) % views.compare.length; stand(views.compare[viewIndex]); }
     else if (mode === 'compare' && k.code === 'Escape') setMode('walk');
     else if (mode === 'walk') { keys.add(k.code); if (/Arrow|Space/.test(k.code)) k.preventDefault(); }
@@ -274,5 +274,5 @@ function fromQuery() {
   if (query.has('bare')) crowd.on = false;
   if (query.has('evidence')) shared.uEvidence.value = .82;
 }
-window.chronos = { pos, look, keys, stats, groundAt, pushOut, renderer, camera, setMode, get mode() { return mode; }, get walk() { return walk; }, get crowd() { return crowd; }, explain, step, scene };
+window.chronos = { THREE, world, eye, moveShadow, pos, look, keys, stats, groundAt, pushOut, renderer, camera, setMode, get mode() { return mode; }, get walk() { return walk; }, get crowd() { return crowd; }, explain, step, scene };
 start().then(() => { document.body.dataset.ready = '1'; }).catch(err => { $('go').textContent = 'Could not load'; console.error(err); $('go').insertAdjacentHTML('afterend', '<p class="dim" id="err"></p>'); $('err').textContent = err.message; document.body.dataset.ready = 'error'; });

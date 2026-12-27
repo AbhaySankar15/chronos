@@ -57,6 +57,9 @@ def main() -> None:
     allc = {c["name"]: c for c in cams["photos"] + cams["film"] + cams["extra"]}
     views = []
     for v in VIEWS:
+        if v not in allc or not (ROOT / allc[v]["image"]).exists():        # needs `chronos acquire`, `frames` and `sfm`, or a picture that is not public
+            print("left out of the comparison, no picture here:", v)
+            continue
         c = dict(allc[v])
         im = cv2.imread(str(ROOT / c["image"]), 0)
         k = min(1, 1800 / max(im.shape))

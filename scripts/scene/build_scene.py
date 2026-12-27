@@ -38,6 +38,9 @@ def photo_cameras(spec: dict) -> photo.Solution:
 def film_cameras(scan: str, gz) -> list[dict]:
     """Cameras of one film scan in world axes: x along the street, y to the left, z up."""
     run = ROOT / {"loc": "runs/sfm/dense", "prelinger": "runs/sfm/dense_prelinger"}[scan]
+    if not (run / "sparse").exists():
+        print(f"no solved cameras for the {scan} film scan, so its frames are left out of the comparison (key C)")
+        return []
     rec, site = load_run(run), load_site(ROOT / "data/measurements/site.yaml")
     cal = calibrate(rec, site)
     ims = {i.name: i for i in rec.images.values()}

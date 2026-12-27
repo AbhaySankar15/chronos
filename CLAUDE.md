@@ -18,10 +18,12 @@ Mission: reconstruct lost historical places from surviving evidence, and always 
     .venv/bin/chronos frames      # unique film frames
     .venv/bin/chronos sfm         # cameras and points, about 3 min on an M3
     .venv/bin/chronos model       # calibrate, validate, export, viewer
-    .venv/bin/chronos scene       # build the walk-through, under a minute
+    .venv/bin/chronos scene       # build the walk-through, about two minutes; works without the raw data
     .venv/bin/chronos walk        # open it in a browser
     node scripts/scene/browser.mjs walk              # collision, key and speed checks in a private Chrome
     node scripts/scene/browser.mjs shots eye_corner  # picture of a view, in build/renders/
+    .venv/bin/chronos bundle      # the zip for a GitHub release, in build/release/
+    node scripts/scene/browser.mjs video 0-299 && .venv/bin/python scripts/scene/video_labels.py   # the ten-second film; split the range over three processes to save time
     .venv/bin/python scripts/scene/film_fronts.py    # fronts against unused film frames (render them first, see the file)
     .venv/bin/python -m pytest && .venv/bin/python -m ruff check src scripts tests
 
@@ -32,6 +34,7 @@ Mission: reconstruct lost historical places from surviving evidence, and always 
 - `src/chronos/photo.py` (measure a building from photographs), `solid.py` (build geometry), `walk.py` (local server); `scripts/scene/` (generators, light, checks); `web/` (viewer)
 - `data/measurements/facades/call.yaml` (Call Building), `fronts.yaml` (the other 35), `street.yaml`: measurements, each part with its evidence level
 - `scripts/scene/`: `fronts.py` and `specials.py` (facade kit), `extras.py` (filler, distance, vehicles), `people.py` and `horses.py` (figures; writes `people.bin`), `photo_lots.py` (camera and fronts from a photograph and the lot widths), `film_fronts.py` (are the fronts in the right place?), `photo_1902.py` (camera of the 1902 photograph)
+- `bundle.py` packs the download and leaves out pictures that may not be shared (`PRIVATE`); `video_page.js` and `video_labels.py` make the film, with label colours taken from the evidence levels
 - `data/measurements/site.yaml`: all facts about this site and its two film scans
 - `data/catalog/`, `data/measurements/`: tracked. `data/raw/`, `data/processed/`, `runs/`: ignored by git
 - Coordinates: station = metres along Market from the Hearst corner towards the Ferry Building; offset = metres behind the building line
@@ -57,6 +60,7 @@ Mission: reconstruct lost historical places from surviving evidence, and always 
 - `web/crowd.js` moves people and vehicles; `P` hides them. `node scripts/scene/browser.mjs eval QUERY SCRIPT` runs a script in the page (see `window.chronos`).
 - **`quad_facing` turns a surface towards the point you give it.** Give a point outside the building, or roofs come out inside out.
 - **The Hecht photograph (`hecht-562`) must not go into `results/`**: the library asks for permission.
+- **Test a clean copy before publishing.** The build once needed solved cameras and the library photograph, which GitHub does not have.
 - Frame times vary with whatever else the Mac is doing. Compare with and without a change in the same minute.
 - Add `&bare` to a `?shot` address to hide the invented people and vehicles, `&hide=ID` to hide a building.
 - In `fronts.yaml`, use `of:` rather than `on:` (YAML reads `on` as true).

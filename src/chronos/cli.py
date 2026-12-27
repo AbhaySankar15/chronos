@@ -1,4 +1,4 @@
-"""chronos acquire | frames | sfm | model | scene | walk"""
+"""chronos acquire | frames | sfm | model | scene | walk | bundle"""
 from __future__ import annotations
 
 import argparse
@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     m = sub.add_parser("model", help="calibrate, validate, and build model, figures and viewer")
     m.add_argument("--run", default="dense")
     sub.add_parser("scene", help="build the walkable scene from measurements (about a minute)")
+    sub.add_parser("bundle", help="pack the built scene into one zip for other people")
     w = sub.add_parser("walk", help="open the walkable scene in a browser")
     w.add_argument("--port", type=int, default=8906)
     w.add_argument("--no-browser", action="store_true")
@@ -65,7 +66,9 @@ def main(argv: list[str] | None = None) -> int:
         from chronos.walk import serve
         return serve(ROOT, x.port, not x.no_browser)
     # steps in one group do not depend on each other and run together
-    if x.cmd == "scene":
+    if x.cmd == "bundle":
+        groups = ([["scene/bundle.py"]],)
+    elif x.cmd == "scene":
         groups = ([["scene/textures.py"], ["scene/people.py"], ["scene/build_scene.py"]], [["scene/sky.py"]],
                   [["scene/bake.py"]], [["scene/package.py"]])
     else:
