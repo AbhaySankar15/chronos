@@ -1,0 +1,17 @@
+# Facts about the site from outside the film. Stations are metres from the Hearst Building's Market St. corner
+# towards the Ferry Building; offsets are metres behind the building line.
+site: Market Street at Third, San Francisco
+street_width_m: {value: 37.0, sigma: 0.6, source: "Sanborn 1905 prints 120 ft (36.6 m); surviving lots give 37.0-37.8 m"}
+# Walls facing the camera, on lots that survive from 1906. These set the focal length and position.
+walls:
+  - {name: hearst_chamfer, side: right, corner_m: 0.0, slope: -0.636, off_min: 1, off_max: 19, source: osm-market-2026}
+  - {name: chronicle_kearny_face, side: left, corner_m: 45.9, slope: -1.24, off_min: 1, off_max: 8.6, source: osm-market-2026}
+# Never used in a fit.
+held_out:
+  crocker_wall_station_m: {sanborn_1905: [129.0, 131.0], modern_lot_line: [110.4, 114.8]}
+# Two scans of one negative. Frame numbers are source frames in each file. The Prelinger picture is 1.200 times
+# larger (measured by matching features), so its assumed focal length is larger by the same factor.
+# picture_top: first row that is picture and not film edge.
+scans:
+  loc: {evidence: film-loc-00694408, video: film/loc_00015143.mp4, extract: [4320, 6480], solve: [4500, 5950], focal_px: 3130, size: 1.0, picture_top: 4}
+  prelinger: {evidence: film-prelinger-4k, video: film/prelinger_2k_cropped.mov, extract: [5920, 7390], solve: [5930, 7380], focal_px: 3756, size: 1.2, picture_top: 95}

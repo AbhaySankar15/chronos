@@ -1,0 +1,105 @@
+{
+ "run": "runs/sfm/dense",
+ "images_registered": 196,
+ "points_total": 14938,
+ "points_kept": 11882,
+ "mean_reproj_px": 1.021,
+ "focal_used_px": 3130.0,
+ "path": {
+  "length_m": 193.9,
+  "from_station_m": -233.5,
+  "to_station_m": -39.7,
+  "monotonic": true,
+  "lateral_rms_m": 0.055
+ },
+ "camera_right_of_centre_m": 2.0,
+ "focal_from_walls_px": [
+  3195,
+  120
+ ],
+ "walls_fitted": [
+  {
+   "name": "hearst_chamfer",
+   "points": 289,
+   "corner_station_m": 0.0,
+   "plan_slope_mapped": -0.636,
+   "plan_slope_recovered": -0.2
+  },
+  {
+   "name": "chronicle_kearny_face",
+   "points": 411,
+   "corner_station_m": 45.9,
+   "plan_slope_mapped": -1.24,
+   "plan_slope_recovered": -0.92
+  }
+ ],
+ "heldout_crocker_station_m": {
+  "predicted": 129.3,
+  "sanborn_1905": [
+   129.0,
+   131.0
+  ],
+  "modern_lot_line": [
+   110.4,
+   114.8
+  ]
+ },
+ "heldout_focal_from_ferry_tower_px": [
+  3043,
+  134
+ ],
+ "same_if_street_assumed_level_px": 2620,
+ "street_grade": 0.00645,
+ "camera_height_m": 2.09,
+ "heldout_heights": [
+  {
+   "building": "Hearst Building",
+   "station_m": 0.0,
+   "measured_ft": 112.2,
+   "sigma_ft": 4.0,
+   "sanborn_ft": 108.0,
+   "error_pct": 3.9,
+   "note": "roof edge at the Market St. corner; sharp"
+  },
+  {
+   "building": "Chronicle Building",
+   "station_m": 45.9,
+   "measured_ft": 124.8,
+   "sigma_ft": 5.9,
+   "sanborn_ft": 131.0,
+   "error_pct": -4.8,
+   "note": "roof at the Market/Kearny corner; blurred and partly hidden"
+  },
+  {
+   "building": "Crocker Building (eaves)",
+   "station_m": 130.0,
+   "measured_ft": 149.1,
+   "sigma_ft": 5.9,
+   "sanborn_ft": 150.0,
+   "error_pct": -0.6,
+   "note": "top of wall below the French roof"
+  },
+  {
+   "building": "Crocker Building (roof top)",
+   "station_m": 130.0,
+   "measured_ft": 153.7,
+   "sigma_ft": 6.8,
+   "sanborn_ft": 150.0,
+   "error_pct": 2.5,
+   "note": "highest visible roof; blurred"
+  },
+  {
+   "building": "Palace Hotel",
+   "station_m": 82.4,
+   "measured_ft": 114.8,
+   "sigma_ft": 5.2,
+   "sanborn_ft": 120.0,
+   "error_pct": -4.3,
+   "note": "cornice above a bay on the Market St. front"
+  }
+ ],
+ "vanishing_point_jitter_px": [
+  5.36,
+  5.34
+ ]
+}

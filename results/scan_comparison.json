@@ -1,0 +1,114 @@
+{
+ "loc": {
+  "run": "runs/sfm/dense",
+  "registered": 196,
+  "points": 14938,
+  "reproj_px": 1.021,
+  "reproj_px_at_first_scan_size": 1.021,
+  "track": 16.9,
+  "facing_travel": 0.999,
+  "focal_px_at_first_scan_size": [
+   3195,
+   120
+  ],
+  "camera_right_of_centre_m": 2.0,
+  "path_m": 193.9,
+  "crocker_station_m": 129.3,
+  "wall_slopes": {
+   "hearst_chamfer": -0.2,
+   "chronicle_kearny_face": -0.92
+  },
+  "skyline_heights_ft": {
+   "chronicle": [
+    135.9,
+    7.3,
+    "upper limit"
+   ],
+   "crocker": [
+    155.1,
+    11.7,
+    "height"
+   ],
+   "palace": [
+    130.3,
+    12.4,
+    "height"
+   ]
+  },
+  "palace_overhang": {
+   "building": "Palace Hotel",
+   "status": "explanation found after seeing the misfit; not a passed prediction",
+   "frames": 183,
+   "far_edge_on_map_m": 159.5,
+   "far_edge_on_film_m": 189.2,
+   "implied_overhang_m_p10_p50_p90": [
+    1.22,
+    1.55,
+    1.7
+   ],
+   "height_before_ft": 132.5,
+   "height_after_ft": 120.4,
+   "height_after_sd_ft": 8.7,
+   "printed_ft": 120
+  }
+ },
+ "prelinger": {
+  "run": "runs/sfm/dense_prelinger",
+  "registered": 194,
+  "points": 17791,
+  "reproj_px": 1.032,
+  "reproj_px_at_first_scan_size": 0.86,
+  "track": 15.4,
+  "facing_travel": 0.999,
+  "focal_px_at_first_scan_size": [
+   3178,
+   117
+  ],
+  "camera_right_of_centre_m": 2.08,
+  "path_m": 194.0,
+  "crocker_station_m": 130.2,
+  "wall_slopes": {
+   "hearst_chamfer": -0.58,
+   "chronicle_kearny_face": -1.27
+  },
+  "skyline_heights_ft": {
+   "chronicle": [
+    144.5,
+    8.1,
+    "height"
+   ],
+   "crocker": [
+    155.5,
+    11.1,
+    "height"
+   ],
+   "palace": [
+    131.5,
+    8.6,
+    "height"
+   ]
+  },
+  "palace_overhang": {
+   "building": "Palace Hotel",
+   "status": "explanation found after seeing the misfit; not a passed prediction",
+   "frames": 167,
+   "far_edge_on_map_m": 159.5,
+   "far_edge_on_film_m": 197.8,
+   "implied_overhang_m_p10_p50_p90": [
+    1.53,
+    1.75,
+    2.94
+   ],
+   "height_before_ft": 132.9,
+   "height_after_ft": 119.7,
+   "height_after_sd_ft": 11.8,
+   "printed_ft": 120
+  }
+ },
+ "same_moment_station_difference_m": {
+  "mean": 1.06,
+  "sd": 0.2,
+  "largest": 1.47,
+  "frames": 195
+ }
+}

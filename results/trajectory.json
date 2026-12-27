@@ -1,0 +1,130 @@
+{
+ "path_m": 193.9,
+ "path_sigma_m": 7.3,
+ "path_if_tower_focal_used_m": 184.7,
+ "station_sigma_first_last_m": [
+  9.6,
+  2.4
+ ],
+ "duration_s_as_transferred": 60.2,
+ "speed_m_s_as_transferred": {
+  "mean": 3.22,
+  "min": 2.1,
+  "max": 4.19
+ },
+ "heading_deg_mean_sd": [
+  -0.89,
+  0.13
+ ],
+ "pitch_deg_mean_sd": [
+  -1.88,
+  0.14
+ ],
+ "agreement_between_runs": [
+  {
+   "run": "clahe_f3130_5098_5290",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.31,
+   "sideways_rms_m": 0.01
+  },
+  {
+   "run": "global_f3130",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.1,
+   "sideways_rms_m": 0.01
+  },
+  {
+   "run": "global_f3200",
+   "focal_px": 3200,
+   "frames_compared": 17,
+   "along_rms_m": 0.09,
+   "sideways_rms_m": 0.011
+  },
+  {
+   "run": "global_f4600",
+   "focal_px": 4600,
+   "frames_compared": 17,
+   "along_rms_m": 0.23,
+   "sideways_rms_m": 0.013
+  },
+  {
+   "run": "ip_f3130_5098_5194",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.09,
+   "sideways_rms_m": 0.011
+  },
+  {
+   "run": "ip_f3130_5098_5290",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.12,
+   "sideways_rms_m": 0.011
+  },
+  {
+   "run": "ip_f3130_5302_5494",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.11,
+   "sideways_rms_m": 0.012
+  },
+  {
+   "run": "ip_f3200_5098_5290",
+   "focal_px": 3200,
+   "frames_compared": 17,
+   "along_rms_m": 0.17,
+   "sideways_rms_m": 0.011
+  },
+  {
+   "run": "ip_f4600_5098_5290",
+   "focal_px": 4600,
+   "frames_compared": 17,
+   "along_rms_m": 0.08,
+   "sideways_rms_m": 0.012
+  },
+  {
+   "run": "nomask_f3130_5098_5290",
+   "focal_px": 3130,
+   "frames_compared": 17,
+   "along_rms_m": 0.09,
+   "sideways_rms_m": 0.012
+  },
+  {
+   "run": "sw_f1700",
+   "focal_px": 1700,
+   "frames_compared": 17,
+   "along_rms_m": 0.27,
+   "sideways_rms_m": 0.015
+  },
+  {
+   "run": "sw_f2200",
+   "focal_px": 2200,
+   "frames_compared": 17,
+   "along_rms_m": 0.18,
+   "sideways_rms_m": 0.009
+  },
+  {
+   "run": "sw_f2700",
+   "focal_px": 2700,
+   "frames_compared": 17,
+   "along_rms_m": 0.22,
+   "sideways_rms_m": 0.009
+  },
+  {
+   "run": "sw_f3200",
+   "focal_px": 3200,
+   "frames_compared": 17,
+   "along_rms_m": 0.1,
+   "sideways_rms_m": 0.012
+  },
+  {
+   "run": "sw_f3800",
+   "focal_px": 3800,
+   "frames_compared": 17,
+   "along_rms_m": 0.12,
+   "sideways_rms_m": 0.012
+  }
+ ]
+}

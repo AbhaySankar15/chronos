@@ -1,0 +1,388 @@
+schema: 1
+inaccessible:
+- source: OpenSFHistory
+  url: https://www.opensfhistory.org/
+  result: HTTP 403 to scripted access; not bypassed
+- source: UC Berkeley Digital Collections
+  url: https://digicoll.lib.berkeley.edu/
+  result: HTTP 202 with empty body to scripted access; not bypassed
+evidence:
+- id: film-loc-00694408
+  kind: film
+  title: A trip down Market Street before the fire
+  creator: Miles Brothers
+  date: 1906-04-14 (LoC record; contemporaneous research by D. Kiehn cited there)
+  archive: Library of Congress
+  archive_id: 00694408; digital id ntscrm.00015143
+  source_url: https://www.loc.gov/item/00694408/
+  download_url: https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00015143/00015143.mp4
+  file: film/loc_00015143.mp4
+  rights: Public domain (LoC collection statement)
+  resolution: 1440x1080, 24 fps container, 16 unique frames/s
+  role: primary
+  period_match: days before the earthquake
+  notes:
+  - Every third frame is an exact duplicate (2:3 cadence measured at four points); duplicates are dropped, nothing
+    is interpolated.
+  - Audio track ignored.
+  - Crop of the original camera aperture is unknown.
+  acquired: '2026-12-26'
+- id: film-prelinger-4k
+  kind: film
+  title: A Trip Down Market Street Before the Fire (4K scan)
+  creator: Miles Brothers; scan by Internet Archive for Prelinger Archives
+  date: '1906'
+  archive: Internet Archive
+  archive_id: MarketStreet19064KScan20181016
+  source_url: https://archive.org/details/MarketStreet19064KScan20181016
+  download_url: https://archive.org/download/MarketStreet19064KScan20181016/MarketStreet_4K_to_2K_cropped_higher_contrast.mov
+  file: film/prelinger_2k_cropped.mov
+  rights: Reuse permitted by uploader with attribution to Prelinger Archives
+  resolution: 2048x1536 (2K derivative of a 5120x3840 scan)
+  role: alternate transfer
+  optional: true
+  period_match: same exposure as film-loc-00694408
+  notes:
+  - 'NOT independent evidence: another print of the same negative.'
+  - This derivative is cropped and contrast-raised; the full-width scan is a separate 91.7 GB file.
+  acquired: '2026-12-26'
+- id: sanborn1905-v2_p131-132
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 2, p. 131-132: Third to Second, Market to Howard'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213955~5501180
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213955~5501180
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213955~5501180/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v2_p131-132.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v2_p133-134
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 2, p. 133-134: Fourth to Third, Market to Howard'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213956~5501181
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213956~5501181
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213956~5501181/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v2_p133-134.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p7-8
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 7-8: Market/Geary/Kearny/Post gores'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213893~5501112
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213893~5501112
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213893~5501112/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p7-8.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p13-14
+  kind: map
+  title: Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 13-14
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213896~5501115
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213896~5501115
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213896~5501115/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p13-14.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p15-16
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 15-16: Montgomery to Battery'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213897~5501116
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213897~5501116
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213897~5501116/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p15-16.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p23-24
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 23-24: waterfront (not used)'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213901~5501120
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213901~5501120
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213901~5501120/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p23-24.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p25-26
+  kind: map
+  title: 'Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 25-26: Grant to Montgomery'
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213902~5501121
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213902~5501121
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213902~5501121/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p25-26.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: sanborn1905-v1_p35-36
+  kind: map
+  title: Sanborn-Perris insurance atlas of San Francisco, Vol. 1, p. 35-36
+  creator: Sanborn-Perris Map Company
+  date: surveyed 1899, pasted corrections to September 1905 (some notes say Dec. 1905)
+  archive: David Rumsey Map Collection; atlas owned by San Francisco Public Library
+  archive_id: RUMSEY~8~1~213907~5501126
+  source_url: https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~213907~5501126
+  download_url: https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~213907~5501126/full/6165,/0/default.jpg
+  file: maps/sanborn1905/v1_p35-36.jpg
+  rights: Map itself pre-1929; Cartography Associates claims copyright in the digital images. Check Rumsey terms
+    before redistributing images.
+  resolution: 6165 px wide (12330 available)
+  role: metric constraint
+  period_match: months before the earthquake
+  notes:
+  - 'Streets are drawn schematically wide: measure only within a block and use printed street widths.'
+  - Sheet edges are fire-damaged.
+  acquired: '2026-12-26'
+- id: loc-1s10709
+  kind: photograph
+  title: Market Street, San Francisco, before the earthquake of 1906
+  creator: W. S. Smith / Standard Scenic Co.
+  date: c1906
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '89716186'
+  source_url: https://www.loc.gov/item/89716186/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s10000/1s10700/1s10709v.jpg
+  file: photos/loc/1s10709.jpg
+  rights: Not individually verified; check the item page before publication
+  role: usable
+  notes:
+  - Stereo pair. Exposure date unknown; c1906 is the copyright date.
+  acquired: '2026-12-26'
+- id: loc-1s10708
+  kind: photograph
+  title: Market Street, San Francisco, Cal.
+  creator: C. H. Graves
+  date: c1900
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '96524343'
+  source_url: https://www.loc.gov/item/96524343/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s10000/1s10700/1s10708v.jpg
+  file: photos/loc/1s10708.jpg
+  rights: Not individually verified; check the item page before publication
+  role: usable
+  notes:
+  - Stereo pair; Call Building.
+  acquired: '2026-12-26'
+- id: loc-1s10716
+  kind: photograph
+  title: Market Street, San Francisco, Cal., U.S.A.
+  creator: B. L. Singley / Keystone View Co.
+  date: '1901'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2018645568'
+  source_url: https://www.loc.gov/item/2018645568/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s10000/1s10700/1s10716v.jpg
+  file: photos/loc/1s10716.jpg
+  rights: Not individually verified; check the item page before publication
+  role: usable
+  notes:
+  - Stereo pair; Call Building.
+  acquired: '2026-12-26'
+- id: loc-1s10717
+  kind: photograph
+  title: Market Street, San Francisco, Cal.
+  creator: C. H. Graves
+  date: c1899
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2002698587'
+  source_url: https://www.loc.gov/item/2002698587/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s10000/1s10700/1s10717v.jpg
+  file: photos/loc/1s10717.jpg
+  rights: Not individually verified; check the item page before publication
+  role: usable
+  notes:
+  - Stereo view no. 3730.
+  acquired: '2026-12-26'
+- id: loc-1s10732
+  kind: photograph
+  title: Market Street, San Francisco, Cal.
+  creator: C. H. Graves
+  date: c1899
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '89716185'
+  source_url: https://www.loc.gov/item/89716185/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/stereo/1s10000/1s10000/1s10700/1s10732v.jpg
+  file: photos/loc/1s10732.jpg
+  rights: Not individually verified; check the item page before publication
+  role: duplicate
+  notes:
+  - 'Also view no. 3730: NOT independent of 1s10717.'
+  acquired: '2026-12-26'
+- id: loc-39502
+  kind: photograph
+  title: Market Street, San Francisco
+  creator: Detroit Photographic Co.
+  date: '1900'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2015647623'
+  source_url: https://www.loc.gov/item/2015647623/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/ppmsca/39500/39502v.jpg
+  file: photos/loc/39502.jpg
+  rights: Not individually verified; check the item page before publication
+  role: geometry only
+  notes:
+  - 'Photochrom: colour was added by hand, so it is not evidence of colour.'
+  acquired: '2026-12-26'
+- id: loc-55310
+  kind: photograph
+  title: Palace Hotel and Market Street, San Francisco
+  creator: Detroit Photographic Co.
+  date: '1900'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2018645152'
+  source_url: https://www.loc.gov/item/2018645152/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/ppmsca/55300/55310v.jpg
+  file: photos/loc/55310.jpg
+  rights: Not individually verified; check the item page before publication
+  role: geometry only
+  notes:
+  - 'Photochrom: colour is not evidence.'
+  acquired: '2026-12-26'
+- id: loc-39911
+  kind: photograph
+  title: Market St.
+  creator: Taber
+  date: 1885-1900
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2015651519'
+  source_url: https://www.loc.gov/item/2015651519/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/ppmsca/39900/39911v.jpg
+  file: photos/loc/39911.jpg
+  rights: Not individually verified; check the item page before publication
+  role: context
+  notes:
+  - Catalogued as 1885-1900, so too early to show 1906 appearance.
+  acquired: '2026-12-26'
+- id: loc-3b17741
+  kind: photograph
+  title: Market Street, San Francisco, Cal.
+  creator: null
+  date: c1899
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2003653960'
+  source_url: https://www.loc.gov/item/2003653960/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/cph/3b10000/3b17000/3b17700/3b17741r.jpg
+  file: photos/loc/3b17741.jpg
+  rights: Not individually verified; check the item page before publication
+  role: context
+  notes:
+  - Shows a temporary welcome arch.
+  acquired: '2026-12-26'
+- id: loc-3a12489
+  kind: photograph
+  title: '[Market street, San Francisco, California, from Fourth]'
+  creator: Pillsbury Picture Co.
+  date: c1906
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2021652072'
+  source_url: https://www.loc.gov/item/2021652072/
+  download_url: https://tile.loc.gov/storage-services/service/pnp/cph/3a10000/3a12000/3a12400/3a12489r.jpg
+  file: photos/loc/3a12489.jpg
+  rights: Not individually verified; check the item page before publication
+  role: excluded
+  notes:
+  - 'POST-earthquake: ruins visible, though the catalog date is only c1906.'
+  acquired: '2026-12-26'
+- id: osm-market-2026
+  kind: modern survey
+  title: OpenStreetMap building footprints and streets, Market St.
+  creator: OpenStreetMap contributors
+  date: '2026-12-26'
+  archive: Overpass API
+  source_url: https://www.openstreetmap.org/
+  file: osm/market.json
+  rights: ODbL 1.0; attribution required
+  role: metric constraint
+  notes:
+  - 'Modern data: used only for structures and lots that survive from 1906.'
+  - Queried live, so a later download will differ.
+  acquired: '2026-12-26'
+- id: osm-ferry-2026
+  kind: modern survey
+  title: OpenStreetMap footprint, Ferry Building
+  creator: OpenStreetMap contributors
+  date: '2026-12-26'
+  archive: Overpass API
+  source_url: https://www.openstreetmap.org/
+  file: osm/ferry.json
+  rights: ODbL 1.0; attribution required
+  role: validation
+  acquired: '2026-12-26'
+- id: usgs-3dep-market
+  kind: modern survey
+  title: Bare-earth elevations along Market St.
+  creator: US Geological Survey
+  date: modern
+  archive: USGS Elevation Point Query Service
+  source_url: https://epqs.nationalmap.gov/
+  file: osm/market_elevation.json
+  rights: Public domain (US Government)
+  role: validation
+  notes:
+  - Modern street grade assumed close to 1906; not verified. Two of 16 queries timed out and are recorded as errors.
+  acquired: '2026-12-26'

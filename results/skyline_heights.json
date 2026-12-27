@@ -1,0 +1,266 @@
+{
+ "run": "runs/sfm/dense",
+ "scan": "loc",
+ "frames": 196,
+ "buildings": [
+  {
+   "id": "s-715",
+   "building": "715-717 Market St.",
+   "side": "south",
+   "station_m": [
+    -90.3,
+    -74.8
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "s-707",
+   "building": "Spreckels Annex, 707-713 Market St.",
+   "side": "south",
+   "station_m": [
+    -74.8,
+    -59.0
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "call",
+   "building": "Call (Claus Spreckels) Building",
+   "side": "south",
+   "station_m": [
+    -59.0,
+    -34.7
+   ],
+   "printed_ft": 195,
+   "frames": 0
+  },
+  {
+   "id": "hearst",
+   "building": "Hearst (Examiner) Building",
+   "side": "south",
+   "station_m": [
+    -12.5,
+    17.8
+   ],
+   "printed_ft": 108,
+   "frames": 0
+  },
+  {
+   "id": "s-653",
+   "building": "653-655 Market St.",
+   "side": "south",
+   "station_m": [
+    17.8,
+    27.0
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "monadnock",
+   "building": "Monadnock Building",
+   "side": "south",
+   "station_m": [
+    27.0,
+    62.0
+   ],
+   "printed_ft": null,
+   "frames": 18,
+   "film_ft": 134.7,
+   "sigma_ft": 27.0,
+   "reading": "height"
+  },
+  {
+   "id": "palace",
+   "building": "Palace Hotel",
+   "side": "south",
+   "station_m": [
+    73.6,
+    159.5
+   ],
+   "printed_ft": 120,
+   "frames": 160,
+   "film_ft": 130.3,
+   "sigma_ft": 12.4,
+   "reading": "height",
+   "error_pct": 8.6
+  },
+  {
+   "id": "n-734",
+   "building": "734-754 Market St.",
+   "side": "north",
+   "station_m": [
+    -82.2,
+    -61.4
+   ],
+   "printed_ft": 33,
+   "frames": 0
+  },
+  {
+   "id": "wood",
+   "building": "S. N. Wood & Co., 718-722 Market St.",
+   "side": "north",
+   "station_m": [
+    -61.4,
+    -42.1
+   ],
+   "printed_ft": 36,
+   "frames": 0
+  },
+  {
+   "id": "n-714",
+   "building": "714-716 Market St.",
+   "side": "north",
+   "station_m": [
+    -42.1,
+    -27.6
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "mutual",
+   "building": "Mutual Savings Bank",
+   "side": "north",
+   "station_m": [
+    -27.6,
+    -11.2
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "n-700",
+   "building": "700-702 Market St.",
+   "side": "north",
+   "station_m": [
+    -11.2,
+    1.0
+   ],
+   "printed_ft": null,
+   "frames": 0
+  },
+  {
+   "id": "chronicle",
+   "building": "Chronicle Building",
+   "side": "north",
+   "station_m": [
+    45.9,
+    69.6
+   ],
+   "printed_ft": 131,
+   "frames": 17,
+   "film_ft": 135.9,
+   "sigma_ft": 7.3,
+   "reading": "upper limit",
+   "error_pct": 3.7
+  },
+  {
+   "id": "n-634",
+   "building": "634-640 Market St.",
+   "side": "north",
+   "station_m": [
+    69.6,
+    84.9
+   ],
+   "printed_ft": 36,
+   "frames": 35,
+   "film_ft": 140.0,
+   "sigma_ft": 7.5,
+   "reading": "upper limit",
+   "error_pct": 288.9
+  },
+  {
+   "id": "n-628",
+   "building": "628-634 Market St.",
+   "side": "north",
+   "station_m": [
+    84.9,
+    105.4
+   ],
+   "printed_ft": 36,
+   "frames": 37,
+   "film_ft": 147.7,
+   "sigma_ft": 8.0,
+   "reading": "upper limit",
+   "error_pct": 310.3
+  },
+  {
+   "id": "n-626",
+   "building": "626 Market St.",
+   "side": "north",
+   "station_m": [
+    105.4,
+    111.3
+   ],
+   "printed_ft": 30,
+   "frames": 0
+  },
+  {
+   "id": "n-624",
+   "building": "624 Market St.",
+   "side": "north",
+   "station_m": [
+    111.3,
+    117.9
+   ],
+   "printed_ft": 20,
+   "frames": 0
+  },
+  {
+   "id": "n-622",
+   "building": "622 Market St.",
+   "side": "north",
+   "station_m": [
+    117.9,
+    124.8
+   ],
+   "printed_ft": 28,
+   "frames": 0
+  },
+  {
+   "id": "n-620",
+   "building": "620 Market St.",
+   "side": "north",
+   "station_m": [
+    124.8,
+    130.9
+   ],
+   "printed_ft": 34,
+   "frames": 0
+  },
+  {
+   "id": "crocker",
+   "building": "Crocker Building",
+   "side": "north",
+   "station_m": [
+    130.9,
+    181.4
+   ],
+   "printed_ft": 150,
+   "frames": 144,
+   "film_ft": 155.1,
+   "sigma_ft": 11.7,
+   "reading": "height",
+   "error_pct": 3.4
+  }
+ ],
+ "overhang_test": {
+  "building": "Palace Hotel",
+  "status": "explanation found after seeing the misfit; not a passed prediction",
+  "frames": 183,
+  "far_edge_on_map_m": 159.5,
+  "far_edge_on_film_m": 189.2,
+  "implied_overhang_m_p10_p50_p90": [
+   1.22,
+   1.55,
+   1.7
+  ],
+  "height_before_ft": 132.5,
+  "height_after_ft": 120.4,
+  "height_after_sd_ft": 8.7,
+  "printed_ft": 120
+ }
+}

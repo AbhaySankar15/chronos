@@ -1,0 +1,1249 @@
+{
+ "schema": 1,
+ "place": "Market St. at Third, San Francisco",
+ "period": "April 1906",
+ "levels": {
+  "corroborated": [
+   46,
+   125,
+   90
+  ],
+  "observed": [
+   66,
+   118,
+   170
+  ],
+  "inferred": [
+   214,
+   158,
+   66
+  ],
+  "hypothetical": [
+   190,
+   90,
+   90
+  ],
+  "unknown": [
+   150,
+   150,
+   150
+  ]
+ },
+ "axes": "x right of camera path, y station from the Hearst corner, z up; metres (GLB is rotated to y-up)",
+ "limits": [
+  "Street is modelled flat; the real one crests near Third.",
+  "Blocks are plain volumes without facade detail."
+ ],
+ "buildings": [
+  {
+   "id": "s-715",
+   "name": "715-717 Market St.",
+   "side": "south",
+   "display_level": "inferred",
+   "material": "fireproof",
+   "film_points_on_facade": 182,
+   "note": "Sanborn: \"Being completed (Dec. 1905)\".",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.03,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 0.33,
+     "unit": "m",
+     "note": "182 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 28.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 6.2,
+     "unit": "m",
+     "note": "7 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-90.3 to -74.8",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 52.9,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "s-707",
+   "name": "Spreckels Annex, 707-713 Market St.",
+   "side": "south",
+   "display_level": "inferred",
+   "material": "fireproof",
+   "film_points_on_facade": 440,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.12,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 0.27,
+     "unit": "m",
+     "note": "440 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 20.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 4.4,
+     "unit": "m",
+     "note": "5 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-74.8 to -59.0",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 31.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "name": "Call (Claus Spreckels) Building",
+   "side": "south",
+   "display_level": "observed",
+   "material": "steel frame, stone",
+   "film_points_on_facade": 597,
+   "note": "Printed heights: 195 ft to cornice, 315 ft to lantern on cupola. Frame survives as Central Tower.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.2,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p133-134",
+      "film-loc-00694408"
+     ],
+     "sigma": 0.43,
+     "unit": "m",
+     "note": "597 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 59.44,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-59.0 to -34.7",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p133-134",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 22.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p133-134"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "hearst",
+   "name": "Hearst (Examiner) Building",
+   "side": "south",
+   "display_level": "corroborated",
+   "material": "brick, tile roof",
+   "film_points_on_facade": 767,
+   "note": "Chamfered corner facing Third and Market.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.02,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 0.42,
+     "unit": "m",
+     "note": "767 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 33.43,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p131-132",
+      "film-loc-00694408"
+     ],
+     "sigma": 0.77,
+     "unit": "m",
+     "note": "Film: one hand-picked roof pixel, 112.2 ± 4.0 ft."
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-12.5 to 17.8",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p131-132",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 28.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "s-653",
+   "name": "653-655 Market St.",
+   "side": "south",
+   "display_level": "inferred",
+   "material": "brick",
+   "film_points_on_facade": 88,
+   "note": "Wall-paper and upholstery shop.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.12,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 0.4,
+     "unit": "m",
+     "note": "88 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 20.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 4.4,
+     "unit": "m",
+     "note": "5 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "17.8 to 27.0",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 50.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "monadnock",
+   "name": "Monadnock Building",
+   "side": "south",
+   "display_level": "observed",
+   "material": "fireproof",
+   "film_points_on_facade": 740,
+   "note": "Sanborn: \"Being built - Dec. '05\". The film shows a sidewalk shed in front. Its roofline in the film stands at about 135 ft; whether it was finished is unknown.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.02,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 0.3,
+     "unit": "m",
+     "note": "740 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 41.21,
+     "level": "observed",
+     "sources": [
+      "film-prelinger-4k"
+     ],
+     "sigma": 2.65,
+     "unit": "m",
+     "note": "Film: automatic skyline over 26 frames, 135.2 ± 8.7 ft."
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "27.0 to 62.0",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 50.4,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "palace",
+   "name": "Palace Hotel",
+   "side": "south",
+   "display_level": "corroborated",
+   "material": "brick, frame bay windows",
+   "film_points_on_facade": 264,
+   "note": "Placed by adding the printed 38 ft width of Annie St. to the Monadnock lot.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.52,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p131-132",
+      "film-loc-00694408"
+     ],
+     "sigma": 0.43,
+     "unit": "m",
+     "note": "264 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 37.02,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v2_p131-132",
+      "film-prelinger-4k"
+     ],
+     "sigma": 0.93,
+     "unit": "m",
+     "note": "Film: automatic skyline over 138 frames, 131.5 ± 8.6 ft."
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "73.6 to 159.5",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 109.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v2_p131-132"
+     ],
+     "unit": "m"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-734",
+   "name": "734-754 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "frame",
+   "film_points_on_facade": 78,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.07,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.37,
+     "unit": "m",
+     "note": "78 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 10.06,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-82.2 to -61.4",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 18.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "name": "S. N. Wood & Co., 718-722 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 241,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.15,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.42,
+     "unit": "m",
+     "note": "241 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 10.97,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-61.4 to -42.1",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 18.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-714",
+   "name": "714-716 Market St.",
+   "side": "north",
+   "display_level": "inferred",
+   "material": "frame",
+   "film_points_on_facade": 39,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.07,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.34,
+     "unit": "m",
+     "note": "39 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 4.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.9,
+     "unit": "m",
+     "note": "1 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-42.1 to -27.6",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 15.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "mutual",
+   "name": "Mutual Savings Bank",
+   "side": "north",
+   "display_level": "inferred",
+   "material": "fireproof, stone on 3 sides",
+   "film_points_on_facade": 137,
+   "note": "11 floors and attic, pointed roof. Building survives.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.12,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.33,
+     "unit": "m",
+     "note": "137 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 47.9,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 10.7,
+     "unit": "m",
+     "note": "12 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-27.6 to -11.2",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-700",
+   "name": "700-702 Market St.",
+   "side": "north",
+   "display_level": "inferred",
+   "material": "brick",
+   "film_points_on_facade": 85,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": -0.1,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.34,
+     "unit": "m",
+     "note": "85 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 16.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 3.6,
+     "unit": "m",
+     "note": "4 floors x 13.1 ft typical"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "-11.2 to 1.0",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 10.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "chronicle",
+   "name": "Chronicle Building",
+   "side": "north",
+   "display_level": "corroborated",
+   "material": "fireproof",
+   "film_points_on_facade": 39,
+   "note": "9-10 floors with a 14-floor section. Structure survives, heavily altered.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.12,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.41,
+     "unit": "m",
+     "note": "39 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 40.51,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "film-prelinger-4k"
+     ],
+     "sigma": 0.93,
+     "unit": "m",
+     "note": "Film: automatic skyline over 15 frames, 144.5 ± 8.1 ft."
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "45.9 to 69.6",
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "osm-market-2026"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20.0,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-634",
+   "name": "634-640 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 49,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.28,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.36,
+     "unit": "m",
+     "note": "49 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 10.97,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "69.6 to 84.9",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-628",
+   "name": "628-634 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 10,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.6,
+     "unit": "m",
+     "note": "only 10 film points"
+    },
+    {
+     "attribute": "height",
+     "value": 10.97,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "84.9 to 105.4",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-626",
+   "name": "626 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 3,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.6,
+     "unit": "m",
+     "note": "only 3 film points"
+    },
+    {
+     "attribute": "height",
+     "value": 9.14,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "105.4 to 111.3",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-624",
+   "name": "624 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 11,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.6,
+     "unit": "m",
+     "note": "only 11 film points"
+    },
+    {
+     "attribute": "height",
+     "value": 6.1,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "111.3 to 117.9",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-622",
+   "name": "622 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 12,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.6,
+     "unit": "m",
+     "note": "only 12 film points"
+    },
+    {
+     "attribute": "height",
+     "value": 8.53,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "117.9 to 124.8",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "n-620",
+   "name": "620 Market St.",
+   "side": "north",
+   "display_level": "observed",
+   "material": "brick",
+   "film_points_on_facade": 11,
+   "note": "",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.0,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.6,
+     "unit": "m",
+     "note": "only 11 film points"
+    },
+    {
+     "attribute": "height",
+     "value": 10.36,
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "124.8 to 130.9",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 20,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  },
+  {
+   "id": "crocker",
+   "name": "Crocker Building",
+   "side": "north",
+   "display_level": "corroborated",
+   "material": "steel frame, stone and pressed brick",
+   "film_points_on_facade": 43,
+   "note": "East end is a rounded point at Post and Montgomery; simplified here.",
+   "claims": [
+    {
+     "attribute": "facade_offset",
+     "value": 0.27,
+     "level": "corroborated",
+     "sources": [
+      "film-loc-00694408",
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 0.42,
+     "unit": "m",
+     "note": "43 film points on the wall"
+    },
+    {
+     "attribute": "height",
+     "value": 45.85,
+     "level": "corroborated",
+     "sources": [
+      "sanborn1905-v1_p7-8",
+      "film-prelinger-4k"
+     ],
+     "sigma": 0.96,
+     "unit": "m",
+     "note": "Film: automatic skyline over 150 frames, 155.5 ± 11.1 ft."
+    },
+    {
+     "attribute": "extent_along_street",
+     "value": "130.9 to 181.4",
+     "level": "observed",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "sigma": 1.0,
+     "unit": "m"
+    },
+    {
+     "attribute": "depth",
+     "value": 22,
+     "level": "inferred",
+     "sources": [
+      "sanborn1905-v1_p7-8"
+     ],
+     "unit": "m",
+     "note": "not measured; trimmed for display"
+    },
+    {
+     "attribute": "rear_and_roof_form",
+     "level": "unknown",
+     "sources": [],
+     "unit": "m",
+     "note": "never seen in the film"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Hand-measured roofline pixels in source frame 4501 of film-loc-00694408 (1440x1080). Not used in any fit.
+# station_m blank = computed from the pixel. printed_ft is the 1905 Sanborn height note.
+building,side,frame,x,y,sx,sy,station_m,printed_ft,note
+Hearst Building,right,4501,986,10,3,3,0,108,roof edge at the Market St. corner; sharp
+Chronicle Building,left,4501,520,36,6,12,45.9,131,roof at the Market/Kearny corner; blurred and partly hidden
+Crocker Building (eaves),left,4501,572,75,4,4,130,150,top of wall below the French roof
+Crocker Building (roof top),left,4501,566,50,6,6,130,150,highest visible roof; blurred
+Palace Hotel,right,4501,928,133,4,5,,120,cornice above a bay on the Market St. front
