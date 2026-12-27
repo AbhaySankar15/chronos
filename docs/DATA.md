@@ -10,6 +10,11 @@ The full catalog is `data/catalog/evidence.yaml`; checksums are in `data/catalog
 | USGS elevation service | Street grade | Public domain, modern ground |
 | Library of Congress photographs and stereo views | One visual check (55310); the rest **not yet used** | Rights not individually checked |
 | Internet Archive scan of the Prelinger print (2K version) | Second transfer, tests robustness | Reuse permitted with attribution. Same negative, so not independent evidence |
+| Two 1900 Detroit Photographic Co. views (LoC 2015647623, 2018645151) | Call Building facade measurements | No known restrictions |
+| Blumberg photograph of the Call on fire (LoC cph.3b04298) | Dome detail | Public domain. Taken 18 April 1906 |
+| California Bulletin 38 (1906) | Names building stones | Public domain by age |
+| San Francisco survey record 3706/001 | Call Building history | Public record, a later description |
+| Poly Haven textures and sky, three.js | Drawing only, **not evidence** | CC0 and MIT; listed in `data/catalog/assets.yaml` |
 | OpenSFHistory, UC Berkeley Digital Collections | None | Blocked scripted access; not bypassed |
 
 ## Traps found

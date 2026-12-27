@@ -17,6 +17,7 @@ dependencies = [
   "trimesh>=4.4",
   "mapbox-earcut>=1.0",
   "pyyaml>=6.0",
+  "embreex>=4.4",
 ]
 
 [project.optional-dependencies]

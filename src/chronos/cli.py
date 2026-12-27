@@ -1,4 +1,4 @@
-"""chronos acquire | frames | sfm | model"""
+"""chronos acquire | frames | sfm | model | scene | walk"""
 from __future__ import annotations
 
 import argparse
@@ -35,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--threads", type=int, default=6)
     m = sub.add_parser("model", help="calibrate, validate, and build model, figures and viewer")
     m.add_argument("--run", default="dense")
+    sub.add_parser("scene", help="build the walkable scene from measurements (about a minute)")
+    w = sub.add_parser("walk", help="open the walkable scene in a browser")
+    w.add_argument("--port", type=int, default=8906)
+    w.add_argument("--no-browser", action="store_true")
     x = ap.parse_args(argv)
 
     if x.cmd == "acquire":
@@ -57,9 +61,17 @@ def main(argv: list[str] | None = None) -> int:
                           threads=x.threads), ROOT / "runs/sfm")
         print(json.dumps({k: r[k] for k in ("n_images", "seconds", "facing_travel", "accepted", "models")}, indent=1))
         return 0 if r["accepted"] else 1
+    if x.cmd == "walk":
+        from chronos.walk import serve
+        return serve(ROOT, x.port, not x.no_browser)
     # steps in one group do not depend on each other and run together
-    for group in ([["metric_model.py", f"runs/sfm/{x.run}"]], [["skyline_heights.py"]],
-                  [["build_model.py"], ["trajectory.py"]], [["make_viewer.py"], ["overlay.py"]]):
+    if x.cmd == "scene":
+        groups = ([["scene/textures.py"], ["scene/build_scene.py"]], [["scene/sky.py"]],
+                  [["scene/bake.py"]], [["scene/package.py"]])
+    else:
+        groups = ([["metric_model.py", f"runs/sfm/{x.run}"]], [["skyline_heights.py"]],
+                  [["build_model.py"], ["trajectory.py"]], [["make_viewer.py"], ["overlay.py"]])
+    for group in groups:
         jobs = [subprocess.Popen([sys.executable, str(ROOT / "scripts" / c[0]), *c[1:]], cwd=ROOT) for c in group]
         codes = [j.wait() for j in jobs]
         if any(codes):

@@ -18,12 +18,18 @@ Mission: reconstruct lost historical places from surviving evidence, and always 
     .venv/bin/chronos frames      # unique film frames
     .venv/bin/chronos sfm         # cameras and points, about 3 min on an M3
     .venv/bin/chronos model       # calibrate, validate, export, viewer
+    .venv/bin/chronos scene       # build the walk-through, under a minute
+    .venv/bin/chronos walk        # open it in a browser
+    node scripts/scene/browser.mjs walk              # collision, key and speed checks in a private Chrome
+    node scripts/scene/browser.mjs shots eye_corner  # picture of a view, in build/renders/
     .venv/bin/python -m pytest && .venv/bin/python -m ruff check src scripts tests
 
 ## Layout
 
 - `src/chronos/`: `acquire`, `film` (frames), `sfm`, `metric` (street coordinates), `georef` (fits), `calibrate` (metres from map and film), `skyline` (roof heights), `evidence` (confidence), `cli`
 - `scripts/`: model steps run by `chronos model`, plus `experiments`, `compare_scans`, `summarise`, `modern_survey`; they write `results/`
+- `src/chronos/photo.py` (measure a building from photographs), `solid.py` (build geometry), `walk.py` (local server); `scripts/scene/` (generators, light, checks); `web/` (viewer)
+- `data/measurements/facades/*.yaml`, `street.yaml`: facade and street measurements, each part with its evidence level
 - `data/measurements/site.yaml`: all facts about this site and its two film scans
 - `data/catalog/`, `data/measurements/`: tracked. `data/raw/`, `data/processed/`, `runs/`: ignored by git
 - Coordinates: station = metres along Market from the Hearst corner towards the Ferry Building; offset = metres behind the building line
@@ -38,6 +44,9 @@ Mission: reconstruct lost historical places from surviving evidence, and always 
 - **COLMAP defaults reject forward-moving starting pairs** (`init_max_forward_motion`).
 - **Market Street is not level**: +0.65% up to Third, then down. Assuming level biases the tower check by about 14%.
 - **Never measure across a street on a Sanborn sheet.**
+- **The scene's axes differ from the film's:** x along the street, y to the north (left) side, 0 at the centre. South building line is y = -18.5.
+- **Surfaces drawn inside out are invisible in the browser but look fine in Blender.** Run `scripts/scene/check_faces.py` after changing geometry; about 0.13% is normal (thin leaves).
+- **Use the 1905 map for lot sizes, not modern footprints.** The Call Building was 1.4 m too wide because of this.
 - macOS has no `timeout` command.
 
 ## State and next steps

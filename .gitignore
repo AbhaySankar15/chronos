@@ -18,3 +18,7 @@ runs/
 *.pt
 *.pth
 *.safetensors
+
+# Blender engine and generated walk-through scene
+.venv-blender/
+build/

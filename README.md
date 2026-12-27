@@ -8,6 +8,15 @@ The first investigation is Market Street at Third, San Francisco, filmed from a 
 
 *Outlines come from the map, cameras from the film. Green: film and map agree on position and height. Blue: height known from one source. Orange: height estimated from the number of floors.*
 
+## Walk down the street
+
+    .venv/bin/chronos scene      # build it once, under a minute after downloads
+    .venv/bin/chronos walk       # opens in your browser
+
+![The walk-through at eye level](results/walk_views.jpg)
+
+W A S D and the mouse to move. **E** colours everything by how it is known; **C** fades between the model and the 1906 film from the same spot. So far the Call Building and the street are built. Plain grey blocks stand in for the rest.
+
 ## Look at the results
 
 - `results/viewer.html`: open in a browser (needs internet for three.js). Ride the recovered route, or click a building to see its evidence.
@@ -31,8 +40,8 @@ Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). Built on an Apple M3 wit
 
 ## What this is not
 
-It is a block model with measured positions, not a finished street scene. There are no facade textures, the backs of buildings are unknown, and only about 270 m of frontage is covered. See `docs/ROADMAP.md`.
+It is not a finished street. One building of twenty is modelled in detail; the rest are plain blocks at measured positions. Colours, doors and shop fronts are partly guesses, marked as such in the evidence view. About 270 m of frontage is covered. See `docs/ROADMAP.md`.
 
 ## Sources and licences
 
-Film: Library of Congress, public domain; second scan by the Internet Archive for Prelinger Archives. Modern footprints: © OpenStreetMap contributors, ODbL. Elevations: US Geological Survey. The 1905 Sanborn atlas belongs to the San Francisco Public Library and was scanned by the David Rumsey Map Collection; its images are not redistributed here. Details are in `docs/DATA.md`. No licence has been chosen for this repository's own code yet.
+Film: Library of Congress, public domain; second scan by the Internet Archive for Prelinger Archives. Modern footprints: © OpenStreetMap contributors, ODbL. Elevations: US Geological Survey. The 1905 Sanborn atlas belongs to the San Francisco Public Library and was scanned by the David Rumsey Map Collection; its images are not redistributed here. Textures and sky: Poly Haven, CC0. Browser drawing: three.js, MIT. Details are in `docs/DATA.md`. No licence has been chosen for this repository's own code yet.

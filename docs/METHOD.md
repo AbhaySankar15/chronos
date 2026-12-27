@@ -38,3 +38,14 @@ As the cable car moves, near things shift more in the picture than far things. I
 The second scan needs a 2.6 GB download: `chronos acquire --all`, then `chronos frames --scan prelinger`, `chronos sfm --scan prelinger` and `scripts/compare_scans.py`.
 
 Station and lot measurements were read by hand from the Sanborn sheets. The numbers and rules are in `data/measurements/buildings.yaml`; the reading itself is not automated.
+
+## The walk-through
+
+`chronos scene` builds it and `chronos walk` opens it. The steps:
+
+1. **Measure from photographs** (`photo.py`). Click the building's corners at several ledges in two photographs. Knowing only its width from the map, solve for both cameras, the building's depth and the ledge heights together. Flattening each wall through its solved camera then lets windows and mouldings be read off like a drawing. Measurements live in `data/measurements/facades/`.
+2. **Generate the building** (`solid.py`, `scripts/scene/call_building.py`). Walls are cut, mouldings swept and columns turned from those numbers. Every piece carries a part name, and every part has an evidence entry.
+3. **Work out soft light** (`bake.py`). For each mesh corner, 192 rays ask how much sky and sunlit surroundings it sees. Direct sun is left to the browser, so shadows stay sharp up close. Large walls are split into 0.6 m tiles so light can vary across them.
+4. **Walk** (`web/`). Collisions use the plan outlines, not the detailed mesh. `E` colours each part by how it is known; `C` stands at a recovered 1906 camera and fades between the model and the film.
+
+Blender's engine (`bpy`, in `.venv-blender`) was used to preview renders from the historical cameras. It is optional: nothing in the final build needs it.

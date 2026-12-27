@@ -102,3 +102,54 @@ A block's level is that of its weaker claim, considering position and height. No
 - Some points belong to vehicles and people.
 - **No dense surfaces.** The median viewing angle is under 2 degrees, and dense stereo here needs CUDA. The blocks are plain volumes from the map.
 - Pre-1906 photographs have only been used for the one visual check above.
+
+# Walk-through: Call Building and street (first stage)
+
+![Film and photographs beside the walk-through](../results/walk_compare.jpg)
+
+## Measuring the Call Building from two photographs
+
+Two 1900 photographs, taken from different directions, were solved together from the building's 75 ft width alone. The other printed sizes were held back as checks.
+
+| | Photographs | 1905 map |
+|---|---|---|
+| Depth | 72.2 ± 3.2 ft | 70 ft |
+| Main cornice | 197 and 199 ft | 195 ft |
+| Top of the lantern | 317 and 323 ft | 315 ft |
+
+Heights average 1.5% too high, so the model multiplies them by 0.985. The printed heights therefore set the final scale and stop being an independent check.
+
+## Checked against film frames that were not measured from
+
+`film_check.py` slides each browser picture over its film frame to find the best match. 14 frames, 77 to 157 m from the entrance:
+
+- 11 gave a clear match, 2 were ambiguous (the two farthest), and in 1 the entrance is out of the picture.
+- The film puts the entrance **0.55 m further back from the street's centre and 0.11 m higher** than the model (medians). The sideways error is steady at 0.50-0.62 m, so it is a real offset, most likely in the street's assumed width or the depth of the entrance. It has not been corrected.
+- This tests the entrance only. The film never shows the upper floors.
+- One other frame, 6560, was looked at while shaping the entrance cornice, pedestals and poles. It is not among the 14.
+
+## Corrections
+
+- **The first model made the Call Building 24.3 m wide.** That was the modern building, re-clad in 1938. The 1905 map and the photographs give 75 ft (22.9 m). The older block model and viewer still show the wrong width.
+- **Its position along the street is uncertain by about 1.4 m.** The surviving corner and the printed width of Third Street disagree by that much.
+- A tall pole on the corner in 1900 had gone by 1906; the film shows a short one.
+- Smoothing the street's slope too hard first put the entrance 0.8 m too low. The film comparison exposed it.
+
+## Date and time
+
+Five people's shadows put the sun at a bearing of 243-253 degrees. If the film was shot on 14 April 1906, that is about 3:10 pm, give or take 20 minutes. One tram shadow gave 229 degrees and was left out.
+
+## Real, researched and guessed
+
+| | What |
+|---|---|
+| Measured in two or more sources | Overall shape, floors, window sizes and spacing, cornices, dome outline, entrance |
+| Measured in one source | Third Street arches and floors 1-4, "CALL" lettering, tracks, kerbs, paving layout, lamp, clock and pole positions |
+| Worked out | Stone colour, pattern of the carving, rear wall, paving colour, lantern and clock-case design, tracks turning into Third |
+| Guessed | Doors, shop fronts, how far each blind is drawn |
+
+No source found names the Call Building's stone. Its colour is set to the pale sandstone documented on the Mutual Bank opposite.
+
+## Browser checks
+
+In Chrome on the M3: 24,000 steps of random walking never entered a wall or left the ground. The slowest typical frame took 22 ms (about 45 a second) at 2268 x 1290.

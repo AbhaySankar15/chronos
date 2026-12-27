@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Street at Third, April 1906</title>
+<style>
+  :root { --paper:#efe8d8; --ink:#231f1a; --dim:#6d6455; }
+  * { box-sizing:border-box }
+  html,body { margin:0; height:100%; background:#1a1815; color:var(--ink); font:15px/1.5 Georgia,"Iowan Old Style",serif; overflow:hidden }
+  canvas { display:block; outline:none }
+  .card { position:fixed; background:var(--paper); padding:22px 26px; border-radius:3px; box-shadow:0 10px 40px #0007 }
+  #intro { left:50%; top:50%; transform:translate(-50%,-50%); width:min(520px,92vw) }
+  h1 { font-size:25px; font-weight:normal; line-height:1.2; margin:0 0 8px }
+  p { margin:0 0 12px } .dim { color:var(--dim) }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:5px 14px; margin:0 0 16px } dt { white-space:nowrap } dd { margin:0 }
+  kbd { font:12px/1 ui-monospace,Menlo,monospace; border:1px solid #b9ad95; border-radius:3px; padding:3px 6px; background:#fbf7ee; display:inline-block }
+  button { font:inherit; background:var(--ink); color:var(--paper); border:0; border-radius:3px; padding:10px 20px; cursor:pointer } button:disabled { opacity:.5; cursor:default }
+  button:focus-visible { outline:3px solid #b5642c; outline-offset:2px }
+  #hint { position:fixed; left:18px; bottom:14px; color:#fff; text-shadow:0 1px 4px #000b; font-size:13px; pointer-events:none; white-space:pre }
+  #dot { position:fixed; left:50%; top:50%; width:6px; height:6px; margin:-3px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px #0008; pointer-events:none }
+  #evidence { right:18px; top:18px; width:300px; padding:16px 18px; font-size:14px }
+  #evidence ul { list-style:none; margin:0 0 10px; padding:0 } #evidence li { display:flex; gap:9px; align-items:baseline } #evidence i { flex:none; width:12px; height:12px; border-radius:2px; position:relative; top:1px }
+  #what { border-top:1px solid #cfc4ac; padding-top:10px; min-height:96px } #what b { display:block; font-weight:normal; font-size:17px }
+  #then { position:fixed; pointer-events:none } #bar { left:50%; bottom:18px; transform:translateX(-50%); padding:12px 18px; display:flex; gap:14px; align-items:center; font-size:14px; white-space:nowrap } #bar input { width:180px; accent-color:#7a4a22 }
+  [hidden] { display:none !important }
+</style>
+<img id="then" alt="" hidden>
+<div id="dot" hidden></div>
+<div id="hint" hidden></div>
+<section id="evidence" class="card" hidden aria-live="polite">
+  <ul id="key"></ul>
+  <div id="what" class="dim">Point the dot at something to see how it is known.</div>
+</section>
+<div id="bar" class="card" hidden><span id="label"></span><label>Today’s model <input id="mix" type="range" min="0" max="100" value="50"> 1906</label></div>
+<main id="intro" class="card">
+  <h1>Market Street at Third,<br>San Francisco, April 1906</h1>
+  <p>About ten past three on a clear afternoon, a few days before the earthquake.</p>
+  <dl>
+    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>walk; hold <kbd>Shift</kbd> to go faster</dd>
+    <dt>Mouse</dt><dd>look around; <kbd>Esc</kbd> to let go</dd>
+    <dt><kbd>E</kbd></dt><dd>show what is known and what is guessed</dd>
+    <dt><kbd>C</kbd></dt><dd>stand where the old camera stood and compare; <kbd>←</kbd> <kbd>→</kbd> for the next picture</dd>
+  </dl>
+  <p class="dim">So far only the Call Building and the street are built. The plain grey blocks mark buildings still to come.</p>
+  <button id="go" disabled>Loading…</button>
+</main>
+<script type="importmap">{"imports":{"three":"/scene/three/three.module.js"}}</script>
+<script type="module" src="/app.js"></script>
+</html>

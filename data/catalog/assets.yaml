@@ -1,0 +1,43 @@
+note: Free artwork and software used to draw the scene. None of it is evidence about 1906.
+assets:
+- id: asphalt_01
+  title: Asphalt 01
+  source_url: https://polyhaven.com/a/asphalt_01
+  licence: CC0
+  used_for: asphalt
+  files:
+    asphalt_01_diff.jpg: 10fe1dafe34fec51397dbe9011f798c68c4e3fc16abfd4d7aea0123122db8993
+    asphalt_01_nor.jpg: 60fd6af2aae30bb3fd2231227ecbe52d0ced2c761d53a64f50dea59d173307cd
+    asphalt_01_rough.jpg: c6962037eb41c6f0feafba22353e315d37ae8c8ea472dfd7d4fe28136904ceb5
+- id: concrete_floor_worn_001
+  title: Concrete Floor Worn 001
+  source_url: https://polyhaven.com/a/concrete_floor_worn_001
+  licence: CC0
+  used_for: pavement
+  files:
+    concrete_floor_worn_001_diff.jpg: e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4
+    concrete_floor_worn_001_nor.jpg: 3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef
+    concrete_floor_worn_001_rough.jpg: b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e
+- id: granite_tile
+  title: Granite Tile
+  source_url: https://polyhaven.com/a/granite_tile
+  licence: CC0
+  used_for: granite
+  files:
+    granite_tile_diff.jpg: 758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5
+    granite_tile_nor.jpg: 53a80f10b8a8b38ac6551e4a838d1ef77602e74858dfb2364f96be5450c3bc11
+    granite_tile_rough.jpg: cc05cf72ced0fdad6c6adb9d87c5b8cfc7afff7b045035974622378b38a558be
+- id: kloofendal_43d_clear_puresky
+  title: Kloofendal 43d Clear (Pure Sky)
+  source_url: https://polyhaven.com/a/kloofendal_43d_clear_puresky
+  licence: CC0
+  used_for: sky and soft light
+  files:
+    kloofendal_43d_clear_puresky.hdr: 1f92cbf17e46659ff37c9770d065280da226896b0f56091c4c1fca071da7fbeb
+- id: three.js
+  title: three.js 0.188.0
+  source_url: https://threejs.org
+  licence: MIT
+  used_for: drawing the scene in the browser
+  files:
+    three-0.188.0.tgz: 6a831e501974e52888e996ef7f02dd6e4d964e469717f3171249a14049d8b8d9

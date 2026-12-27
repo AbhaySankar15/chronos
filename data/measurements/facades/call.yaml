@@ -1,0 +1,78 @@
+# Call (Claus Spreckels) Building, as it stood in April 1906. Lengths in feet.
+# Heights were read off photographs flattened with cameras solved by chronos.photo, using only the 75 ft width.
+# They come out 1.5% high against the two heights printed on the 1905 map, so all are multiplied by height_scale.
+id: call
+name: Call (Claus Spreckels) Building
+width_ft: 75        # along Market: sanborn1905-v2_p133-134, drawn at the printed scale
+depth_ft: 70        # along Third: same sheet
+west_end_station_m: -59.0
+height_scale: 0.985
+corrects: "buildings.yaml has 24.3 m along Market. That is the modern building, re-clad in 1938; the 1905 map and the photographs give 75 ft (22.9 m)."
+
+photos:
+  portrait:
+    file: photos/commons/lccn2018645151.jpg
+    size: [2683, 4497]
+    start: [50, 65, 10]
+    focal: 2900
+    # corners are named x0/x1 = west/east end along Market, y0/y1 = Market front/back
+    picks:
+      string_a: {x1y0: [1340.3, 1615.6], x1y1: [934.3, 1717.5], x0y0: [1652.8, 1765.7]}
+      string_b: {x1y0: [1340.3, 1392.7], x1y1: [934.3, 1518.2], x0y0: [1652.8, 1577.5]}
+      belt_2: {x1y0: [1339.2, 2467.0], x1y1: [927.6, 2467.0], x0y0: [1655.6, 2474.8]}
+      belt_1: {x1y0: [1339.2, 2576.7], x1y1: [927.6, 2576.7], x0y0: [1655.6, 2582.3]}
+      ground: {x1y0: [1339.2, 2864.0], x0y0: [1655.6, 2841.6]}
+  west_side:
+    file: photos/loc_master/39502u.tif
+    size: [4332, 5716]
+    start: [-180, 45, 17]
+    focal: 6000
+    picks:
+      string_a: {x0y0: [2912.1, 2398.0], x0y1: [3886.7, 2436.2], x1y0: [2599.5, 2617.9]}
+      string_b: {x0y0: [2907.0, 1997.8], x0y1: [3884.1, 2044.8], x1y0: [2599.5, 2286.2]}
+      belt_2: {x0y0: [2926.0, 3918.2], x1y0: [2608.4, 3913.1]}
+
+levels:             # feet above the pavement, before height_scale
+  plinth_top: 6.5
+  ground_arch: {spring: 13, crown: 17, width: 8}
+  second_windows: {sill: 24, head: 30, width: 6}
+  belt_1: [37, 40.3]
+  third_windows: {sill: 41.6, crown: 50, width: 6.2}
+  belt_2: [51.3, 55.3]
+  fourth_windows: {sill: 56, head: 64.6, width: 6}
+  fourth_hood: [64.8, 68.2]
+  shaft: {first_head: 76.2, pitch: 12.83, floors: 7, height: 9.2, width: 6}
+  string_a: [157, 160]
+  loggia: {bottom: 160.3, top: 184.6, half_width: 18, spring: 176, sill: 171.5}
+  string_b: [184.6, 187.7]
+  frieze_floor: {bottom: 187.7, window: [190, 197.2], top: 198}
+  cornice: [198, 205.7]
+  attic: {bottom: 205.7, window: [208, 215.6], top: 217.3}
+  attic_cornice: [217.3, 221.6]
+  balustrade: [221.6, 225.3]
+  drum: {window: [226.8, 235.2], top: 240.5, radius: 30.6}
+  drum_cornice: [240.5, 247.4]
+  dome: [[30.8, 247.4], [30.4, 252], [29.4, 257], [27.0, 265], [23.6, 272.5], [19.0, 279.8], [14.5, 285], [10.6, 288.6]]
+  round_windows: [[256.8, 2.7], [271.8, 2.2], [282.6, 1.6]]     # centre height, radius; 12 round the dome in each row
+  lantern: {base: 288.6, columns: [294, 302], cornice: [302, 306.4], cap: 320.5, ball: 322.0}
+  flagpole_top: 372
+window_offsets_ft: [-25.7, -12.85, 0, 12.85, 25.7]
+corner_turrets: {inset: 9.5, foot: 225.3, top: 253}
+entrance: {half_spacing: 14.7, projection: 5.0, column_foot: 8.0, carved_to: 16.8, capital: [30, 33.6], cornice: [33.6, 40.3]}
+stone_course_ft: 2.13
+
+evidence:           # part -> confidence, sources and what is assumed
+  shaft: {level: corroborated, sources: [loc-39502, loc-2018645151, film-prelinger-4k], note: "Floors, window positions and sizes measured in two photographs and visible in the film."}
+  crown: {level: corroborated, sources: [loc-39502, loc-2018645151, cph-3b04298], note: "Loggia, cornice and colonnade measured in one photograph and checked in two others."}
+  dome: {level: corroborated, sources: [loc-39502, loc-2018645151, cph-3b04298], note: "Outline measured. Windows stand 30 degrees apart, so 12 in a ring; a written account also says 12."}
+  base: {level: observed, sources: [loc-2018645151], note: "Third Street arches and floors 1-4 from one photograph; the ground floor is partly hidden by a crowd."}
+  entrance: {level: corroborated, sources: [loc-2018645151, loc-39502, film-prelinger-4k, "sanborn1905-v2_p133-134"], note: "Columns, carved lower drums, blocks and lamps are visible. The doorway behind is in shadow."}
+  doorway: {level: hypothetical, sources: [], note: "Doors are in deep shadow in every view. A later description mentions three bronze doors."}
+  signs: {level: observed, sources: [loc-39502], note: "The word CALL is legible in the corner windows of floor 15 in 1900. Letter shapes are simplified."}
+  shopfronts: {level: hypothetical, sources: [], note: "Shops are marked on the 1905 map but no view shows their windows clearly."}
+  ornament: {level: inferred, sources: [loc-39502, cph-3b04298], note: "Position and size observed; carving simplified to plain forms."}
+  west_side: {level: corroborated, sources: [loc-39502, film-prelinger-4k], note: "Measured window by window. The lowest floors were hidden by the 1905 annex."}
+  south_side: {level: inferred, sources: [sf-dpr-3706001, "sanborn1905-v2_p133-134"], note: "No view of the rear found. A survey record says all four sides had five symmetrical bays; the map gives it a plain wall like the west side."}
+  blinds: {level: hypothetical, sources: [loc-39502], note: "Roller blinds at mixed heights are real for 1900; their positions here are random."}
+  stone_colour: {level: inferred, sources: [ca-bulletin-38, loc-39502, film-prelinger-4k], note: "The stone is not named in any source found. Photographs show pale, slightly varied blocks; colour is set to the grey-buff of the sandstone used on the Mutual Bank across the street."}
+  dome_colour: {level: inferred, sources: [sf-dpr-3706001, cph-3b04298], note: "Terra cotta, by later accounts. The fire photograph shows it as pale as the walls."}

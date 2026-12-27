@@ -1,0 +1,125 @@
+{
+ "what": "Shift of the film's entrance relative to the model, by sliding edge pictures",
+ "frames": [
+  {
+   "frame": "prelinger_006110",
+   "distance_m": 157.3,
+   "right_m": -0.45,
+   "up_m": -0.08,
+   "right_px": -11,
+   "match": 0.186,
+   "next_best": 0.181
+  },
+  {
+   "frame": "prelinger_006177",
+   "distance_m": 146.9,
+   "right_m": 0.5,
+   "up_m": -0.04,
+   "right_px": 13,
+   "match": 0.209,
+   "next_best": 0.151
+  },
+  {
+   "frame": "prelinger_006245",
+   "distance_m": 136.9,
+   "right_m": 0.5,
+   "up_m": 0.04,
+   "right_px": 14,
+   "match": 0.245,
+   "next_best": 0.169
+  },
+  {
+   "frame": "prelinger_006387",
+   "distance_m": 116.7,
+   "right_m": 0.52,
+   "up_m": 0.06,
+   "right_px": 17,
+   "match": 0.243,
+   "next_best": 0.171
+  },
+  {
+   "frame": "prelinger_006447",
+   "distance_m": 107.5,
+   "right_m": 0.54,
+   "up_m": 0.11,
+   "right_px": 19,
+   "match": 0.233,
+   "next_best": 0.186
+  },
+  {
+   "frame": "prelinger_006590",
+   "distance_m": 86.5,
+   "right_m": 0.54,
+   "up_m": 0.16,
+   "right_px": 24,
+   "match": 0.186,
+   "next_best": 0.169
+  },
+  {
+   "frame": "prelinger_006657",
+   "distance_m": 77.0,
+   "right_m": 0.57,
+   "up_m": 0.22,
+   "right_px": 28,
+   "match": 0.213,
+   "next_best": 0.161
+  },
+  {
+   "frame": "loc_004694",
+   "distance_m": 156.8,
+   "right_m": -0.39,
+   "up_m": -0.05,
+   "right_px": -8,
+   "match": 0.227,
+   "next_best": 0.226
+  },
+  {
+   "frame": "loc_004753",
+   "distance_m": 147.5,
+   "right_m": 0.55,
+   "up_m": 0.09,
+   "right_px": 12,
+   "match": 0.252,
+   "next_best": 0.178
+  },
+  {
+   "frame": "loc_004827",
+   "distance_m": 136.5,
+   "right_m": 0.56,
+   "up_m": 0.09,
+   "right_px": 13,
+   "match": 0.285,
+   "next_best": 0.204
+  },
+  {
+   "frame": "loc_004899",
+   "distance_m": 126.9,
+   "right_m": 0.56,
+   "up_m": 0.12,
+   "right_px": 14,
+   "match": 0.285,
+   "next_best": 0.216
+  },
+  {
+   "frame": "loc_005098",
+   "distance_m": 97.4,
+   "right_m": 0.61,
+   "up_m": 0.18,
+   "right_px": 20,
+   "match": 0.282,
+   "next_best": 0.239
+  },
+  {
+   "frame": "loc_005166",
+   "distance_m": 86.7,
+   "right_m": 0.62,
+   "up_m": 0.24,
+   "right_px": 23,
+   "match": 0.295,
+   "next_best": 0.241
+  }
+ ],
+ "clear_matches": 11,
+ "median_right_m": 0.55,
+ "median_up_m": 0.11
+}

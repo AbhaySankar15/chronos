@@ -386,3 +386,99 @@ evidence:
   notes:
   - Modern street grade assumed close to 1906; not verified. Two of 16 queries timed out and are recorded as errors.
   acquired: '2026-12-26'
+- id: loc-2018645151
+  kind: photograph
+  title: The Call Building, San Francisco
+  creator: Detroit Photographic Co.
+  date: '1900'
+  archive: Library of Congress, Prints & Photographs (copy from Wikimedia Commons)
+  archive_id: '2018645151'
+  source_url: https://www.loc.gov/item/2018645151/
+  download_url: https://upload.wikimedia.org/wikipedia/commons/c/ca/The_Call_Building%2C_San_Francisco_LCCN2018645151.jpg
+  file: photos/commons/lccn2018645151.jpg
+  rights: No known restrictions on publication (Library of Congress)
+  resolution: 2683x4497
+  role: facade measurement
+  notes:
+  - 'Photochrom: colour was added by hand, so it is not evidence of colour.'
+  - The only clear view found of the Third Street side and the lower floors.
+  acquired: '2026-12-26'
+- id: loc-39502-master
+  kind: photograph
+  title: Market Street, San Francisco (full-size scan)
+  creator: Detroit Photographic Co.
+  date: '1900'
+  archive: Library of Congress, Prints & Photographs
+  archive_id: '2015647623'
+  source_url: https://www.loc.gov/item/2015647623/
+  download_url: https://tile.loc.gov/storage-services/master/pnp/ppmsca/39500/39502u.tif
+  file: photos/loc_master/39502u.tif
+  rights: No known restrictions on publication (Library of Congress)
+  resolution: 4332x5716
+  role: facade measurement
+  notes:
+  - Same picture as loc-39502 at full size, so not a separate source.
+  - 'Photochrom: colour is not evidence.'
+  acquired: '2026-12-26'
+- id: cph-3b04298
+  kind: photograph
+  title: Call Building on fire, 18 April 1906
+  creator: A. Blumberg
+  date: '1906-04-18'
+  archive: Library of Congress, Prints & Photographs (copy from Wikimedia Commons)
+  archive_id: cph.3b04298
+  source_url: https://commons.wikimedia.org/wiki/File:Call_Bldg_on_fire,_San_Francisco_earthquake_cph.3b04298.jpg
+  download_url: https://upload.wikimedia.org/wikipedia/commons/2/20/Call_Bldg_on_fire%2C_San_Francisco_earthquake_cph.3b04298.jpg
+  file: photos/commons/cph_3b04298_fire.jpg
+  rights: Public domain (Wikimedia Commons statement)
+  resolution: 5887x4382
+  role: facade detail
+  notes:
+  - Taken on the day of the earthquake, a few days after the date being modelled. Used for shapes, not condition.
+  acquired: '2026-12-26'
+- id: allers-1898
+  kind: drawing
+  title: Street in San Francisco, with the Call Building
+  creator: C. W. Allers
+  date: '1898'
+  archive: Wikimedia Commons
+  archive_id: Allers - Central Tower, San Francisco, 1898.jpg
+  source_url: https://commons.wikimedia.org/wiki/File:Allers_-_Central_Tower,_San_Francisco,_1898.jpg
+  download_url: https://upload.wikimedia.org/wikipedia/commons/1/11/Allers_-_Central_Tower%2C_San_Francisco%2C_1898.jpg
+  file: photos/commons/allers_1898.jpg
+  rights: Public domain (Wikimedia Commons statement)
+  role: visual check only
+  notes:
+  - An artist's drawing. Nothing was measured from it.
+  acquired: '2026-12-26'
+- id: ca-bulletin-38
+  kind: document
+  title: Structural and industrial materials of California (Bulletin 38)
+  creator: California State Mining Bureau
+  date: '1906'
+  archive: Internet Archive
+  archive_id: structuralindust00auburich
+  source_url: https://archive.org/details/structuralindust00auburich
+  download_url: https://archive.org/download/structuralindust00auburich/structuralindust00auburich_djvu.txt
+  file: documents/ca_bulletin_38_djvu.txt
+  rights: Published 1906; public domain in the United States by age
+  role: building stone
+  notes:
+  - Names the stone of the Mutual Bank, Chronicle and Crocker buildings. Does not name the Call Building's.
+  - Machine-read text, so spellings need checking against the page images.
+  acquired: '2026-12-26'
+- id: sf-dpr-3706001
+  kind: document
+  title: Historic survey record for 703 Market Street (Central Tower, formerly the Call Building)
+  creator: San Francisco Planning Department (DPR 523 form)
+  date: modern survey; exact date not recorded here
+  archive: San Francisco Planning Department
+  archive_id: block 3706, lot 001
+  source_url: https://sfplanninggis.org/docs/DPRForms/3706001.pdf
+  download_url: https://sfplanninggis.org/docs/DPRForms/3706001.pdf
+  file: documents/sf_dpr_3706001.pdf
+  rights: Public record; not redistributed here
+  role: building history
+  notes:
+  - A later description, not a 1906 source.
+  acquired: '2026-12-26'
